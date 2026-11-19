@@ -125,6 +125,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .knob{position:absolute;top:3px;left:3px;width:56px;height:56px;border-radius:50%;background:#fff;border:3px solid var(--ink);display:grid;place-items:center;padding:0;cursor:grab;touch-action:none;z-index:1}
 .knob:active{cursor:grabbing}
 .knob svg{width:48px;height:40px;pointer-events:none}
+.slide-wrap{touch-action:none;cursor:grab}
+.slide{cursor:grab}
+.knob{animation:knobHint 2.6s ease-in-out 1.2s infinite}
+.slide.grab .knob,.slide.armed .knob{animation:none}
+@keyframes knobHint{0%,62%,100%{translate:0 0}70%{translate:14px 0}78%{translate:0 0}84%{translate:7px 0}90%{translate:0 0}}
+@media (prefers-reduced-motion:reduce){.knob{animation:none}}
+.note li b,.cc-t b{font-family:var(--body);font-weight:600;font-size:.8em;letter-spacing:.2px}
+.note li .ck,.cc-t .ck{color:var(--dyn);text-transform:uppercase;font-size:.72em;letter-spacing:.6px}
+.note ol{gap:9px}
 .slide.armed{background:var(--dyn)}
 
 /* Overlays & effects */
@@ -203,10 +212,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cc-name{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(30px,9vw,40px);letter-spacing:1px;line-height:1;color:var(--dyn);text-wrap:balance}
 .cc-how{margin:0;font-size:14px;line-height:1.35}
 .cc-hint{margin-top:auto;font-size:13px;color:var(--muted)}
-.cc-arm{background:#fff}
-.cc-arm .cc-t{font-size:clamp(18px,5vw,21px)}
+.cc-arm .cc-t{font-size:clamp(17px,4.6vw,20px)}
 .cc-arm #slideSlot{margin-top:auto}
-.cc .slide-wrap{position:static;padding:0}
+.cc .slide-wrap{position:static;padding:8px 6px 4px;margin:-8px -6px -4px}
 .cc .slide{height:58px;box-shadow:3px 3px 0 var(--ink)}
 .cc .knob{width:48px;height:48px}
 .cc .knob svg{width:40px;height:34px}
@@ -344,79 +352,79 @@ const $=s=>document.querySelector(s);
 const LEVELS=[
   {id:'l1',world:1,name:'Lämmchen',sticks:3,wires:['rot','blau'],ports:['sonne','mond'],
    solution:{rot:'sonne',blau:'mond'},time:[6,0],
-   clues:['Rot kommt an die Sonne.','Blau kommt an den Mond.','Weckzeit: 6:00 Uhr. Schafe sind Frühaufsteher.','Zum Schluss das Schaf nach rechts schieben.']},
+   clues:['Rot kommt an die Sonne.','Blau kommt an den Mond.','Weckzeit: 6:00 Uhr.\nSchafe sind Frühaufsteher.','Zum Schluss das Schaf nach rechts schieben.']},
   {id:'l2',world:1,name:'Schäfchen zählen',sticks:4,wires:['rot','gelb','gruen'],ports:['sonne','mond','stern'],
    solution:{gelb:'stern',rot:'sonne',gruen:'mond'},time:[4,30],
-   clues:['Gelb hängt weder an der Sonne noch am Mond.','Rot hat Angst im Dunkeln und meidet den Mond.','Weckzeit: so viele Stunden, wie Dynamitstangen an der Bombe kleben. Und eine halbe dazu.']},
+   clues:['Gelb hängt weder an der Sonne noch am Mond.','Rot hat Angst im Dunkeln und meidet den Mond.','Weckzeit:\nStunde: so viele, wie Dynamitstangen an der Bombe kleben.\nMinuten: eine halbe Stunde dazu.']},
   {id:'l3',world:1,name:'Wolf im Schafspelz',sticks:5,wires:['rot','blau','gelb','gruen'],ports:['sonne','mond','stern','herz'],
    solution:{rot:'herz',gruen:'mond',blau:'stern',gelb:'sonne'},time:[8,45],timeLimit:120,
-   clues:['Ab jetzt brennt die Lunte. Beeil dich!','Das Herz ist rot. Ist doch klar.','Blau und Grün hängen an Dingen, die nachts leuchten.','Blau hält Abstand zum Mond.','Gelb nimmt, was übrig bleibt.','Der Wolf kommt um 12 Uhr nachts. Das Schaf will 3 Stunden und 15 Minuten früher wach sein.']},
+   clues:['Ab jetzt brennt die Lunte. Beeil dich!','Das Herz ist rot. Ist doch klar.','Blau und Grün hängen an Dingen, die nachts leuchten.','Blau hält Abstand zum Mond.','Gelb nimmt, was übrig bleibt.','Weckzeit: Der Wolf kommt um 12 Uhr nachts.\nDas Schaf will 3 Stunden und 15 Minuten früher wach sein.']},
   {id:'l4',world:1,name:'Schwarzes Schaf',sticks:4,wires:['rot','blau','gelb','gruen','schwarz'],ports:['sonne','mond','stern','herz'],
    solution:{schwarz:'mond',rot:'herz',blau:'stern',gruen:'sonne'},time:[9,20],timeLimit:110,
-   clues:['Ein Kabel ist das schwarze Schaf und bleibt lose. Es ist aber nicht das schwarze.','Das schwarze Kabel gehört zum Mond.','Lose bleibt das Kabel in der Farbe der Sonne.','Rot sitzt ganz außen, direkt neben Blau.','Weckzeit: 9 Uhr und so viele Minuten, wie Kabel mal Anschlüsse ergeben.']},
+   clues:['Ein Kabel ist das schwarze Schaf und bleibt lose.\nEs ist aber nicht das schwarze.','Das schwarze Kabel gehört zum Mond.','Lose bleibt das Kabel in der Farbe der Sonne.','Rot sitzt ganz außen, direkt neben Blau.','Weckzeit:\nStunde: 9\nMinuten: Kabel mal Anschlüsse.']},
   {id:'l5',world:1,name:'Geisterschaf',sticks:5,wires:['rot','blau','gelb','gruen','lila'],ports:['sonne','mond','stern','herz','blume'],
    solution:{lila:'blume',gruen:'herz',blau:'sonne',gelb:'mond',rot:'stern'},time:[10,50],timeLimit:100,
-   clues:['Die Blume blüht lila.','Grün wächst direkt neben der Blume.','Blau sitzt ganz links.','Gelb leuchtet nachts, aber nie neben dem Herz.','Weckzeit: Stunde = Kabel plus Anschlüsse. Minuten = Dynamitstangen mal zehn.']},
+   clues:['Die Blume blüht lila.','Grün wächst direkt neben der Blume.','Blau sitzt ganz links.','Gelb leuchtet nachts, aber nie neben dem Herz.','Weckzeit:\nStunde: Kabel plus Anschlüsse.\nMinuten: Dynamitstangen mal zehn.']},
   {id:'l6',world:2,name:'Der Wolf kommt',sticks:4,wires:['rot','blau','gelb','gruen'],ports:['sonne','mond','stern','herz'],
    solution:{gelb:'sonne',blau:'mond',rot:'stern',gruen:'herz'},time:[3,40],timeLimit:120,wolf:{every:[11,16],walk:9},
-   clues:['Ein Wolf schleicht herum und reißt Kabel raus. Tipp ihn an, dann haut er ab.','Gelb hängt an der Sonne.','Grün hängt am Herz.','Blau sitzt direkt neben Gelb.','Weckzeit: 3 Uhr und so viele Minuten, wie Kabel mal zehn.']},
+   clues:['Ein Wolf schleicht herum und reißt Kabel raus.\nTipp ihn an, dann haut er ab.','Gelb hängt an der Sonne.','Grün hängt am Herz.','Blau sitzt direkt neben Gelb.','Weckzeit:\nStunde: 3\nMinuten: Kabel mal zehn.']},
   {id:'l7',world:2,name:'Wolfsgeheul',sticks:5,wires:['rot','blau','gelb','gruen','lila'],ports:['sonne','mond','stern','herz','blume'],
    solution:{lila:'sonne',blau:'mond',gelb:'stern',gruen:'herz',rot:'blume'},time:[9,25],timeLimit:150,wolf:{every:[12,18],walk:9},
-   clues:['Hinweise mit Pfote stammen vom Wolf und sind gelogen: Das Gegenteil stimmt.',{t:'Rot hängt nicht ganz außen.',wolf:true},'Lila hängt ganz außen.',{t:'Gelb hängt nicht am Stern.',wolf:true},'Grün sitzt direkt neben Gelb.','Blau hängt an etwas, das nachts leuchtet.',{t:'Lila hängt an der Blume.',wolf:true},'Weckzeit: Stunde = Pfoten-Hinweise mal 3. Minuten = Kabel mal 5.']},
+   clues:['Hinweise mit Pfote stammen vom Wolf und sind gelogen.\nDas Gegenteil stimmt.',{t:'Rot hängt nicht ganz außen.',wolf:true},'Lila hängt ganz außen.',{t:'Gelb hängt nicht am Stern.',wolf:true},'Grün sitzt direkt neben Gelb.','Blau hängt an etwas, das nachts leuchtet.',{t:'Lila hängt an der Blume.',wolf:true},'Weckzeit:\nStunde: Pfoten-Hinweise mal 3.\nMinuten: Kabel mal 5.']},
   {id:'l8',world:2,name:'Das Rudel',sticks:6,wires:['rot','blau','gelb','gruen','weiss','orange'],ports:['sonne','mond','stern','herz','blume','glocke'],
    solution:{blau:'sonne',weiss:'mond',orange:'stern',rot:'herz',gruen:'blume',gelb:'glocke'},time:[7,45],timeLimit:150,wolf:{every:[9,14],walk:7.5},
-   clues:['Pfoten-Hinweise sind gelogen: Das Gegenteil stimmt.','Das Herz ist rot.',{t:'Weiß hängt nicht am Mond.',wolf:true},'Orange sitzt direkt neben Weiß.',{t:'Gelb hängt an der Sonne.',wolf:true},'Grün sitzt direkt neben dem Herz.','Blau hängt ganz außen.',{t:'Gelb und Grün sind keine Nachbarn.',wolf:true},'Weckzeit: eine Viertelstunde, bevor das Rudel um 8 Uhr jagt.']},
+   clues:['Pfoten-Hinweise sind gelogen.\nDas Gegenteil stimmt.','Das Herz ist rot.',{t:'Weiß hängt nicht am Mond.',wolf:true},'Orange sitzt direkt neben Weiß.',{t:'Gelb hängt an der Sonne.',wolf:true},'Grün sitzt direkt neben dem Herz.','Blau hängt ganz außen.',{t:'Gelb und Grün sind keine Nachbarn.',wolf:true},'Weckzeit:\neine Viertelstunde, bevor das Rudel um 8 Uhr jagt.']},
   {id:'l9',world:2,name:'Falscher Pelz',sticks:5,wires:['rot','blau','gelb','gruen','weiss','schwarz'],ports:['sonne','mond','stern','herz','blume'],
    solution:{gelb:'sonne',weiss:'mond',blau:'stern',rot:'herz',gruen:'blume'},time:[11,30],timeLimit:160,wolf:{every:[10,15],walk:7.5},
-   clues:['Einer der Kabel-Hinweise stammt vom Wolf und ist gelogen. Welcher, verrät er nicht.','Schwarz bleibt lose.','Weiß hängt am Mond.','Rot hängt am Herz.','Gelb hängt am Mond.','Blau sitzt direkt neben Weiß.','Grün hängt ganz außen.','Gelb und Grün sind keine Nachbarn.','Gelb hängt weiter links als Grün.','Blau hängt nicht an der Sonne.','Weckzeit (ehrlich): halb zwölf.']},
+   clues:['Einer der Kabel-Hinweise stammt vom Wolf und ist gelogen.\nWelcher, verrät er nicht.','Schwarz bleibt lose.','Weiß hängt am Mond.','Rot hängt am Herz.','Gelb hängt am Mond.','Blau sitzt direkt neben Weiß.','Grün hängt ganz außen.','Gelb und Grün sind keine Nachbarn.','Gelb hängt weiter links als Grün.','Blau hängt nicht an der Sonne.','Weckzeit (ehrlich):\nhalb zwölf.']},
   {id:'l10',world:2,name:'Leitwolf',sticks:6,wires:['rot','blau','gelb','gruen','weiss','orange'],ports:['sonne','mond','stern','herz','blume','glocke'],
    solution:{orange:'sonne',weiss:'mond',blau:'stern',rot:'herz',gruen:'blume',gelb:'glocke'},time:[3,30],timeLimit:170,wolf:{every:[7,11],walk:7,both:true},
-   clues:['Vorsicht: Heute kommen Wölfe von beiden Seiten.','Einer der Kabel-Hinweise ist gelogen.','Orange hängt ganz außen.','Rot hängt an der Blume.','Blau hängt am Stern.','Grün hängt weiter links als Gelb.','Weiß sitzt direkt neben Blau.','Rot hängt am Herz.','Orange und Grün sind keine Nachbarn.','Gelb hängt ganz außen.','Grün hängt nicht am Herz.','Weckzeit (ehrlich): Stunde = alle Glocken an der Bombe, auch die am Wecker. Minuten = Dynamitstangen mal fünf.']},
+   clues:['Vorsicht: Heute kommen Wölfe von beiden Seiten.\nUnd einer der Kabel-Hinweise ist gelogen.','Orange hängt ganz außen.','Rot hängt an der Blume.','Blau hängt am Stern.','Grün hängt weiter links als Gelb.','Weiß sitzt direkt neben Blau.','Rot hängt am Herz.','Orange und Grün sind keine Nachbarn.','Gelb hängt ganz außen.','Grün hängt nicht am Herz.','Weckzeit (ehrlich):\nStunde: alle Glocken an der Bombe, auch die am Wecker.\nMinuten: Dynamitstangen mal fünf.']},
   {id:'l11',world:3,name:'Gute Nacht',sticks:5,wires:['rot','blau','gelb','gruen','weiss'],ports:['sonne','mond','stern','herz','blume'],
    solution:{rot:'sonne',weiss:'mond',blau:'stern',gruen:'herz',gelb:'blume'},time:[10,10],timeLimit:150,night:true,dark:true,wolf:{every:[14,20],walk:9.5},
-   clues:['Stockdunkel! Wohin dein Finger oder die Maus zeigt, leuchtet die Taschenlampe. Der Wolf schleicht auch im Dunkeln herum.','Weiß hängt am Mond.','Rot hängt direkt links neben Weiß.','Grün hängt am Herz.','Gelb hängt weiter rechts als Blau.','Weckzeit: zehn nach zehn.']},
+   clues:['Stockdunkel! Wohin dein Finger oder die Maus zeigt, leuchtet die Taschenlampe.\nDer Wolf schleicht auch im Dunkeln herum.','Weiß hängt am Mond.','Rot hängt direkt links neben Weiß.','Grün hängt am Herz.','Gelb hängt weiter rechts als Blau.','Weckzeit:\nzehn nach zehn.']},
   {id:'l12',world:3,name:'Einschlafhilfe',sticks:4,wires:['rot','blau','gelb','lila'],ports:['sonne','mond','stern','herz'],
    solution:{lila:'stern',gelb:'mond',rot:'herz',blau:'sonne'},timeFn:n=>[n,30],count:{min:3,max:9},timeLimit:140,night:true,wolf:{every:[13,19],walk:9},
-   clues:['Gleich springen Schafe über den Zaun. Wenn „Jetzt zählen!“ erscheint, gut aufpassen: Sie springen nur einmal. Solange gezählt wird, ruht die Lunte.','Lila hängt nicht ganz außen.','Gelb hängt direkt links neben Lila.','Rot hängt am Herz.','Blau hängt ganz außen.','Weckzeit: Stunde = gezählte Schafe. Minuten = 30.']},
+   clues:['Gleich springen Schafe über den Zaun.\nWenn „Jetzt zählen!“ erscheint, gut aufpassen: Sie springen nur einmal.\nSolange gezählt wird, ruht die Lunte.','Lila hängt nicht ganz außen.','Gelb hängt direkt links neben Lila.','Rot hängt am Herz.','Blau hängt ganz außen.','Weckzeit:\nStunde: gezählte Schafe.\nMinuten: 30']},
   {id:'l13',world:3,name:'Dämmerung',sticks:5,wires:['rot','blau','gelb','gruen','lila'],ports:['sonne','mond','stern','herz','blume'],
    solution:{lila:'blume',rot:'herz',gelb:'sonne',blau:'mond',gruen:'stern'},time:[7,15],timeLimit:150,daySwitch:35,nightSwap:true,intro:'nightRule',wolf:{every:[14,20],walk:9},
-   clues:['Neue Nachtregel: Wird es Nacht, tauschen Sonne und Mond die Plätze. Was an die Sonne gehört, kommt nachts an den Mond, und umgekehrt.','Hier wird es nach einer Weile Nacht. Wer dann scharf stellt, muss vorher umstecken.','Lila hängt an der Blume.','Rot hängt am Herz.','Gelb hängt an der Sonne.','Blau sitzt direkt neben Gelb.','Grün nimmt, was übrig bleibt.','Weckzeit: Viertel nach sieben.']},
+   clues:['Neue Nachtregel: Wird es Nacht, tauschen Sonne und Mond die Plätze.\nWas an die Sonne gehört, kommt nachts an den Mond, und umgekehrt.','Hier wird es nach einer Weile Nacht.\nWer dann scharf stellt, muss vorher umstecken.','Lila hängt an der Blume.','Rot hängt am Herz.','Gelb hängt an der Sonne.','Blau sitzt direkt neben Gelb.','Grün nimmt, was übrig bleibt.','Weckzeit:\nViertel nach sieben.']},
   {id:'l14',world:3,name:'Mondschaf',sticks:4,wires:['rot','blau','gelb','weiss'],ports:['sonne','mond','stern','herz'],
    solution:{weiss:'mond',blau:'sonne',rot:'stern',gelb:'herz'},timeFn:n=>[n,45],count:{min:4,max:10,decoy:true},timeLimit:150,cycle:{day:[22,32],night:[14,20]},nightSwap:true,darkAtNight:true,wolf:{every:[12,18],walk:8.5},
-   clues:['Erst zählen: Nur echte Schafe zählen, Wölfe im Schafspelz nicht!','Danach wird es immer mal wieder Nacht. Es gilt die Nachtregel: Sonne und Mond tauschen.','Weiß hängt am Mond.','Blau sitzt direkt neben Weiß.','Rot hängt nicht ganz außen.','Gelb nimmt, was übrig bleibt.','Weckzeit: Stunde = echte Schafe. Minuten = 45.']},
+   clues:['Erst zählen: Nur echte Schafe zählen, Wölfe im Schafspelz nicht!','Danach wird es immer mal wieder Nacht.\nEs gilt die Nachtregel: Sonne und Mond tauschen.','Weiß hängt am Mond.','Blau sitzt direkt neben Weiß.','Rot hängt nicht ganz außen.','Gelb nimmt, was übrig bleibt.','Weckzeit:\nStunde: echte Schafe.\nMinuten: 45']},
   {id:'l15',world:3,name:'Mitternacht',sticks:5,wires:['rot','blau','gelb','gruen','weiss'],ports:['sonne','mond','stern','herz','blume'],
    solution:{rot:'sonne',weiss:'mond',gelb:'stern',gruen:'herz',blau:'blume'},time:[11,55],timeLimit:170,cycle:{day:[20,30],night:[15,22]},nightSwap:true,darkAtNight:true,wolf:{every:[12,18],walk:8.5},
-   clues:['Pfoten-Hinweise sind gelogen: Das Gegenteil stimmt. Es wird immer mal wieder Nacht und stockdunkel, dann gilt die Nachtregel.',{t:'Weiß hängt nicht am Mond.',wolf:true},'Rot hängt ganz außen.',{t:'Grün sitzt direkt neben Weiß.',wolf:true},'Rot hängt an der Sonne.','Gelb hängt am Stern.','Blau hängt weiter rechts als Grün.','Weckzeit: fünf vor zwölf.']},
+   clues:['Pfoten-Hinweise sind gelogen: Das Gegenteil stimmt.\nEs wird immer mal wieder Nacht und stockdunkel, dann gilt die Nachtregel.',{t:'Weiß hängt nicht am Mond.',wolf:true},'Rot hängt ganz außen.',{t:'Grün sitzt direkt neben Weiß.',wolf:true},'Rot hängt an der Sonne.','Gelb hängt am Stern.','Blau hängt weiter rechts als Grün.','Weckzeit:\nfünf vor zwölf.']},
   {id:'l16',world:4,name:'Kein Saft',sticks:4,wires:['rot','blau','gelb'],ports:['sonne','mond','stern'],
    solution:{rot:'sonne',gelb:'mond',blau:'stern'},time:[12,25],timeLimit:150,wolf:{every:[14,20],walk:9},power:{bats:1,need:12,cables:['rot','schwarz']},
-   clues:['Die Bombe hat keinen Saft. Verbinde Batterie und Bombe mit den Starthilfekabeln: Plus an Plus, Minus an Minus.','Gelb hängt am Mond.','Rot hängt nicht am Stern.','Blau nimmt, was übrig bleibt.','Weckzeit: Stunde = Mähgawatt der Batterie. Minuten = alle Kabel mal fünf.']},
+   clues:['Die Bombe hat keinen Saft.\nVerbinde Batterie und Bombe mit den Starthilfekabeln: Plus an Plus, Minus an Minus.','Gelb hängt am Mond.','Rot hängt nicht am Stern.','Blau nimmt, was übrig bleibt.','Weckzeit:\nStunde: Mähgawatt der Batterie.\nMinuten: alle Kabel mal fünf.']},
   {id:'l17',world:4,name:'Kurzschur',sticks:4,wires:['rot','blau','gelb','gruen'],ports:['sonne','mond','stern','herz'],
    solution:{gruen:'sonne',rot:'mond',blau:'stern',gelb:'herz'},time:[2,30],timeLimit:150,wolf:{every:[13,19],walk:9},power:{bats:1,need:12,dirty:true,cables:['schwarz','schwarz']},
-   clues:['Die Batterie ist so verdreckt, dass man Plus und Minus nicht erkennt. Falsch gepolt gibt es eine Kurzschur!','Der Minuspol der Batterie zeigt zur Bombe.','Grün hängt ganz außen.','Rot sitzt direkt neben Grün.','Blau hängt am Stern.','Gelb hängt nicht an der Sonne.','Weckzeit: halb drei.']},
+   clues:['Die Batterie ist so verdreckt, dass man Plus und Minus nicht erkennt.\nFalsch gepolt gibt es eine Kurzschur!','Der Minuspol der Batterie zeigt zur Bombe.','Grün hängt ganz außen.','Rot sitzt direkt neben Grün.','Blau hängt am Stern.','Gelb hängt nicht an der Sonne.','Weckzeit:\nhalb drei.']},
   {id:'l18',world:4,name:'Schafskälte',sticks:3,wires:['rot','blau','weiss'],ports:['sonne','mond','stern'],
    solution:{rot:'sonne',blau:'mond',weiss:'stern'},time:[5,45],timeLimit:100,frost:true,wolf:{every:[12,18],walk:8.5},power:{bats:1,need:12,cables:['rot','schwarz']},
-   clues:['Schafskälte! Alles ist vereist, und die kalte Batterie lässt die Lunte schneller brennen. Tipp auf die Schilder, um das Eis wegzukratzen.','Starthilfe wie immer: Plus an Plus, Minus an Minus.','Weiß hängt am Stern.','Blau hängt nicht an der Sonne.','Weckzeit: Viertel vor sechs.']},
+   clues:['Schafskälte! Alles ist vereist, und die kalte Batterie lässt die Lunte schneller brennen.\nTipp auf die Schilder, um das Eis wegzukratzen.','Starthilfe wie immer: Plus an Plus, Minus an Minus.','Weiß hängt am Stern.','Blau hängt nicht an der Sonne.','Weckzeit:\nViertel vor sechs.']},
   {id:'l19',world:4,name:'Doppelbock',sticks:4,wires:['blau','gelb','gruen'],ports:['sonne','mond','stern'],
    solution:{blau:'sonne',gelb:'mond',gruen:'stern'},time:[6,10],timeLimit:170,wolf:{every:[13,19],walk:9},power:{bats:2,need:24,cables:['rot','schwarz','schwarz']},
-   clues:['Die Bombe braucht 24 Mähgawatt, eine Batterie hat nur 12. Schalte beide hintereinander: Minus der einen an Plus der anderen.','Dann das freie Plus an Plus der Bombe und das freie Minus an Minus der Bombe.','Grün hängt ganz rechts.','Blau hängt nicht neben Grün.','Weckzeit: Stunde = alle Pole an Batterien und Bombe zusammen. Minuten = 10.']},
+   clues:['Die Bombe braucht 24 Mähgawatt, eine Batterie hat nur 12.\nSchalte beide hintereinander: Minus der einen an Plus der anderen.','Dann das freie Plus an Plus der Bombe und das freie Minus an Minus der Bombe.','Grün hängt ganz rechts.','Blau hängt nicht neben Grün.','Weckzeit:\nStunde: alle Pole an Batterien und Bombe zusammen.\nMinuten: 10']},
   {id:'l20',world:4,name:'Hochspannung',sticks:5,wires:['rot','blau','gelb','gruen','lila'],ports:['sonne','mond','stern','herz','blume'],
    solution:{lila:'blume',gelb:'herz',rot:'mond',blau:'stern',gruen:'sonne'},time:[12,20],timeLimit:170,power:{bats:1,need:12,dirty:true,cables:['rot','schwarz']},wolf:{every:[12,17],walk:8},
-   clues:['Pfoten-Hinweise sind gelogen: Das Gegenteil stimmt. Die Batterie ist wieder verdreckt.',{t:'Der Pluspol der Batterie zeigt zur Bombe.',wolf:true},'Lila hängt an der Blume.',{t:'Rot hängt ganz außen.',wolf:true},'Gelb sitzt direkt neben Lila.',{t:'Blau hängt am Mond.',wolf:true},'Grün hängt nicht am Stern.','Blau hängt weiter rechts als Rot.','Weckzeit: Stunde = Pfoten-Hinweise mal 4. Minuten = 20.']},
+   clues:['Pfoten-Hinweise sind gelogen: Das Gegenteil stimmt.\nDie Batterie ist wieder verdreckt.',{t:'Der Pluspol der Batterie zeigt zur Bombe.',wolf:true},'Lila hängt an der Blume.',{t:'Rot hängt ganz außen.',wolf:true},'Gelb sitzt direkt neben Lila.',{t:'Blau hängt am Mond.',wolf:true},'Grün hängt nicht am Stern.','Blau hängt weiter rechts als Rot.','Weckzeit:\nStunde: Pfoten-Hinweise mal 4.\nMinuten: 20']},
   {id:'l21',world:5,name:'Gatter auf',sticks:4,wires:['rot','blau','gelb','gruen'],ports:['sonne','mond','stern','herz'],
    solution:{blau:'herz',gelb:'stern',rot:'sonne',gruen:'mond'},time:[4,20],timeLimit:150,gate:{every:[14,22],grace:7},wolf:{every:[16,22],walk:9},
-   clues:['Das Gatter zur Koppel geht immer wieder auf. Schließ es schnell (antippen oder „Gatter zu!“), sonst holt sich der Wolf ein Schaf aus deiner Herde. Für immer!','Blau hängt am Herz.','Gelb sitzt direkt neben Blau.','Rot hängt nicht am Mond.','Grün nimmt, was übrig bleibt.','Weckzeit: zwanzig nach vier.']},
+   clues:['Das Gatter zur Koppel geht immer wieder auf.\nSchließ es schnell (antippen oder „Gatter zu!“), sonst holt sich der Wolf ein Schaf aus deiner Herde. Für immer!','Blau hängt am Herz.','Gelb sitzt direkt neben Blau.','Rot hängt nicht am Mond.','Grün nimmt, was übrig bleibt.','Weckzeit:\nzwanzig nach vier.']},
   {id:'l22',world:5,name:'Ausreißer',sticks:5,wires:['rot','blau','gelb','gruen','lila'],ports:['sonne','mond','stern','herz','blume'],
    solution:{lila:'blume',gruen:'herz',rot:'mond',blau:'sonne',gelb:'stern'},time:[8,30],timeLimit:160,gate:{every:[14,20],grace:7,runaway:true},wolf:{every:[16,22],walk:9},
-   clues:['Durch das offene Gatter büxen Schafe aus und stellen sich auf deine Kabel. Tipp sie an, dann trotten sie zurück.','Lila hängt ganz außen.','Grün hängt direkt neben Lila.','Rot hängt am Mond.','Blau hängt weiter links als Gelb.','Gelb hängt nicht am Herz.','Weckzeit: halb neun.']},
+   clues:['Durch das offene Gatter büxen Schafe aus und stellen sich auf deine Kabel.\nTipp sie an, dann trotten sie zurück.','Lila hängt ganz außen.','Grün hängt direkt neben Lila.','Rot hängt am Mond.','Blau hängt weiter links als Gelb.','Gelb hängt nicht am Herz.','Weckzeit:\nhalb neun.']},
   {id:'l23',world:5,name:'Nachtwache',sticks:4,wires:['rot','blau','gelb','weiss'],ports:['sonne','mond','stern','herz'],
    solution:{weiss:'sonne',gelb:'herz',rot:'stern',blau:'mond'},time:[10,0],timeLimit:150,night:true,dark:true,gate:{every:[14,20],grace:8,runaway:true},wolf:{every:[16,22],walk:9},
-   clues:['Nachts an der Koppel: stockdunkel, das Gatter geht auf, und der Wolf ist unterwegs.','Weiß hängt an der Sonne.','Rot hängt nicht neben Weiß.','Gelb hängt am Herz.','Blau nimmt, was übrig bleibt.','Weckzeit: zwei Stunden vor Mitternacht.']},
+   clues:['Nachts an der Koppel:\nstockdunkel, das Gatter geht auf, und der Wolf ist unterwegs.','Weiß hängt an der Sonne.','Rot hängt nicht neben Weiß.','Gelb hängt am Herz.','Blau nimmt, was übrig bleibt.','Weckzeit:\nzwei Stunden vor Mitternacht.']},
   {id:'l24',world:5,name:'Wolfsstunde',sticks:4,wires:['rot','blau','gelb'],ports:['sonne','mond','stern'],
    solution:{gelb:'mond',blau:'sonne',rot:'stern'},time:[4,40],timeLimit:170,power:{bats:1,need:12,cables:['rot','schwarz']},gate:{every:[13,19],grace:6,runaway:true},wolf:{every:[13,18],walk:8},
-   clues:['Gatter, Wolf und Batterie: Erst Strom anschließen, dabei die Koppel im Auge behalten.','Gelb hängt nicht ganz außen.','Blau hängt links von Rot.','Weckzeit: Stunde = alle Pole an Batterie und Bombe. Minuten = 40.']},
+   clues:['Gatter, Wolf und Batterie:\nErst Strom anschließen, dabei die Koppel im Auge behalten.','Gelb hängt nicht ganz außen.','Blau hängt links von Rot.','Weckzeit:\nStunde: alle Pole an Batterie und Bombe.\nMinuten: 40']},
   {id:'l25',world:5,name:'Herdenschutz',sticks:6,wires:['rot','blau','gelb','gruen','weiss'],ports:['sonne','mond','stern','herz','blume'],
    solution:{rot:'sonne',gruen:'mond',gelb:'stern',blau:'herz',weiss:'blume'},time:[12,15],timeLimit:190,cycle:{day:[22,30],night:[15,20]},nightSwap:true,darkAtNight:true,gate:{every:[13,19],grace:6,runaway:true},wolf:{every:[13,18],walk:8},
-   clues:['Das Finale: Pfoten-Hinweise lügen, nachts gilt die Nachtregel (Sonne ⇄ Mond), und das Gatter geht auf.',{t:'Rot hängt nicht an der Sonne.',wolf:true},'Weiß hängt ganz außen.',{t:'Gelb sitzt direkt neben Rot.',wolf:true},'Grün hängt nicht am Herz.','Blau hängt weiter rechts als Gelb.','Weckzeit: Viertel nach zwölf.']},
+   clues:['Das Finale:\nPfoten-Hinweise lügen.\nNachts gilt die Nachtregel (Sonne ⇄ Mond).\nDas Gatter geht auf.',{t:'Rot hängt nicht an der Sonne.',wolf:true},'Weiß hängt ganz außen.',{t:'Gelb sitzt direkt neben Rot.',wolf:true},'Grün hängt nicht am Herz.','Blau hängt weiter rechts als Gelb.','Weckzeit:\nViertel nach zwölf.']},
 ];
 const WORLDS=['Weide','Wolf','Nachtweide','Mähgawatt','Offene Koppel'];
 const SUN_I='<svg class="ph-i" viewBox="0 0 20 20" aria-label="Tag"><circle cx="10" cy="10" r="4" fill="#ffb800" stroke="#1d1a2b" stroke-width="1.5"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2L16 16M4 16l1.8-1.8M14.2 5.8L16 4" stroke="#1d1a2b" stroke-width="1.8" stroke-linecap="round"/></svg>';
@@ -584,6 +592,20 @@ const SFX={
     return stop;
   },
 };
+/* Vibration: Android per navigator.vibrate, iPhone (Safari 18+) per Schalter-Trick, dort nur direkt beim Antippen */
+const iosHap=(()=>{if('vibrate' in navigator)return null;try{const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;l.setAttribute('aria-hidden','true');
+  l.style.cssText='position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;pointer-events:none';l.appendChild(i);document.body.appendChild(l);return l;}catch(_){return null;}})();
+let lastBuzz=0;
+function buzz(p){
+  try{const now=performance.now();
+    if(navigator.vibrate){if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;if(typeof p==='number'&&now-lastBuzz<40)return;lastBuzz=now;navigator.vibrate(p);}
+    else if(iosHap&&now-lastBuzz>60){lastBuzz=now;iosHap.click();}
+  }catch(_){}
+}
+const HAPTIC={select:14,deselect:8,connect:[18,30,28],clamp:[18,30,28],unplug:20,dial:7,ratchet:7,armClick:45,plonk:25,yelp:25,scrape:9,
+  growl:[120,70,120],creak:[90,60,90,60,90],howl:[220,90,220],zap:[160,40,160],fizzle:[70,50,70],poof:[260,90,320],alarm:[300,120,300],warn:[45],jingle:[30,40,30,40,110],beep:15,cricket:20};
+for(const k in HAPTIC){const f=SFX[k];SFX[k]=function(...a){buzz(HAPTIC[k]);return f.apply(SFX,a);};}
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('button,.lvl-tile,[data-sheet]')&&!e.target.closest('.slide-wrap'))buzz(10);},true);
 const ICON_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const ICON_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
 function renderSoundBtn(){const b=$('#soundBtn');b.innerHTML=SFX.on?ICON_ON:ICON_OFF;b.setAttribute('aria-label',SFX.on?'Ton aus':'Ton an');}
@@ -1253,11 +1275,17 @@ function renderClues(){
   const lv=LEVELS[cur];
   $('#lvlNum').textContent=`Level ${cur+1}/${LEVELS.length}`;
   $('#lvlName').textContent=lv.name;
-  $('#clues').innerHTML=lv.clues.map(c=>typeof c==='string'?`<li>${c}</li>`:c.phase?`<li class="ph-${c.phase}" data-phase="${c.phase}">${clueHTML(c)}</li>`:`<li class="wolf">${clueHTML(c)}</li>`).join('');
+  $('#clues').innerHTML=lv.clues.map(c=>typeof c==='string'?`<li>${clueHTML(c)}</li>`:c.phase?`<li class="ph-${c.phase}" data-phase="${c.phase}">${clueHTML(c)}</li>`:`<li class="wolf">${clueHTML(c)}</li>`).join('');
   renderCards();
 }
 function renderWires(){}
-const clueHTML=c=>typeof c==='string'?c:c.phase?`${c.phase==='day'?SUN_I:MOON_I}${c.t}`:`${PAW}${c.t}`;
+function fmtClue(t){
+  return t.split('\n').map((l,i)=>{let m;
+    if(i===0&&(m=l.match(/^(Weckzeit[^:]*|Das Finale):\s*(.*)$/)))return `<b class="ck">${m[1]}</b>${m[2]?'<br>'+m[2]:''}`;
+    if((m=l.match(/^(Stunde|Minuten):\s*(.*)$/)))return `<b>${m[1]}:</b> ${m[2]}`;
+    return l;}).join('<br>');
+}
+const clueHTML=c=>typeof c==='string'?fmtClue(c):c.phase?`${c.phase==='day'?SUN_I:MOON_I}${fmtClue(c.t)}`:`${PAW}${fmtClue(c.t)}`;
 function markPhase(){document.querySelectorAll('[data-phase]').forEach(el=>el.classList.toggle('off',el.dataset.phase!==phase));}
 const MOBILE_Q=matchMedia('(max-width:760px) and (orientation:portrait), (max-width:520px)');
 const slideWrap=document.querySelector('.slide-wrap'),cardsEl=$('#cards'),dotsEl=$('#dots');
@@ -1267,10 +1295,10 @@ function renderCards(){
   $('#panel').appendChild(slideWrap);
   const intro=cur===0?'<p class="cc-how">Kabel aus dem Gras ins passende Loch ziehen. Den Minutenzeiger am Wecker im Kreis drehen. Antippen zeigt den ganzen Zettel.</p>':'';
   let h=`<article class="cc cc-title" data-sheet><span class="cc-k">Hinweiszettel · Level ${cur+1}/${LEVELS.length}</span><h2 class="cc-name">${lv.name}</h2>${intro}<span class="cc-hint">Nach links wischen für die Hinweise</span></article>`;
-  lv.clues.forEach((c,i)=>{const cls=typeof c==='string'?'':c.phase?` ph-${c.phase}`:' wolf',ph=c&&c.phase?` data-phase="${c.phase}"`:'';h+=`<article class="cc${cls}"${ph} data-sheet><span class="cc-k">Hinweis ${i+1}/${n}</span><p class="cc-t">${clueHTML(c)}</p></article>`;});
-  h+=`<article class="cc cc-arm"><span class="cc-k">Scharf stellen</span><p class="cc-t">Alles gesteckt und gestellt? Dann das Schaf rüberschieben.</p><div id="slideSlot"></div></article>`;
+  lv.clues.forEach((c,i)=>{const last=i===n-1,cls=(typeof c==='string'?'':c.phase?` ph-${c.phase}`:' wolf')+(last?' cc-arm':''),ph=c&&c.phase?` data-phase="${c.phase}"`:'';
+    h+=`<article class="cc${cls}"${ph} data-sheet><span class="cc-k">Hinweis ${i+1}/${n}</span><p class="cc-t">${clueHTML(c)}</p>${last?'<div id="slideSlot"></div>':''}</article>`;});
   cardsEl.innerHTML=h;cardsEl.scrollLeft=0;
-  dotsEl.innerHTML=Array.from({length:n+2},(_,i)=>`<button aria-label="Karte ${i+1}" data-i="${i}"${i===0?' class="on"':''}></button>`).join('');
+  dotsEl.innerHTML=Array.from({length:n+1},(_,i)=>`<button aria-label="Karte ${i+1}" data-i="${i}"${i===0?' class="on"':''}></button>`).join('');
   placeSlider();markPhase();
 }
 function placeSlider(){
@@ -1287,7 +1315,7 @@ function cardIndex(){
 cardsEl.addEventListener('scroll',()=>{const k=cardIndex();[...dotsEl.children].forEach((d,i)=>d.classList.toggle('on',i===k));},{passive:true});
 dotsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=cardsEl.children[+b.dataset.i];if(!c)return;
   const pad=parseFloat(getComputedStyle(cardsEl).paddingLeft)||0;cardsEl.scrollTo({left:c.offsetLeft-pad,behavior:reduceMotion?'auto':'smooth'});});
-cardsEl.addEventListener('click',e=>{if(e.target.closest('[data-sheet]'))openSheet();});
+cardsEl.addEventListener('click',e=>{if(e.target.closest('.slide-wrap'))return;if(e.target.closest('[data-sheet]'))openSheet();});
 function openSheet(){
   const lv=LEVELS[cur];$('#sheetNum').textContent=`Level ${cur+1}/${LEVELS.length}`;$('#sheetName').textContent=lv.name;
   $('#sheetClues').innerHTML=$('#clues').innerHTML;$('#noteSheet').hidden=false;setTimeout(()=>$('#sheetClose').focus(),30);
@@ -1317,19 +1345,20 @@ function renderSlide(){
   fill.style.width=(sl.p>0.001?px+knob.offsetWidth/2+6:0)+'px';
 }
 function animateSlideTo(v,ms=300){const from=sl.p;return tween(ms/1000,k=>{sl.p=from+(v-from)*k;renderSlide();},E.outCubic);}
-knob.addEventListener('pointerdown',e=>{
-  SFX.init();if(sl.locked||busy)return;
-  sl.on=true;sl.x0=e.clientX;sl.p0=sl.p;try{knob.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();
+const slideWrapEl=slide.parentNode;
+slideWrapEl.addEventListener('pointerdown',e=>{
+  SFX.init();e.stopPropagation();if(sl.locked||busy)return;
+  sl.on=true;sl.x0=e.clientX;sl.p0=sl.p;slide.classList.add('grab');try{slideWrapEl.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();buzz(14);
 });
-knob.addEventListener('pointermove',e=>{
+slideWrapEl.addEventListener('pointermove',e=>{
   if(!sl.on)return;const d=(e.clientX-sl.x0)/slideMax();
   sl.p=clamp(sl.p0+d,0,1);const st=Math.floor(sl.p*10);if(st!==sl.step){sl.step=st;SFX.ratchet();}renderSlide();
 });
 function endSlide(){
-  if(!sl.on)return;sl.on=false;
+  if(!sl.on)return;sl.on=false;slide.classList.remove('grab');
   if(sl.p>0.88){animateSlideTo(1,120).then(triggerArm);}else{animateSlideTo(0,350);}
 }
-knob.addEventListener('pointerup',endSlide);knob.addEventListener('pointercancel',endSlide);
+slideWrapEl.addEventListener('pointerup',endSlide);slideWrapEl.addEventListener('pointercancel',endSlide);slideWrapEl.addEventListener('lostpointercapture',endSlide);
 knob.addEventListener('keydown',e=>{
   if(['Enter',' ','ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();SFX.init();if(sl.locked||busy)return;animateSlideTo(1,500).then(triggerArm);}
 });
@@ -1555,7 +1584,7 @@ function showPeek(name,w){
   const chip=w&&!w.clamp&&WIRE[w.name]?`<span class="pk-wire" style="--wc:${WIRE[w.name].css}"></span><span class="pk-arrow">→</span>`:'';
   peekEl.innerHTML=`${chip}<img src="${peekImg(inf.img)}" alt=""><span class="pk-txt"><b>${inf.label}</b>${inf.sub?`<small>${inf.sub}</small>`:''}</span>`;
   peekEl.hidden=false;peekEl.classList.remove('pop');void peekEl.offsetWidth;peekEl.classList.add('pop');
-  placePeek();try{navigator.vibrate&&navigator.vibrate(12);}catch(_){}
+  placePeek();buzz(12);
 }
 function hidePeek(){peekKey=null;peekEl.hidden=true;}
 function placePeek(){
@@ -1662,7 +1691,7 @@ function onPick(ud){
   if(ud&&ud.type==='stray'){sendStrayHome(ud.st);return;}
   if(ud&&ud.type==='plug'&&ud.wire.blocked){toast('Da steht ein Schaf drauf! Tipp erst das Schaf an.','warn',2200);return;}
   if(ud&&ud.type==='frost'){scrapeFrost(ud.mesh);return;}
-  if(ud&&ud.type==='clock'){toast('Zum Einstellen den Minutenzeiger am Wecker im Kreis ziehen. Mit der Maus geht auch das Mausrad.','info',2800);return;}
+  if(ud&&ud.type==='clock'){buzz(10);toast('Zum Einstellen den Minutenzeiger am Wecker im Kreis ziehen. Mit der Maus geht auch das Mausrad.','info',2800);return;}
   if(!ud){if(selected){selected=null;SFX.deselect();renderWires();}return;}
   if(ud.type==='plug'){
     const w=ud.wire;
