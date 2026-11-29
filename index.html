@@ -1437,7 +1437,11 @@ function addAcc(head,kind,col,body){
 function sparkTick(sp,i,hot){sp.forEach((s,k)=>{const v=Math.sin(T*(hot?17:7)+k*2.3+i)*Math.sin(T*3.1+k);s.visible=v>(hot?0.1:0.55);s.scale.setScalar(0.8+Math.abs(Math.sin(T*40+k))*0.6);s.rotation.y=T*5+k;});}
 function sheepOpts(id){const d=SHEEP_DEF[id]||{};return {seasonWool:!!d.seasonWool,face:d.face,wool:d.wool,skin:d.skin,ghost:!!d.ghost,shorn:!!d.shorn,wolfEars:!!d.wolfEars,spots:!!d.spots,frizz:!!d.frizz,spark:!!d.spark,acc:d.acc};}
 const SHORN=makeSheep({shorn:true});SHORN.g.visible=false;scene.add(SHORN.g);let shornT0=0;
-const SH=makeSheep(),sheep=SH.g,sheepHead=SH.head,sheepMouth=SH.mouth;let sheepT0=0,sheepMode='win';
+let SH=makeSheep(),sheep=SH.g,sheepHead=SH.head,sheepMouth=SH.mouth,sheepSize=1,sheepId=null;let sheepT0=0,sheepMode='win';
+/* Das Schaf, das aus der Bombe springt, ist genau das Schaf, das man in diesem Level befreit */
+function setWinSheep(id){if(id===sheepId)return;const vis=sheep.visible,pos=sheep.position.clone(),rot=sheep.rotation.clone(),sc=sheep.scale.x;
+  scene.remove(sheep);disposeTree(sheep);SH=makeSheep(sheepOpts(id));sheep=SH.g;sheepHead=SH.head;sheepMouth=SH.mouth;sheepId=id;sheepSize=(SHEEP_DEF[id]&&SHEEP_DEF[id].size)||1;
+  sheep.position.copy(pos);sheep.rotation.copy(rot);sheep.scale.setScalar(sc);sheep.visible=vis;scene.add(sheep);}
 sheep.position.set(0,GROUND,0.55);sheep.visible=false;scene.add(sheep);
 
 function makeWolf(o={}){
@@ -1788,7 +1792,7 @@ async function timeoutSequence(){
   if(award(LEVELS[cur].id,1))banner('+1 Dynamitstange fürs Mitspielen! Das nächste Level ist frei.',3200,'');
   setFuse(0.04);SFX.fizzle();smokePuff();shake=reduceMotion?0.05:0.3;
   await wait(650);
-  sheepMode='flee';sheep.visible=true;sheep.scale.setScalar(0.9);sheep.position.set(0.4,GROUND,1.3);sheep.rotation.set(0,Math.PI/2,0);sheepHead.rotation.x=0;
+  sheepMode='flee';sheep.visible=true;sheep.scale.setScalar(0.9*sheepSize);sheep.position.set(0.4,GROUND,1.3);sheep.rotation.set(0,Math.PI/2,0);sheepHead.rotation.x=0;
   SFX.bleat(1.3,0.5,0.5);
   toast('<b>Lunte abgebrannt!</b> Pfft. Das Schaf ist beleidigt abgehauen. Neuer Versuch.','warn',3400);
   await tween(1.6,k=>{sheep.position.x=0.4+k*9;sheep.position.y=GROUND+Math.abs(Math.sin(k*Math.PI*6))*0.5;},k=>k);
@@ -1840,7 +1844,7 @@ async function sheepToHerd(){
   const [hx,hz]=HERD_POS[cur%HERD_POS.length];sheepMode='jump';
   const from=sheep.position.clone(),to=new THREE.Vector3(hx,GROUND,hz),s0=sheep.scale.x;
   sheep.rotation.set(0,Math.atan2(to.x-from.x,to.z-from.z),0);SFX.hop(false);
-  await tween(reduceMotion?0.3:1.5,k=>{sheep.position.lerpVectors(from,to,k);sheep.position.y=GROUND+Math.sin(Math.PI*k)*3.2;sheep.scale.setScalar(s0+(0.62-s0)*k);},k=>k);
+  await tween(reduceMotion?0.3:1.5,k=>{sheep.position.lerpVectors(from,to,k);sheep.position.y=GROUND+Math.sin(Math.PI*k)*3.2;sheep.scale.setScalar(s0+(0.62*sheepSize-s0)*k);},k=>k);
   sheep.visible=false;sheepMode='win';progress.herd[LEVELS[cur].id]=true;buildHerd();
 }
 let winNewSheep=false;
@@ -1921,7 +1925,7 @@ function loadLevel(i,keep,quiet){
   cur=i;if(!keep)attempts=0;dragW=null;hidePeek();clockBig=false;levelClock=0;resetGate();selected=null;hovered=null;busy=true;tension=0;ringing=0;
   updateTries();setStatus('gesichert');
   const R=$('#logoR');R.classList.remove('gone','collapsed');
-  sheep.visible=false;sheepMode='win';COSTUME.g.visible=false;SHORN.g.visible=false;
+  sheep.visible=false;sheepMode='win';COSTUME.g.visible=false;SHORN.g.visible=false;setWinSheep(LEVELS[i].id);
   clockMin=0;syncTime();
   timer.left=LEVELS[i].timeLimit||0;timer.shown=-1;timer.warn=0;renderTimer();
   WOLF.g.visible=false;wolf.mode=LEVELS[i].wolf?'wait':'off';wolf.next=10;wolf.warned=false;wolf.side=Math.random()<0.5?-1:1;
@@ -2291,7 +2295,7 @@ function frame(now){
   if(COSTUME.g.visible){const st=T-costumeT0;COSTUME.g.scale.setScalar(Math.max(0.001,E.outBack(Math.min(1,st/0.5))*1.4));COSTUME.head.rotation.x=(st>0.25&&st<2.3)?-0.7:0;COSTUME.g.position.y=GROUND+(st>2.3?Math.abs(Math.sin((st-2.3)*5))*0.3:0);}
   // Schaf
   if(sheep.visible&&sheepMode==='win'){
-    const st=T-sheepT0,k=Math.min(1,st/0.55);sheep.scale.setScalar(Math.max(0.001,E.outBack(k)*1.5));
+    const st=T-sheepT0,k=Math.min(1,st/0.55);sheep.scale.setScalar(Math.max(0.001,E.outBack(k)*1.5*sheepSize));if(SH.sparks)sparkTick(SH.sparks,0,true);
     const b=st<0.26?0:st<0.42?(st-0.26)/0.16:st<1.7?1:st<1.95?1-(st-1.7)/0.25:0;
     sheepHead.rotation.x=-0.1-0.5*b;
     sheepMouth.scale.y=0.02+0.09*b*(0.75+0.25*Math.sin(st*48));
