@@ -52,7 +52,11 @@ body{margin:0;overflow:hidden;background:var(--sky);color:var(--ink);font-family
 #scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #scene.can-pick{cursor:pointer}
 #scene.dragging{cursor:grabbing}
-#vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(130% 95% at 50% 42%,rgba(255,250,230,0) 55%,rgba(30,40,80,.2) 100%)}
+#vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(130% 95% at 50% 42%,rgba(255,250,230,0) 55%,rgba(30,40,80,.2) 100%);transition:background .8s}
+#vignette.heat{background:radial-gradient(130% 95% at 50% 30%,rgba(255,220,120,.16) 0%,rgba(255,180,80,.12) 50%,rgba(150,60,20,.28) 100%);animation:heatPulse 2.4s ease-in-out infinite}
+@keyframes heatPulse{50%{opacity:.75}}
+.wx-chip{gap:4px}.wx-chip .ph-i{margin:0}
+.ph-season .ph-i,.cc.ph-season .ph-i{width:22px;height:22px;vertical-align:-5px;margin-right:6px}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--dyn);outline-offset:3px}
 
@@ -214,9 +218,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lvl-tile .nm{font-weight:600;font-size:15px}
 .lvl-tile[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none;background:#f3f1f7}
 .stars{display:flex;gap:2px}
-.stars svg{width:20px;height:26px}
+.stars svg{width:25px;height:25px}
 .stars .off{opacity:.22;filter:grayscale(1)}
-.big-stars .stars svg{width:42px;height:54px}
+.big-stars .stars svg{width:52px;height:52px}
 .actions{display:flex;flex-wrap:wrap;gap:10px}
 .btn.primary{background:var(--dyn);color:#fff;font-family:var(--display);font-weight:400;font-size:24px;letter-spacing:1px;padding:8px 22px}
 .btn.primary:hover{background:#f2463f}
@@ -251,7 +255,7 @@ body.map-on .hud,body.map-on #panel,body.map-on #deck,body.map-on .howto,body.ma
 .ktag .kt-row{display:flex;gap:10px;align-items:center}
 .ktag .kt-row span{display:inline-flex;align-items:center;gap:3px}
 .ktag svg{width:22px;height:20px}
-.ktag .kt-dyn svg{width:14px;height:18px}
+.ktag .kt-dyn svg{width:19px;height:19px}
 .ktag .kt-lock{color:var(--dyn);font-size:13px}
 .ktag.locked{background:#f3f1f7}.ktag.locked::after{background:#f3f1f7}
 @keyframes tagbob{50%{margin-top:-4px}}
@@ -264,13 +268,32 @@ body.map-on .hud,body.map-on #panel,body.map-on #deck,body.map-on .howto,body.ma
 .sc-from{margin:0;font-size:13px;color:var(--muted);font-weight:600}
 .win-sheep{margin:0;display:flex;align-items:center;gap:10px;background:#fff8d1;border:2.5px solid var(--ink);border-radius:12px;padding:6px 10px;font-weight:600}
 .win-sheep svg{width:46px;height:38px;flex:none}
-.list-close{justify-self:start}
+.info-modal{max-width:520px;gap:12px}
+.info-k{margin:0;font-weight:600;font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+.info-list{display:grid;gap:12px}
+.info-item{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;background:var(--paper);border:2.5px solid var(--ink);border-radius:14px;padding:10px 12px}
+.info-item .ii{width:44px;height:44px;display:grid;place-items:center;background:#fff;border:2.5px solid var(--ink);border-radius:50%}
+.info-item .ii svg{width:28px;height:28px;margin:0}
+.info-item h3{margin:0 0 2px;font-family:var(--display);font-weight:400;font-size:21px;letter-spacing:.5px;line-height:1.1}
+.info-item p{margin:0;line-height:1.4;font-size:15px}
+.info-item .rule-demo{justify-content:flex-start;margin:4px 0 6px;font-size:16px}
+.info-fab{position:fixed;z-index:6;width:46px;height:46px;padding:0;display:grid;place-items:center;border-radius:50%;color:var(--ink)}
+.info-fab svg{width:26px;height:26px}
+.info-fab.pop{animation:fabPop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes fabPop{0%{transform:scale(.2)}100%{transform:scale(1)}}
+body.map-on .info-fab{display:none!important}
+.corner-home{position:fixed;z-index:2;top:calc(10px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));width:46px;height:46px;padding:0;display:grid;place-items:center}
+.corner-home svg{width:24px;height:24px}
+#startScreen{padding-top:calc(66px + env(safe-area-inset-top,0px))}
 @media (prefers-reduced-motion:reduce){.ktag{animation:none}}
 
-#menuBtn svg{display:none}
+#menuBtn svg{display:block;width:22px;height:22px}
 /* Handy: Hinweis-Karussell unten */
 .deck{display:none;position:fixed;z-index:4;left:0;right:0;bottom:0;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
 .cards{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:14px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));scroll-padding-left:max(16px,env(safe-area-inset-left,0px));scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.cards.peek>.cc{animation:cardPeek 1.5s cubic-bezier(.45,0,.25,1)}
+@keyframes cardPeek{0%{transform:none}38%{transform:translateX(-64px)}55%{transform:translateX(-64px)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.cards.peek>.cc{animation-duration:.9s}}
 .cards::-webkit-scrollbar{display:none}
 .cc{position:relative;flex:0 0 82%;min-width:0;scroll-snap-align:start;height:clamp(136px,22vh,186px);background:var(--paper);border:var(--line) solid var(--ink);box-shadow:var(--pop);padding:16px 16px 12px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
 .cc[data-sheet]{cursor:pointer}
@@ -282,6 +305,9 @@ body.map-on .hud,body.map-on #panel,body.map-on #deck,body.map-on .howto,body.ma
 .cc-name{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(30px,9vw,40px);letter-spacing:1px;line-height:1;color:var(--dyn);text-wrap:balance}
 .cc-how{margin:0;font-size:14px;line-height:1.35}
 .cc-hint{margin-top:auto;font-size:13px;color:var(--muted)}
+.cc-merged{gap:4px}
+.cc-merged .cc-name{font-size:clamp(24px,7vw,32px)}
+.cc-merged .cc-t{margin-top:2px}
 .cc-arm .cc-t{font-size:clamp(17px,4.6vw,20px)}
 .cc-arm #slideSlot{margin-top:auto}
 .cc .slide-wrap{position:relative;z-index:2;padding:8px 6px 4px;margin:-8px -6px -4px}
@@ -303,7 +329,7 @@ body.map-on .hud,body.map-on #panel,body.map-on #deck,body.map-on .howto,body.ma
 
 @media (max-width:760px) and (orientation:portrait), (max-width:520px){
   .hud{flex-wrap:nowrap;gap:6px;padding-top:calc(8px + env(safe-area-inset-top,0px))}
-  .logo{font-size:clamp(16px,5vw,21px);letter-spacing:.6px;margin-right:0}
+  .logo{font-size:clamp(15px,4.7vw,21px);letter-spacing:.5px;margin-right:0}
   .hud{gap:5px}
   .pill,.btn{font-size:13px;padding:4px 9px;box-shadow:2px 2px 0 var(--ink)}
   .status{padding:6px 8px}
@@ -312,6 +338,8 @@ body.map-on .hud,body.map-on #panel,body.map-on #deck,body.map-on .howto,body.ma
   .hud-right{gap:6px}
   #menuBtn svg{display:block}
   .pill.phase .lbl{display:none}
+  #wxChip{position:fixed;z-index:6;top:calc(52px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px))}
+  #wxChip .lbl{display:inline;font-size:12px}
   .btn.gate-btn{position:fixed;z-index:12;top:calc(104px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));font-size:16px;padding:8px 14px}
   #banner{top:calc(54px + env(safe-area-inset-top,0px))}
   #menuBtn .lbl{display:none}
@@ -335,11 +363,12 @@ body.map-on .hud,body.map-on #panel,body.map-on #deck,body.map-on .howto,body.ma
   <span class="pill status" id="status" data-state="gesichert"><span class="led"></span><span id="statusText">GESICHERT</span></span>
   <span class="pill timer" id="timerPill" hidden aria-label="Restzeit der Lunte"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1c1 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-7z" fill="#ff8a1f" stroke="#1d1a2b" stroke-width="1.4" stroke-linejoin="round"/></svg><span id="timerText">2:00</span></span>
   <span class="pill phase" id="phaseChip" hidden></span>
+  <span class="pill phase wx-chip" id="wxChip" hidden></span>
   <button class="btn gate-btn" id="gateBtn" hidden>Gatter zu!</button>
   <div class="hud-right">
     <span class="pill" id="tries">Versuche: 0</span>
     <button class="btn icon" id="soundBtn" aria-label="Ton aus" title="Ton an/aus"></button>
-    <button class="btn" id="menuBtn" aria-label="Zur Koppel-Landschaft"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="currentColor"><rect x="2" y="2" width="7" height="7" rx="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5"/></g></svg><span class="lbl">Koppeln</span></button>
+    <button class="btn icon" id="menuBtn" aria-label="Zum Stall" title="Zum Stall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 11 12 3.5l9.2 7.5"/><path d="M4.8 9.6V20.5h14.4V9.6"/><path d="M9 20.5v-6.2h6v6.2M9 14.3l6 6.2M15 14.3l-6 6.2"/><path d="M10.6 9.4h2.8"/></svg></button>
   </div>
 </header>
 
@@ -403,13 +432,13 @@ body.map-on .hud,body.map-on #panel,body.map-on #deck,body.map-on .howto,body.ma
 </div>
 
 <div class="overlay" id="startScreen" hidden>
+  <button class="btn icon corner-home" id="listHome" aria-label="Zum Stall" title="Zum Stall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 11 12 3.5l9.2 7.5"/><path d="M4.8 9.6V20.5h14.4V9.6"/><path d="M9 20.5v-6.2h6v6.2M9 14.3l6 6.2M15 14.3l-6 6.2"/><path d="M10.6 9.4h2.8"/></svg></button>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="startTitle">
     <div class="hero">
       <div id="heroSheep"></div>
       <p class="big-logo" id="startTitle">SCHA<span class="r">R</span>F STELLEN</p>
     </div>
     <p>Vor dir liegt eine Bombe aus Dynamit, Kabeln und einem alten Wecker. Steck die Kabel richtig, stell die Weckzeit ein und schieb zum Schluss das Schaf rüber. Dann ist sie scharf gestellt. Oder eher Schaf gestellt.</p>
-    <button class="btn list-close" id="listClose">‹ Zur Landschaft</button>
     <div class="lvl-worlds" id="levelGrid"></div>
     <div class="actions">
       <button class="btn primary" id="playBtn">Los, Schaf stellen!</button>
@@ -418,6 +447,15 @@ body.map-on .hud,body.map-on #panel,body.map-on #deck,body.map-on .howto,body.ma
   </div>
 </div>
 
+<div class="overlay" id="infoScreen" hidden>
+  <div class="modal info-modal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+    <p class="info-k" id="infoKicker"></p>
+    <h2 id="infoTitle"></h2>
+    <div class="info-list" id="infoList"></div>
+    <div class="actions"><button class="btn primary" id="infoOk">Los geht's!</button></div>
+  </div>
+</div>
+<button class="btn icon info-fab" id="infoBtn" hidden aria-label="Neues in diesem Level nochmal lesen" title="Neues in diesem Level"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="7.4" r="1.6" fill="currentColor"/><path d="M12 11v6.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button>
 <div class="overlay" id="ruleScreen" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ruleTitle">
     <h2 id="ruleTitle">Neue Regel: die Nachtregel</h2>
@@ -452,13 +490,15 @@ const $=s=>document.querySelector(s);
 const LEVELS=[
   {id:'l1',world:1,name:'Lämmchen',sticks:3,wires:['rot','blau'],ports:['sonne','mond'],
    solution:{rot:'sonne',blau:'mond'},time:[6,0],
-   clues:['Rot kommt an die Sonne.','Blau kommt an den Mond.','Weckzeit: 6:00 Uhr.\nSchafe sind Frühaufsteher.','Zum Schluss das Schaf nach rechts schieben.']},
+   info:{"h":"So geht's","items":[{"i":"cable","h":"Kabel stecken","t":"Zieh jedes Kabelende aus dem Gras in das passende Loch. Welches wohin gehört, steht auf dem Hinweiszettel."},{"i":"clock","h":"Wecker stellen","t":"Dreh den Minutenzeiger am Wecker im Kreis, bis die Weckzeit stimmt."},{"i":"sheep","h":"Schaf schieben","t":"Zum Schluss schiebst du das Schaf nach rechts. Stimmt alles, ist die Bombe Schaf gestellt."}]},
+   clues:["Rot kommt an die Sonne.","Blau kommt an den Mond.","Weckzeit: 6:00 Uhr.\nSchafe sind Frühaufsteher."]},
   {id:'l2',world:1,name:'Schäfchen zählen',sticks:4,wires:['rot','gelb','gruen'],ports:['sonne','mond','stern'],
    solution:{gelb:'stern',rot:'sonne',gruen:'mond'},time:[4,30],
    clues:['Gelb hängt weder an der Sonne noch am Mond.','Rot hat Angst im Dunkeln und meidet den Mond.','Weckzeit:\nStunde: so viele, wie Dynamitstangen an der Bombe kleben.\nMinuten: eine halbe Stunde dazu.']},
   {id:'l3',world:1,name:'Wolf im Schafspelz',sticks:5,wires:['rot','blau','gelb','gruen'],ports:['sonne','mond','stern','herz'],
    solution:{rot:'herz',gruen:'mond',blau:'stern',gelb:'sonne'},time:[8,45],timeLimit:120,
-   clues:['Ab jetzt brennt die Lunte. Beeil dich!','Das Herz ist rot. Ist doch klar.','Blau und Grün hängen an Dingen, die nachts leuchten.','Blau hält Abstand zum Mond.','Gelb nimmt, was übrig bleibt.','Weckzeit: Der Wolf kommt um 12 Uhr nachts.\nDas Schaf will 3 Stunden und 15 Minuten früher wach sein.']},
+   info:{"items":[{"i":"fuse","h":"Die Lunte brennt","t":"Ab jetzt brennt die Lunte. Ist sie abgebrannt, bevor du scharf stellst, geht es von vorn los. Beeil dich!"}]},
+   clues:["Das Herz ist rot. Ist doch klar.","Blau und Grün hängen an Dingen, die nachts leuchten.","Blau hält Abstand zum Mond.","Gelb nimmt, was übrig bleibt.","Weckzeit: Der Wolf kommt um 12 Uhr nachts.\nDas Schaf will 3 Stunden und 15 Minuten früher wach sein."]},
   {id:'l4',world:1,name:'Schwarzes Schaf',sticks:4,wires:['rot','blau','gelb','gruen','schwarz'],ports:['sonne','mond','stern','herz'],
    solution:{schwarz:'mond',rot:'herz',blau:'stern',gruen:'sonne'},time:[9,20],timeLimit:110,
    clues:['Ein Kabel ist das schwarze Schaf und bleibt lose.\nEs ist aber nicht das schwarze.','Das schwarze Kabel gehört zum Mond.','Lose bleibt das Kabel in der Farbe der Sonne.','Rot sitzt ganz außen, direkt neben Blau.','Weckzeit:\nStunde: 9\nMinuten: Kabel mal Anschlüsse.']},
@@ -467,66 +507,106 @@ const LEVELS=[
    clues:['Die Blume blüht lila.','Grün wächst direkt neben der Blume.','Blau sitzt ganz links.','Gelb leuchtet nachts, aber nie neben dem Herz.','Weckzeit:\nStunde: Kabel plus Anschlüsse.\nMinuten: Dynamitstangen mal zehn.']},
   {id:'l6',world:2,name:'Der Wolf kommt',sticks:4,wires:['rot','blau','gelb','gruen'],ports:['sonne','mond','stern','herz'],
    solution:{gelb:'sonne',blau:'mond',rot:'stern',gruen:'herz'},time:[3,40],timeLimit:120,wolf:{every:[11,16],walk:9},
-   clues:['Ein Wolf schleicht herum und reißt Kabel raus.\nTipp ihn an, dann haut er ab.','Gelb hängt an der Sonne.','Grün hängt am Herz.','Blau sitzt direkt neben Gelb.','Weckzeit:\nStunde: 3\nMinuten: Kabel mal zehn.']},
+   info:{"items":[{"i":"wolf","h":"Der Wolf kommt","t":"Ein Wolf schleicht heran und reißt Kabel raus. Tipp ihn an, dann haut er ab."}]},
+   clues:["Gelb hängt an der Sonne.","Grün hängt am Herz.","Blau sitzt direkt neben Gelb.","Weckzeit:\nStunde: 3\nMinuten: Kabel mal zehn."]},
   {id:'l7',world:2,name:'Wolfsgeheul',sticks:5,wires:['rot','blau','gelb','gruen','lila'],ports:['sonne','mond','stern','herz','blume'],
    solution:{lila:'sonne',blau:'mond',gelb:'stern',gruen:'herz',rot:'blume'},time:[9,25],timeLimit:150,wolf:{every:[12,18],walk:9},
-   clues:['Hinweise mit Pfote stammen vom Wolf und sind gelogen.\nDas Gegenteil stimmt.',{t:'Rot hängt nicht ganz außen.',wolf:true},'Lila hängt ganz außen.',{t:'Gelb hängt nicht am Stern.',wolf:true},'Grün sitzt direkt neben Gelb.','Blau hängt an etwas, das nachts leuchtet.',{t:'Lila hängt an der Blume.',wolf:true},'Weckzeit:\nStunde: Pfoten-Hinweise mal 3.\nMinuten: Kabel mal 5.']},
+   info:{"items":[{"i":"paw","h":"Lügen-Hinweise","t":"Hinweise mit Pfote stammen vom Wolf und sind gelogen. Es stimmt jeweils das Gegenteil."}]},
+   clues:["Pfoten-Hinweise lügen: Das Gegenteil stimmt.",{t:"Rot hängt nicht ganz außen.",wolf:true},"Lila hängt ganz außen.",{t:"Gelb hängt nicht am Stern.",wolf:true},"Grün sitzt direkt neben Gelb.","Blau hängt an etwas, das nachts leuchtet.",{t:"Lila hängt an der Blume.",wolf:true},"Weckzeit:\nStunde: Pfoten-Hinweise mal 3.\nMinuten: Kabel mal 5."]},
   {id:'l8',world:2,name:'Das Rudel',sticks:6,wires:['rot','blau','gelb','gruen','weiss','orange'],ports:['sonne','mond','stern','herz','blume','glocke'],
    solution:{blau:'sonne',weiss:'mond',orange:'stern',rot:'herz',gruen:'blume',gelb:'glocke'},time:[7,45],timeLimit:150,wolf:{every:[9,14],walk:7.5},
    clues:['Pfoten-Hinweise sind gelogen.\nDas Gegenteil stimmt.','Das Herz ist rot.',{t:'Weiß hängt nicht am Mond.',wolf:true},'Orange sitzt direkt neben Weiß.',{t:'Gelb hängt an der Sonne.',wolf:true},'Grün sitzt direkt neben dem Herz.','Blau hängt ganz außen.',{t:'Gelb und Grün sind keine Nachbarn.',wolf:true},'Weckzeit:\neine Viertelstunde, bevor das Rudel um 8 Uhr jagt.']},
   {id:'l9',world:2,name:'Falscher Pelz',sticks:5,wires:['rot','blau','gelb','gruen','weiss','schwarz'],ports:['sonne','mond','stern','herz','blume'],
    solution:{gelb:'sonne',weiss:'mond',blau:'stern',rot:'herz',gruen:'blume'},time:[11,30],timeLimit:160,wolf:{every:[10,15],walk:7.5},
-   clues:['Einer der Kabel-Hinweise stammt vom Wolf und ist gelogen.\nWelcher, verrät er nicht.','Schwarz bleibt lose.','Weiß hängt am Mond.','Rot hängt am Herz.','Gelb hängt am Mond.','Blau sitzt direkt neben Weiß.','Grün hängt ganz außen.','Gelb und Grün sind keine Nachbarn.','Gelb hängt weiter links als Grün.','Blau hängt nicht an der Sonne.','Weckzeit (ehrlich):\nhalb zwölf.']},
+   info:{"items":[{"i":"paw","h":"Ein versteckter Lügner","t":"Einer der Kabel-Hinweise stammt vom Wolf, diesmal ohne Pfote. Finde heraus, welcher nicht passt."}]},
+   clues:["Einer der Kabel-Hinweise ist gelogen.","Schwarz bleibt lose.","Weiß hängt am Mond.","Rot hängt am Herz.","Gelb hängt am Mond.","Blau sitzt direkt neben Weiß.","Grün hängt ganz außen.","Gelb und Grün sind keine Nachbarn.","Gelb hängt weiter links als Grün.","Blau hängt nicht an der Sonne.","Weckzeit (ehrlich):\nhalb zwölf."]},
   {id:'l10',world:2,name:'Leitwolf',sticks:6,wires:['rot','blau','gelb','gruen','weiss','orange'],ports:['sonne','mond','stern','herz','blume','glocke'],
    solution:{orange:'sonne',weiss:'mond',blau:'stern',rot:'herz',gruen:'blume',gelb:'glocke'},time:[3,30],timeLimit:170,wolf:{every:[7,11],walk:7,both:true},
-   clues:['Vorsicht: Heute kommen Wölfe von beiden Seiten.\nUnd einer der Kabel-Hinweise ist gelogen.','Orange hängt ganz außen.','Rot hängt an der Blume.','Blau hängt am Stern.','Grün hängt weiter links als Gelb.','Weiß sitzt direkt neben Blau.','Rot hängt am Herz.','Orange und Grün sind keine Nachbarn.','Gelb hängt ganz außen.','Grün hängt nicht am Herz.','Weckzeit (ehrlich):\nStunde: alle Glocken an der Bombe, auch die am Wecker.\nMinuten: Dynamitstangen mal fünf.']},
+   info:{"items":[{"i":"wolf","h":"Wölfe von beiden Seiten","t":"Heute schleichen Wölfe von links und von rechts heran."},{"i":"paw","h":"Ein versteckter Lügner","t":"Einer der Kabel-Hinweise ist gelogen. Welcher, verrät er nicht."}]},
+   clues:["Einer der Kabel-Hinweise ist gelogen.","Orange hängt ganz außen.","Rot hängt an der Blume.","Blau hängt am Stern.","Grün hängt weiter links als Gelb.","Weiß sitzt direkt neben Blau.","Rot hängt am Herz.","Orange und Grün sind keine Nachbarn.","Gelb hängt ganz außen.","Grün hängt nicht am Herz.","Weckzeit (ehrlich):\nStunde: alle Glocken an der Bombe, auch die am Wecker.\nMinuten: Dynamitstangen mal fünf."]},
   {id:'l11',world:3,name:'Gute Nacht',sticks:5,wires:['rot','blau','gelb','gruen','weiss'],ports:['sonne','mond','stern','herz','blume'],
    solution:{rot:'sonne',weiss:'mond',blau:'stern',gruen:'herz',gelb:'blume'},time:[10,10],timeLimit:150,night:true,dark:true,wolf:{every:[14,20],walk:9.5},
-   clues:['Stockdunkel! Wohin dein Finger oder die Maus zeigt, leuchtet die Taschenlampe.\nDer Wolf schleicht auch im Dunkeln herum.','Weiß hängt am Mond.','Rot hängt direkt links neben Weiß.','Grün hängt am Herz.','Gelb hängt weiter rechts als Blau.','Weckzeit:\nzehn nach zehn.']},
+   info:{"items":[{"i":"torch","h":"Stockdunkel","t":"Wohin dein Finger oder die Maus zeigt, leuchtet die Taschenlampe."},{"i":"wolf","h":"Der Wolf","t":"Er schleicht auch im Dunkeln herum."}]},
+   clues:["Weiß hängt am Mond.","Rot hängt direkt links neben Weiß.","Grün hängt am Herz.","Gelb hängt weiter rechts als Blau.","Weckzeit:\nzehn nach zehn."]},
   {id:'l12',world:3,name:'Einschlafhilfe',sticks:4,wires:['rot','blau','gelb','lila'],ports:['sonne','mond','stern','herz'],
    solution:{lila:'stern',gelb:'mond',rot:'herz',blau:'sonne'},timeFn:n=>[n,30],count:{min:3,max:9},timeLimit:140,night:true,wolf:{every:[13,19],walk:9},
-   clues:['Gleich springen Schafe über den Zaun.\nWenn „Jetzt zählen!“ erscheint, gut aufpassen: Sie springen nur einmal.\nSolange gezählt wird, ruht die Lunte.','Lila hängt nicht ganz außen.','Gelb hängt direkt links neben Lila.','Rot hängt am Herz.','Blau hängt ganz außen.','Weckzeit:\nStunde: gezählte Schafe.\nMinuten: 30']},
+   info:{"items":[{"i":"sheep","h":"Schäfchen zählen","t":"Gleich springen Schafe über den Zaun. Wenn „Jetzt zählen!“ erscheint, gut aufpassen: Sie springen nur einmal. Solange gezählt wird, ruht die Lunte."}]},
+   clues:["Lila hängt nicht ganz außen.","Gelb hängt direkt links neben Lila.","Rot hängt am Herz.","Blau hängt ganz außen.","Weckzeit:\nStunde: gezählte Schafe.\nMinuten: 30"]},
   {id:'l13',world:3,name:'Dämmerung',sticks:5,wires:['rot','blau','gelb','gruen','lila'],ports:['sonne','mond','stern','herz','blume'],
-   solution:{lila:'blume',rot:'herz',gelb:'sonne',blau:'mond',gruen:'stern'},time:[7,15],timeLimit:150,daySwitch:35,nightSwap:true,intro:'nightRule',wolf:{every:[14,20],walk:9},
-   clues:['Neue Nachtregel: Wird es Nacht, tauschen Sonne und Mond die Plätze.\nWas an die Sonne gehört, kommt nachts an den Mond, und umgekehrt.','Hier wird es nach einer Weile Nacht.\nWer dann scharf stellt, muss vorher umstecken.','Lila hängt an der Blume.','Rot hängt am Herz.','Gelb hängt an der Sonne.','Blau sitzt direkt neben Gelb.','Grün nimmt, was übrig bleibt.','Weckzeit:\nViertel nach sieben.']},
+   solution:{lila:'blume',rot:'herz',gelb:'sonne',blau:'mond',gruen:'stern'},time:[7,15],timeLimit:150,daySwitch:35,nightSwap:true,wolf:{every:[14,20],walk:9},
+   info:{"items":[{"demo":"night","h":"Die Nachtregel","t":"Wird es Nacht, tauschen Sonne und Mond die Plätze. Was tagsüber an die Sonne gehört, kommt nachts an den Mond, und umgekehrt. Alle anderen Anschlüsse bleiben gleich."},{"i":"moon","h":"Es wird Nacht","t":"Hier wird es nach einer Weile Nacht. Entscheidend ist, was gilt, wenn du das Schaf rüberschiebst. Oben neben der Lunte siehst du es."}]},
+   clues:["Nachtregel: Nachts tauschen Sonne und Mond die Plätze.","Lila hängt an der Blume.","Rot hängt am Herz.","Gelb hängt an der Sonne.","Blau sitzt direkt neben Gelb.","Grün nimmt, was übrig bleibt.","Weckzeit:\nViertel nach sieben."]},
   {id:'l14',world:3,name:'Mondschaf',sticks:4,wires:['rot','blau','gelb','weiss'],ports:['sonne','mond','stern','herz'],
    solution:{weiss:'mond',blau:'sonne',rot:'stern',gelb:'herz'},timeFn:n=>[n,45],count:{min:4,max:10,decoy:true},timeLimit:150,cycle:{day:[22,32],night:[14,20]},nightSwap:true,darkAtNight:true,wolf:{every:[12,18],walk:8.5},
-   clues:['Erst zählen: Nur echte Schafe zählen, Wölfe im Schafspelz nicht!','Danach wird es immer mal wieder Nacht.\nEs gilt die Nachtregel: Sonne und Mond tauschen.','Weiß hängt am Mond.','Blau sitzt direkt neben Weiß.','Rot hängt nicht ganz außen.','Gelb nimmt, was übrig bleibt.','Weckzeit:\nStunde: echte Schafe.\nMinuten: 45']},
+   info:{"items":[{"i":"wolf","h":"Wölfe im Schafspelz","t":"Beim Zählen springen auch verkleidete Wölfe mit. Zähl nur die echten Schafe."},{"i":"moon","h":"Tag und Nacht","t":"Danach wird es immer mal wieder Nacht und dunkel. Es gilt die Nachtregel."}]},
+   clues:["Nachtregel: Nachts tauschen Sonne und Mond die Plätze.","Weiß hängt am Mond.","Blau sitzt direkt neben Weiß.","Rot hängt nicht ganz außen.","Gelb nimmt, was übrig bleibt.","Weckzeit:\nStunde: echte Schafe.\nMinuten: 45"]},
   {id:'l15',world:3,name:'Mitternacht',sticks:5,wires:['rot','blau','gelb','gruen','weiss'],ports:['sonne','mond','stern','herz','blume'],
    solution:{rot:'sonne',weiss:'mond',gelb:'stern',gruen:'herz',blau:'blume'},time:[11,55],timeLimit:170,cycle:{day:[20,30],night:[15,22]},nightSwap:true,darkAtNight:true,wolf:{every:[12,18],walk:8.5},
-   clues:['Pfoten-Hinweise sind gelogen: Das Gegenteil stimmt.\nEs wird immer mal wieder Nacht und stockdunkel, dann gilt die Nachtregel.',{t:'Weiß hängt nicht am Mond.',wolf:true},'Rot hängt ganz außen.',{t:'Grün sitzt direkt neben Weiß.',wolf:true},'Rot hängt an der Sonne.','Gelb hängt am Stern.','Blau hängt weiter rechts als Grün.','Weckzeit:\nfünf vor zwölf.']},
+   info:{"items":[{"i":"moon","h":"Mitternacht","t":"Es wird immer wieder Nacht und stockdunkel. Dann gilt die Nachtregel."},{"i":"paw","h":"Lügen-Hinweise","t":"Hinweise mit Pfote sind wieder gelogen."}]},
+   clues:["Nachtregel: Nachts tauschen Sonne und Mond die Plätze.","Pfoten-Hinweise lügen: Das Gegenteil stimmt.",{t:"Weiß hängt nicht am Mond.",wolf:true},"Rot hängt ganz außen.",{t:"Grün sitzt direkt neben Weiß.",wolf:true},"Rot hängt an der Sonne.","Gelb hängt am Stern.","Blau hängt weiter rechts als Grün.","Weckzeit:\nfünf vor zwölf."]},
   {id:'l16',world:4,name:'Kein Saft',sticks:4,wires:['rot','blau','gelb'],ports:['sonne','mond','stern'],
    solution:{rot:'sonne',gelb:'mond',blau:'stern'},time:[12,25],timeLimit:150,wolf:{every:[14,20],walk:9},power:{bats:1,need:12,cables:['rot','schwarz']},
-   clues:['Die Bombe hat keinen Saft.\nVerbinde Batterie und Bombe mit den Starthilfekabeln: Plus an Plus, Minus an Minus.','Gelb hängt am Mond.','Rot hängt nicht am Stern.','Blau nimmt, was übrig bleibt.','Weckzeit:\nStunde: Mähgawatt der Batterie.\nMinuten: alle Kabel mal fünf.']},
+   info:{"items":[{"i":"bat","h":"Kein Saft","t":"Die Bombe braucht Strom. Verbinde Batterie und Bombe mit den Starthilfekabeln: Plus an Plus, Minus an Minus."}]},
+   clues:["Starthilfe: Plus an Plus, Minus an Minus.","Gelb hängt am Mond.","Rot hängt nicht am Stern.","Blau nimmt, was übrig bleibt.","Weckzeit:\nStunde: Mähgawatt der Batterie.\nMinuten: alle Kabel mal fünf."]},
   {id:'l17',world:4,name:'Kurzschur',sticks:4,wires:['rot','blau','gelb','gruen'],ports:['sonne','mond','stern','herz'],
    solution:{gruen:'sonne',rot:'mond',blau:'stern',gelb:'herz'},time:[2,30],timeLimit:150,wolf:{every:[13,19],walk:9},power:{bats:1,need:12,dirty:true,cables:['schwarz','schwarz']},
-   clues:['Die Batterie ist so verdreckt, dass man Plus und Minus nicht erkennt.\nFalsch gepolt gibt es eine Kurzschur!','Der Minuspol der Batterie zeigt zur Bombe.','Grün hängt ganz außen.','Rot sitzt direkt neben Grün.','Blau hängt am Stern.','Gelb hängt nicht an der Sonne.','Weckzeit:\nhalb drei.']},
+   info:{"items":[{"i":"bat","h":"Verdreckte Batterie","t":"Die Batterie ist so verdreckt, dass man Plus und Minus nicht erkennt. Falsch gepolt gibt es eine Kurzschur!"}]},
+   clues:["Der Minuspol der Batterie zeigt zur Bombe.","Grün hängt ganz außen.","Rot sitzt direkt neben Grün.","Blau hängt am Stern.","Gelb hängt nicht an der Sonne.","Weckzeit:\nhalb drei."]},
   {id:'l18',world:4,name:'Schafskälte',sticks:3,wires:['rot','blau','weiss'],ports:['sonne','mond','stern'],
    solution:{rot:'sonne',blau:'mond',weiss:'stern'},time:[5,45],timeLimit:100,frost:true,wolf:{every:[12,18],walk:8.5},power:{bats:1,need:12,cables:['rot','schwarz']},
-   clues:['Schafskälte! Alles ist vereist, und die kalte Batterie lässt die Lunte schneller brennen.\nTipp auf die Schilder, um das Eis wegzukratzen.','Starthilfe wie immer: Plus an Plus, Minus an Minus.','Weiß hängt am Stern.','Blau hängt nicht an der Sonne.','Weckzeit:\nViertel vor sechs.']},
+   info:{"items":[{"i":"ice","h":"Schafskälte","t":"Alles ist vereist. Tipp auf die Schilder, um das Eis wegzukratzen."},{"i":"fuse","h":"Kalte Batterie","t":"Die Kälte lässt die Lunte schneller brennen."}]},
+   clues:["Starthilfe: Plus an Plus, Minus an Minus.","Weiß hängt am Stern.","Blau hängt nicht an der Sonne.","Weckzeit:\nViertel vor sechs."]},
   {id:'l19',world:4,name:'Doppelbock',sticks:4,wires:['blau','gelb','gruen'],ports:['sonne','mond','stern'],
    solution:{blau:'sonne',gelb:'mond',gruen:'stern'},time:[6,10],timeLimit:170,wolf:{every:[13,19],walk:9},power:{bats:2,need:24,cables:['rot','schwarz','schwarz']},
-   clues:['Die Bombe braucht 24 Mähgawatt, eine Batterie hat nur 12.\nSchalte beide hintereinander: Minus der einen an Plus der anderen.','Dann das freie Plus an Plus der Bombe und das freie Minus an Minus der Bombe.','Grün hängt ganz rechts.','Blau hängt nicht neben Grün.','Weckzeit:\nStunde: alle Pole an Batterien und Bombe zusammen.\nMinuten: 10']},
+   info:{"items":[{"i":"bat","h":"Doppelbock","t":"Die Bombe braucht 24 Mähgawatt, eine Batterie hat nur 12. Du brauchst also beide."}]},
+   clues:["Schalte die Batterien hintereinander: Minus der einen an Plus der anderen.","Dann das freie Plus an Plus der Bombe und das freie Minus an Minus der Bombe.","Grün hängt ganz rechts.","Blau hängt nicht neben Grün.","Weckzeit:\nStunde: alle Pole an Batterien und Bombe zusammen.\nMinuten: 10"]},
   {id:'l20',world:4,name:'Hochspannung',sticks:5,wires:['rot','blau','gelb','gruen','lila'],ports:['sonne','mond','stern','herz','blume'],
    solution:{lila:'blume',gelb:'herz',rot:'mond',blau:'stern',gruen:'sonne'},time:[12,20],timeLimit:170,power:{bats:1,need:12,dirty:true,cables:['rot','schwarz']},wolf:{every:[12,17],walk:8},
-   clues:['Pfoten-Hinweise sind gelogen: Das Gegenteil stimmt.\nDie Batterie ist wieder verdreckt.',{t:'Der Pluspol der Batterie zeigt zur Bombe.',wolf:true},'Lila hängt an der Blume.',{t:'Rot hängt ganz außen.',wolf:true},'Gelb sitzt direkt neben Lila.',{t:'Blau hängt am Mond.',wolf:true},'Grün hängt nicht am Stern.','Blau hängt weiter rechts als Rot.','Weckzeit:\nStunde: Pfoten-Hinweise mal 4.\nMinuten: 20']},
+   info:{"items":[{"i":"bat","h":"Hochspannung","t":"Die Batterie ist wieder verdreckt, und Pfoten-Hinweise lügen."}]},
+   clues:["Pfoten-Hinweise lügen: Das Gegenteil stimmt.",{t:"Der Pluspol der Batterie zeigt zur Bombe.",wolf:true},"Lila hängt an der Blume.",{t:"Rot hängt ganz außen.",wolf:true},"Gelb sitzt direkt neben Lila.",{t:"Blau hängt am Mond.",wolf:true},"Grün hängt nicht am Stern.","Blau hängt weiter rechts als Rot.","Weckzeit:\nStunde: Pfoten-Hinweise mal 4.\nMinuten: 20"]},
   {id:'l21',world:5,name:'Gatter auf',sticks:4,wires:['rot','blau','gelb','gruen'],ports:['sonne','mond','stern','herz'],
    solution:{blau:'herz',gelb:'stern',rot:'sonne',gruen:'mond'},time:[4,20],timeLimit:150,gate:{every:[14,22],grace:7},wolf:{every:[16,22],walk:9},
-   clues:['Das Gatter zur Koppel geht immer wieder auf.\nSchließ es schnell (antippen oder „Gatter zu!“), sonst holt sich der Wolf ein Schaf aus deiner Herde. Für immer!','Blau hängt am Herz.','Gelb sitzt direkt neben Blau.','Rot hängt nicht am Mond.','Grün nimmt, was übrig bleibt.','Weckzeit:\nzwanzig nach vier.']},
+   info:{"items":[{"i":"gate","h":"Das Gatter","t":"Das Gatter zur Koppel geht immer wieder auf. Schließ es schnell (antippen oder „Gatter zu!“), sonst holt sich der Wolf ein Schaf aus deiner Herde. Für immer!"}]},
+   clues:["Blau hängt am Herz.","Gelb sitzt direkt neben Blau.","Rot hängt nicht am Mond.","Grün nimmt, was übrig bleibt.","Weckzeit:\nzwanzig nach vier."]},
   {id:'l22',world:5,name:'Ausreißer',sticks:5,wires:['rot','blau','gelb','gruen','lila'],ports:['sonne','mond','stern','herz','blume'],
    solution:{lila:'blume',gruen:'herz',rot:'mond',blau:'sonne',gelb:'stern'},time:[8,30],timeLimit:160,gate:{every:[14,20],grace:7,runaway:true},wolf:{every:[16,22],walk:9},
-   clues:['Durch das offene Gatter büxen Schafe aus und stellen sich auf deine Kabel.\nTipp sie an, dann trotten sie zurück.','Lila hängt ganz außen.','Grün hängt direkt neben Lila.','Rot hängt am Mond.','Blau hängt weiter links als Gelb.','Gelb hängt nicht am Herz.','Weckzeit:\nhalb neun.']},
+   info:{"items":[{"i":"sheep","h":"Ausreißer","t":"Durch das offene Gatter büxen Schafe aus und stellen sich auf deine Kabel. Tipp sie an, dann trotten sie zurück."}]},
+   clues:["Lila hängt ganz außen.","Grün hängt direkt neben Lila.","Rot hängt am Mond.","Blau hängt weiter links als Gelb.","Gelb hängt nicht am Herz.","Weckzeit:\nhalb neun."]},
   {id:'l23',world:5,name:'Nachtwache',sticks:4,wires:['rot','blau','gelb','weiss'],ports:['sonne','mond','stern','herz'],
    solution:{weiss:'sonne',gelb:'herz',rot:'stern',blau:'mond'},time:[10,0],timeLimit:150,night:true,dark:true,gate:{every:[14,20],grace:8,runaway:true},wolf:{every:[16,22],walk:9},
-   clues:['Nachts an der Koppel:\nstockdunkel, das Gatter geht auf, und der Wolf ist unterwegs.','Weiß hängt an der Sonne.','Rot hängt nicht neben Weiß.','Gelb hängt am Herz.','Blau nimmt, was übrig bleibt.','Weckzeit:\nzwei Stunden vor Mitternacht.']},
+   info:{"items":[{"i":"torch","h":"Nachtwache","t":"Nachts an der Koppel: stockdunkel, das Gatter geht auf, und der Wolf ist unterwegs."}]},
+   clues:["Weiß hängt an der Sonne.","Rot hängt nicht neben Weiß.","Gelb hängt am Herz.","Blau nimmt, was übrig bleibt.","Weckzeit:\nzwei Stunden vor Mitternacht."]},
   {id:'l24',world:5,name:'Wolfsstunde',sticks:4,wires:['rot','blau','gelb'],ports:['sonne','mond','stern'],
    solution:{gelb:'mond',blau:'sonne',rot:'stern'},time:[4,40],timeLimit:170,power:{bats:1,need:12,cables:['rot','schwarz']},gate:{every:[13,19],grace:6,runaway:true},wolf:{every:[13,18],walk:8},
-   clues:['Gatter, Wolf und Batterie:\nErst Strom anschließen, dabei die Koppel im Auge behalten.','Gelb hängt nicht ganz außen.','Blau hängt links von Rot.','Weckzeit:\nStunde: alle Pole an Batterie und Bombe.\nMinuten: 40']},
+   info:{"items":[{"i":"gate","h":"Wolfsstunde","t":"Gatter, Wolf und Batterie auf einmal: Erst Strom anschließen und dabei die Koppel im Auge behalten."}]},
+   clues:["Starthilfe: Plus an Plus, Minus an Minus.","Gelb hängt nicht ganz außen.","Blau hängt links von Rot.","Weckzeit:\nStunde: alle Pole an Batterie und Bombe.\nMinuten: 40"]},
   {id:'l25',world:5,name:'Herdenschutz',sticks:6,wires:['rot','blau','gelb','gruen','weiss'],ports:['sonne','mond','stern','herz','blume'],
    solution:{rot:'sonne',gruen:'mond',gelb:'stern',blau:'herz',weiss:'blume'},time:[12,15],timeLimit:190,cycle:{day:[22,30],night:[15,20]},nightSwap:true,darkAtNight:true,gate:{every:[13,19],grace:6,runaway:true},wolf:{every:[13,18],walk:8},
-   clues:['Das Finale:\nPfoten-Hinweise lügen.\nNachts gilt die Nachtregel (Sonne ⇄ Mond).\nDas Gatter geht auf.',{t:'Rot hängt nicht an der Sonne.',wolf:true},'Weiß hängt ganz außen.',{t:'Gelb sitzt direkt neben Rot.',wolf:true},'Grün hängt nicht am Herz.','Blau hängt weiter rechts als Gelb.','Weckzeit:\nViertel nach zwölf.']},
+   info:{"items":[{"i":"wolf","h":"Das Finale","t":"Pfoten-Hinweise lügen, nachts gilt die Nachtregel, und das Gatter geht auf. Alles, was du gelernt hast."}]},
+   clues:["Nachtregel: Nachts tauschen Sonne und Mond die Plätze.","Pfoten-Hinweise lügen: Das Gegenteil stimmt.",{t:"Rot hängt nicht an der Sonne.",wolf:true},"Weiß hängt ganz außen.",{t:"Gelb sitzt direkt neben Rot.",wolf:true},"Grün hängt nicht am Herz.","Blau hängt weiter rechts als Gelb.","Weckzeit:\nViertel nach zwölf."]},
+  {id:'l26',world:6,name:'Aprilwetter',sticks:4,wires:['rot','blau','gelb','gruen'],ports:['sonne','mond','stern','blume'],
+   solution:{gelb:'sonne',blau:'mond',gruen:'blume',rot:'stern'},time:[7,30],timeLimit:150,wx:{season:'spring',rain:{on:[9,14],off:[10,15]},fog:{period:20},rainbow:true},
+   info:{"items":[{"i":"rain","h":"Aprilwetter","t":"Schauer kommen und gehen, Pfützen wachsen."},{"i":"fog","h":"Nebel","t":"Nebel zieht auf und verschluckt die Kabelfarben. Warte, bis er sich lichtet."},{"i":"rainbow","h":"Regenbogen","t":"Nach dem Regen kommt ein Regenbogen: Antippen bringt 10 Sekunden Lunte."}]},
+   clues:["Gelb hängt an der Sonne.","Grün hängt ganz außen.","Blau sitzt direkt neben Gelb.","Rot nimmt, was übrig bleibt.","Weckzeit:\nStunde: Farben im Regenbogen.\nMinuten: 30"]},
+  {id:'l27',world:6,name:'Hundstage',sticks:5,wires:['rot','blau','gelb','gruen','weiss'],ports:['sonne','mond','stern','herz','blume'],
+   solution:{gelb:'sonne',weiss:'stern',rot:'herz',blau:'blume',gruen:'mond'},time:[1,5],timeLimit:160,wx:{season:'summer',umbrella:true,heat:{on:[13,18],off:[7,10]},storm:{start:55,every:[13,18]}},
+   info:{"items":[{"i":"summer","h":"Hitze","t":"Brennt die Sonne, brennt auch die Lunte doppelt so schnell."},{"i":"umb","h":"Der Schirm","t":"Zieh den Schirm aus dem Gras über die Lunte, im Schatten brennt sie normal. Antippen setzt ihn ebenfalls um."},{"i":"storm","h":"Sommergewitter","t":"Später zieht ein Gewitter auf. Dreht sich der Wetterhahn wild, schlägt gleich ein Blitz ein und vertauscht zwei Kabel."}]},
+   clues:["Gelb hängt ganz links.","Weiß hängt in der Mitte.","Rot sitzt direkt neben Weiß, aber nicht am Mond.","Blau hängt weiter rechts als Rot.","Grün nimmt, was übrig bleibt.","Weckzeit:\nfünf nach eins. Hitzefrei!"]},
+  {id:'l28',world:6,name:'Herbststurm',sticks:4,wires:['rot','blau','gelb','gruen'],ports:['sonne','mond','stern','herz'],
+   solution:{rot:'stern',blau:'sonne',gelb:'herz',gruen:'mond'},time:[8,15],timeLimit:170,power:{bats:1,need:12,cables:['rot','schwarz']},gate:{every:[16,24],grace:8},wx:{season:'autumn',umbrella:true,gust:{every:[12,17]},rain:{on:[12,18],off:[9,13]}},
+   info:{"items":[{"i":"wind","h":"Herbststurm","t":"Böen verdrehen den Wecker und wehen Laub über die Schilder. Antippen pustet das Laub weg. Kurz vor einer Böe rascheln die Blätter."},{"i":"umb","h":"Regen und Batterie","t":"Regnet es auf die Batterie, gibt es eine Kurzschur. Spann den Schirm über der Batterie auf, bevor du scharf stellst."},{"i":"gate","h":"Das Gatter","t":"Der Sturm reißt auch das Gatter auf."}]},
+   clues:["Starthilfe: Plus an Plus, Minus an Minus.","Rot hängt am Stern.","Blau hängt ganz außen, aber nicht neben Rot.","Gelb hängt nicht am Mond.","Grün nimmt, was übrig bleibt.","Weckzeit:\nStunde: Jahreszeiten mal zwei.\nMinuten: 15"]},
+  {id:'l29',world:6,name:'Schneegestöber',sticks:5,wires:['rot','blau','gelb','gruen','weiss'],ports:['sonne','mond','stern','herz','glocke'],
+   solution:{weiss:'glocke',rot:'herz',gelb:'mond',gruen:'sonne',blau:'stern'},time:[6,50],timeLimit:150,wolf:{every:[13,18],walk:8.5},wx:{season:'winter',snow:{every:[6,9]},cold:true},
+   info:{"items":[{"i":"winter","h":"Schneegestöber","t":"Schnee häuft sich auf den Löchern. In ein zugeschneites Loch passt kein Stecker: antippen, um es freizuklopfen."},{"i":"fuse","h":"Kälte","t":"Die Kälte lässt die Lunte langsamer brennen."},{"i":"wolf","h":"Hungriger Wolf","t":"Im Winter hat der Wolf Hunger."}]},
+   clues:["Weiß hängt an der Glocke.","Rot sitzt direkt neben Weiß.","Gelb hängt nicht ganz außen und nicht neben Rot.","Grün hängt weiter links als Blau.","Weckzeit:\nzehn vor sieben."]},
+  {id:'l30',world:6,name:'Jahresrad',sticks:6,wires:['rot','blau','gelb','gruen','lila'],ports:['sonne','mond','stern','herz','blume'],
+   solution:{rot:'sonne',gelb:'mond',blau:'stern',gruen:'herz',lila:'blume'},time:[12,40],timeLimit:200,wolf:{every:[15,21],walk:8.5},
+   wx:{wheel:{dur:[24,30]},umbrella:true},seasonSwap:{summer:['rot','gelb'],autumn:['gruen','lila'],winter:['blau','gelb']},
+   info:{"items":[{"i":"spring","h":"Das Jahresrad","t":"Frühling, Sommer, Herbst und Winter wechseln sich ab, jede Jahreszeit mit ihrem Wetter. Oben siehst du, welche gerade gilt."},{"i":"umb","h":"Der Schirm","t":"Im Sommer hilft wieder der Schirm über der Lunte."}]},
+   clues:["Es gilt die Jahreszeit, in der du scharf stellst.","So hängen die Kabel im Frühling:\nRot ganz links, Lila ganz rechts, Blau in der Mitte.\nGelb sitzt direkt neben Rot, Grün nimmt den Rest.",{season:"summer",t:"Sommer: Rot und Gelb tauschen die Plätze."},{season:"autumn",t:"Herbst: Grün und Lila tauschen die Plätze."},{season:"winter",t:"Winter: Blau und Gelb tauschen die Plätze."},"Weckzeit:\nStunde: Monate im Jahr.\nMinuten: Jahreszeiten mal zehn."]},
 ];
-const WORLDS=['Weide','Wolf','Nachtweide','Mähgawatt','Offene Koppel'];
+const WORLDS=['Weide','Wolf','Nachtweide','Mähgawatt','Offene Koppel','Jahreszeiten'];
 const SUN_I='<svg class="ph-i" viewBox="0 0 20 20" aria-label="Tag"><circle cx="10" cy="10" r="4" fill="#ffb800" stroke="#1d1a2b" stroke-width="1.5"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2L16 16M4 16l1.8-1.8M14.2 5.8L16 4" stroke="#1d1a2b" stroke-width="1.8" stroke-linecap="round"/></svg>';
 const MOON_I='<svg class="ph-i" viewBox="0 0 20 20" aria-label="Nacht"><path d="M13 2.5a7.5 7.5 0 1 0 4.5 12.5A6.2 6.2 0 0 1 13 2.5z" fill="#ffe680" stroke="#1d1a2b" stroke-width="1.5" stroke-linejoin="round"/></svg>';
 const WIRE={rot:{label:'Rot',hex:0xe63b2e,css:'#e63b2e'},blau:{label:'Blau',hex:0x2d6cf0,css:'#2d6cf0'},gelb:{label:'Gelb',hex:0xffd23a,css:'#ffd23a'},
@@ -574,35 +654,46 @@ $('#knob').innerHTML=sheepSVG();
 (()=>{const pts=[];const n=16;for(let i=0;i<n*2;i++){const a=i/(n*2)*Math.PI*2,r=(i%2?0.74:1)*50*(i%4===0?1:0.93);pts.push(`${(50+Math.cos(a)*r).toFixed(1)}% ${(50+Math.sin(a)*r).toFixed(1)}%`);}
   const cp=`polygon(${pts.join(',')})`;document.querySelectorAll('#maeh .b-ink,#maeh .b-fill').forEach(el=>{el.style.clipPath=cp;el.style.webkitClipPath=cp;});})();
 $('#heroSheep').innerHTML=sheepSVG();
-function dynSVG(){return '<svg viewBox="0 0 24 31" aria-hidden="true"><path d="M12 8c0-3.5 2-5.5 5.5-5.5" fill="none" stroke="#1d1a2b" stroke-width="2.2" stroke-linecap="round"/><circle cx="18" cy="3" r="2.4" fill="#ffcf1f" stroke="#1d1a2b" stroke-width="1.3"/><rect x="5" y="8" width="14" height="21" rx="3" fill="#e8322f" stroke="#1d1a2b" stroke-width="2.4"/><rect x="9.2" y="12" width="5.6" height="13" fill="#fff3d6" stroke="#1d1a2b" stroke-width="1.2"/></svg>';}
+function dynSVG(){return '<svg viewBox="0 0 30 30" aria-hidden="true"><g transform="rotate(-25 15 17)"><rect x="9" y="9" width="12" height="19" rx="2.6" fill="#e8322f" stroke="#1d1a2b" stroke-width="2.2"/><rect x="11.2" y="10.6" width="2.4" height="15.8" rx="1.2" fill="#ff8a7e"/><path d="M9.4 13.2h11.2M9.4 23.8h11.2" stroke="#1d1a2b" stroke-width="2.4"/><path d="M15 9c0-2.8 1.6-4.4 4.2-4.9" fill="none" stroke="#1d1a2b" stroke-width="2" stroke-linecap="round"/></g><path d="M13.6 0.6l1.1 2.4 2.6.2-2 1.7.7 2.6-2.4-1.4-2.3 1.4.6-2.6-2-1.7 2.6-.2z" fill="#ffd23a" stroke="#1d1a2b" stroke-width="1.1" stroke-linejoin="round"/></svg>';}
 function starsHTML(n){let s='<div class="stars" aria-label="'+n+' von 3 Dynamitstangen">';for(let i=0;i<3;i++)s+=`<span class="${i<n?'':'off'}">${dynSVG()}</span>`;return s+'</div>';}
 /* Jedes geschaffte Level bringt sein eigenes Schaf in die Herde (Trophäe, umbenennbar) */
 const SHEEP_DEF={
-  l1:{n:'Lotte',lamb:1,acc:['bow'],t:'Das Jüngste der Herde. Hat vor fast allem Angst, nur nicht vor Bomben.'},
-  l2:{n:'Theo',acc:['glasses'],t:'Zählt alles, am liebsten sich selbst. Kommt meistens auf zwei.'},
-  l3:{n:'Wolfgang',wolfEars:1,t:'Sieht verdächtig aus, ist aber ein echtes Schaf. Ehrlich.'},
-  l4:{n:'Rabea',wool:0x3b3640,t:'Das schwarze Schaf der Familie. Und stolz drauf.'},
-  l5:{n:'Huschi',ghost:1,t:'Taucht nur auf, wenn keiner hinschaut. Buh!'},
-  l6:{n:'Bärbel',acc:['bell'],t:'Trägt eine Glocke, damit der Wolf sie nie überrascht.'},
-  l7:{n:'Hugo',acc:['muffs'],t:'Hört kein Wolfsgeheul mehr. Leider auch sonst nichts.'},
-  l8:{n:'Rudi',acc:[['scarf',0xe8322f]],t:'Hat sein eigenes Rudel gegründet. Mitglieder bisher: Rudi.'},
-  l9:{n:'Fleckchen',spots:1,t:'Trägt Flecken, nur um anders zu sein als die anderen.'},
-  l10:{n:'Lene',acc:[['cap',0xe8322f]],t:'Leitschaf. Führt die Herde an, meistens im Kreis.'},
-  l11:{n:'Norbert',acc:['nightcap'],t:'Schläft im Stehen. Auch jetzt gerade.'},
-  l12:{n:'Zora',wool:0xe4dcff,t:'Lässt sich gern zählen. Ab drei schläft sie ein.'},
-  l13:{n:'Ada',wool:0xffd7bf,t:'Liebt die Dämmerung. Da sieht keiner ihre Frisur.'},
-  l14:{n:'Luna',wool:0xfff1bd,acc:['moon'],t:'Heult nachts den Mond an. Klingt aber nach Mäh.'},
-  l15:{n:'Max',acc:['lamp'],t:'Hat immer eine Stirnlampe dabei. Für Mitternachtssnacks.'},
-  l16:{n:'Anni',acc:['antenna'],t:'Lädt nachts an der Steckdose. Akku: 100 % Mäh.'},
-  l17:{n:'Karl',shorn:1,t:'Frisch frisiert. Unfreiwillig.'},
-  l18:{n:'Frosti',wool:0xdcefff,acc:[['scarf',0x4aa3ff]],t:'Friert immer. Strickt sich deshalb selbst Schals.'},
-  l19:{n:'Bocki',acc:['horns'],t:'Doppelt so stur wie ein normales Schaf.'},
-  l20:{n:'Funki',wool:0xfff1a0,skin:0x4f9fe6,frizz:1,spark:1,t:'Statisch geladen bis in die Wollspitzen. Wer Funki streichelt, hat danach eine neue Frisur.'},
-  l21:{n:'Gustav',acc:['straw'],t:'Hat das Gatter erfunden. Vergisst aber immer, es zuzumachen.'},
-  l22:{n:'Flitzi',acc:[['band',0x22a85a]],t:'Rennt ständig weg. Kommt aber immer wieder.'},
-  l23:{n:'Wilma',acc:[['cap',0x26357e]],t:'Hält Nachtwache. Mit offenen Augen. Meistens.'},
-  l24:{n:'Wim',acc:['shades'],t:'Hat dem Wolf schon mal in die Augen geschaut. Mit Sonnenbrille.'},
-  l25:{n:'Mähry',wool:0xfff0c2,acc:['crown'],t:'Die Königin der Herde. Hat das große Finale überlebt.'}
+  // Welt 1 · Weide
+  l1:{n:'Lotte',size:0.8,lamb:1,skin:0xf3e3cf,face:{eyes:'big',blush:1,mouth:'smile'},acc:['bow'],t:'Das Jüngste der Herde. Hat vor fast allem Angst, nur nicht vor Bomben.'},
+  l2:{n:'Theo',skin:0x7a5236,face:{brows:'raised'},acc:['glasses',['bowtie',0x3f5bd8]],t:'Zählt alles, am liebsten sich selbst. Kommt meistens auf zwei.'},
+  l3:{n:'Wolfgang',wolfEars:1,skin:0x8a8f9e,face:{eyes:'sleepy',mouth:'fang'},t:'Sieht verdächtig aus, ist aber ein echtes Schaf. Ehrlich.'},
+  l4:{n:'Rabea',wool:0x3b3640,skin:0xf3e3cf,face:{mouth:'smile'},acc:['shades'],t:'Das schwarze Schaf der Familie. Trägt Sonnenbrille, auch nachts.'},
+  l5:{n:'Huschi',ghost:1,skin:0xe9e6f5,face:{eyes:'big',mouth:'o'},t:'Taucht nur auf, wenn keiner hinschaut. Buh!'},
+  // Welt 2 · Wolf
+  l6:{n:'Bärbel',face:{eyes:'closed',blush:1,mouth:'smile'},acc:['bell','flowers'],t:'Trägt eine Glocke, damit der Wolf sie nie überrascht. Und Blumen, weil es hübsch ist.'},
+  l7:{n:'Hugo',skin:0x5b4a3e,face:{brows:'angry'},acc:['muffs'],t:'Hört kein Wolfsgeheul mehr. Leider auch sonst nichts.'},
+  l8:{n:'Rudi',face:{brows:'angry',mouth:'fang'},acc:[['scarf',0xe8322f],'eyepatch'],t:'Hat sein eigenes Rudel gegründet. Mitglieder bisher: Rudi.'},
+  l9:{n:'Fleckchen',spots:1,skin:0xf6f1ea,face:{eyes:'big',look:1},t:'Trägt Flecken, nur um anders zu sein als die anderen.'},
+  l10:{n:'Lene',face:{brows:'raised',mouth:'smile'},acc:[['cap',0xe8322f],['cape',0xe8322f]],t:'Leitschaf mit Umhang. Führt die Herde an, meistens im Kreis.'},
+  // Welt 3 · Nachtweide
+  l11:{n:'Norbert',face:{eyes:'closed',mouth:'o'},acc:['nightcap'],t:'Schläft im Stehen. Auch jetzt gerade.'},
+  l12:{n:'Zora',wool:0xe4dcff,face:{eyes:'lashes',blush:1},acc:['sleepmask'],t:'Lässt sich gern zählen. Ab drei schläft sie ein.'},
+  l13:{n:'Ada',wool:0xffd2b8,skin:0x5a3a52,face:{eyes:'lashes',mouth:'smile'},acc:[['flowers',0xff8a3d]],t:'Liebt die Dämmerung. Da sieht keiner ihre Frisur.'},
+  l14:{n:'Luna',wool:0xfff1bd,skin:0x2f3a6e,face:{eyes:'sparkle'},acc:['moon'],t:'Heult nachts den Mond an. Klingt aber nach Mäh.'},
+  l15:{n:'Max',face:{brows:'raised'},acc:['lamp','backpack'],t:'Hat immer Stirnlampe und Rucksack dabei. Für Mitternachtssnacks.'},
+  // Welt 4 · Mähgawatt
+  l16:{n:'Anni',skin:0x6b6f7a,face:{eyes:'big'},acc:['antenna','batpack'],t:'Lädt nachts an der Steckdose. Akku: 100 % Mäh.'},
+  l17:{n:'Karl',shorn:1,face:{brows:'worried',blush:1},t:'Frisch frisiert. Unfreiwillig. Möchte nicht darüber reden.'},
+  l18:{n:'Frosti',wool:0xdcefff,skin:0x4b5d7a,face:{blush:1,mouth:'o'},acc:[['scarf',0x4aa3ff],['beanie',0x4aa3ff]],t:'Friert immer. Strickt sich deshalb selbst Schals und Mützen.'},
+  l19:{n:'Bocki',size:1.12,wool:0xd9c3a0,skin:0x4a3426,face:{brows:'angry'},acc:['horns'],t:'Doppelt so stur wie ein normales Schaf. Und doppelt so breit.'},
+  l20:{n:'Funki',wool:0xfff1a0,skin:0x4f9fe6,frizz:1,spark:1,face:{eyes:'big'},t:'Statisch geladen bis in die Wollspitzen. Wer Funki streichelt, hat danach eine neue Frisur.'},
+  // Welt 5 · Offene Koppel
+  l21:{n:'Gustav',skin:0x7a5236,face:{eyes:'sleepy',mouth:'straw'},acc:['straw'],t:'Hat das Gatter erfunden. Vergisst aber immer, es zuzumachen.'},
+  l22:{n:'Flitzi',face:{eyes:'big',mouth:'smile'},acc:[['band',0x22a85a],'skates'],t:'Rennt ständig weg. Mit Rollschuhen jetzt noch schneller.'},
+  l23:{n:'Wilma',face:{brows:'angry'},acc:[['cap',0x26357e]],t:'Hält Nachtwache. Mit offenen Augen. Meistens.'},
+  l24:{n:'Wim',face:{eyes:'sleepy',mouth:'mustache'},acc:['sombrero','poncho'],t:'Hat dem Wolf schon mal in die Augen geschaut. Unter dem Sombrero hat das nur keiner gesehen.'},
+  // Welt 6 · Jahreszeiten
+  l26:{n:'Tropfi',wool:0xeef4ff,face:{eyes:'big',mouth:'smile'},acc:['raincoat','boots'],t:'Liebt Pfützen. Springt in jede einzelne, am liebsten in Gummistiefeln.'},
+  l27:{n:'Sunny',wool:0xfff6dd,skin:0x7a5236,face:{mouth:'smile'},acc:[['shades',0xff5fa2],'lei'],t:'Macht im Sommer Urlaub auf der Weide. Jeden Tag.'},
+  l28:{n:'Laubi',wool:0xf2c48d,skin:0x5a3a28,face:{eyes:'sleepy'},acc:[['scarf',0xff8a3d],'leaf'],t:'Sammelt Herbstlaub. Hat aber vergessen, wo sie es versteckt hat.'},
+  l29:{n:'Flocke',wool:0xffffff,skin:0x6b7fa0,face:{eyes:'big',blush:1,mouth:'o'},acc:['goggles','skis'],t:'Fährt Ski. Bremsen hat sie noch nicht gelernt.'},
+  l30:{n:'Jule',seasonWool:1,face:{eyes:'sparkle',mouth:'smile'},acc:[['flowers',0xffffff]],t:'Trägt alle vier Jahreszeiten im Fell. Hat deshalb immer passendes Wetter dabei.'},
+  l25:{n:'Mähry',wool:0xffb3d1,face:{eyes:'lashes',blush:1,mouth:'smile'},acc:['crown','necklace'],t:'Die Königin der Herde. Rosa ist keine Farbe, sondern eine Haltung.'}
 };
 Object.keys(SHEEP_DEF).forEach((k,i)=>{const d=SHEEP_DEF[k];d.pitch=d.lamb?1.38:0.84+((i*0.37)%1)*0.36;});
 progress.names=progress.names||{};
@@ -939,6 +1030,7 @@ function treeLine(parent,pts,hFn){ // pts: [x,z,scale,pine]
   mkI(sphereG,toon(0xffffff),rounds,1.9,[1.45,1.3,1.45],i=>C.set(0x48a944).lerp(_gc.set(0x7fcf5a),((i*0.53)%1)*0.7));
   mkI(sphereG,outlineBasic,rounds,1.9,[1.53,1.38,1.53]);
   const trunk=new THREE.CylinderGeometry(0.14,0.2,1,6);mkI(trunk,toon(0x7a5030),pts,0.45,[1,0.9,1]);
+  return parent.children.slice(-5).filter(m=>m.isInstancedMesh&&m.material!==outlineBasic&&m.instanceColor).map(m=>m.material);
 }
 function mountains(parent,list,y0){list.forEach(([x,z,r,h])=>{parent.add(mk(new THREE.ConeGeometry(r,h,7),toon(0x6f93b8),{pos:[x,y0+h/2,z],outline:0.45,cast:false}));
   parent.add(mk(new THREE.ConeGeometry(r*0.3,h*0.3,7),toon(0xf3f7ff),{pos:[x,y0+h*0.85+0.02,z],outline:0,cast:false}));});}
@@ -969,22 +1061,23 @@ const torchAim=new THREE.Vector3(0,-0.9,1.0);torchTarget.position.copy(torchAim)
 const _cA=new THREE.Color(),_cB=new THREE.Color();
 function mixC(a,b,k){return _cA.set(a).clone().lerp(_cB.set(b),k);}
 function applyDaylight(){
-  if(Math.abs(dayK-dayDrawn)>0.004){dayDrawn=dayK;const x=skyCanvas.getContext('2d'),g=x.createLinearGradient(0,0,0,256);
-    skyGrad(x,SKY.day.map((c,i)=>'#'+mixC(SKY.night[i],c,dayK).getHexString()));skyTex.needsUpdate=true;}
-  scene.fog.color.copy(mixC(0x222850,0xdcefff,dayK));
+  const skyKey=dayK+gloom*7;if(Math.abs(skyKey-dayDrawn)>0.004){dayDrawn=skyKey;const x=skyCanvas.getContext('2d');
+    skyGrad(x,SKY.day.map((c,i)=>'#'+mixC(SKY.night[i],c,dayK).lerp(new THREE.Color(0x98a3b3),gloom*0.72*dayK).getHexString()));skyTex.needsUpdate=true;}
+  scene.fog.color.copy(mixC(0x222850,0xdcefff,dayK).lerp(new THREE.Color(0xb7c1cc),gloom*0.8*dayK));
   rim.intensity=(0.16+0.14*dayK)*(1-0.7*darkK);rim.color.copy(mixC(0x9fb4ff,0xcfe2ff,dayK));sunSprite.material.opacity=dayK;sunSprite.visible=dayK>0.01;
-  hemi.intensity=(0.22+0.4*dayK)*(1-0.78*darkK);sun.intensity=(0.12+0.66*dayK)*(1-0.9*darkK);
+  hemi.intensity=(0.22+0.4*dayK)*(1-0.78*darkK)*(1-0.22*gloom);sun.intensity=(0.12+0.66*dayK)*(1-0.9*darkK)*(1-0.6*gloom);
   hemi.color.copy(mixC(0x8090ff,0xdcefff,dayK));sun.color.copy(mixC(0xa6b4ff,0xfff3df,dayK));
   const nk=1-dayK;starsPts.material.opacity=nk;moon.material.opacity=nk;starsPts.visible=moon.visible=nk>0.01;
   lantern.intensity=nk*1.1*(1-darkK);torch.intensity=darkK*2.2;
 }
 
+const GAME_TREE_MATS=[];
 const hGame=(x,z)=>{const r=Math.hypot(x,z+2),k=smooth(21,48,r);return k*(2.4+1.6*Math.sin(x*0.08+0.5)*Math.cos(z*0.06)+1.1*Math.sin(x*0.17)*Math.sin(z*0.13+2));};
 const GAME_HILLS=[[-22,-38,16,0x5fb648],[10,-42,20,0x6cc04f],[34,-34,14,0x55a842],[-42,-30,12,0x74c958],[22,-30,9,0x8ad766]];
 const ground=makeTerrain(320,300,80,75,0,-40,hGame);ground.position.y=GROUND;scene.add(ground);
 {let sd=5;const rr=()=>(sd=(sd*16807)%2147483647)/2147483647;
  const pts=scatterTrees(500,()=>{const a=Math.PI*(1.08+rr()*0.84),r=26+rr()*11;return [Math.cos(a)*r,Math.sin(a)*r,0.9+rr()*0.7,rr()<0.55];},GAME_HILLS.map(([x,z,r])=>[x,z,r*0.98]),80);
- const tl=new THREE.Group();tl.position.y=GROUND;scene.add(tl);treeLine(tl,pts,hGame);}
+ const tl=new THREE.Group();tl.position.y=GROUND;scene.add(tl);GAME_TREE_MATS.push(...treeLine(tl,pts,hGame));}
 mountains(scene,[[-95,-92,26,30],[-55,-102,30,36],[-15,-108,24,28],[25,-102,32,40],[68,-96,28,32],[105,-88,24,26]],GROUND);
 const sunSprite=sunGlow();sunSprite.position.set(38,44,-104);sunSprite.scale.setScalar(46);scene.add(sunSprite);
 GAME_HILLS.forEach(([x,z,r,c])=>{
@@ -1093,7 +1186,7 @@ function buildBomb(lv){
     const hole=new THREE.Mesh(holeG,new THREE.MeshBasicMaterial({color:0x111018}));hole.position.set(x,-1.13,0.802);bomb.add(hole);
     const glow=new THREE.Mesh(glowG,new THREE.MeshBasicMaterial({color:0xffe14d,transparent:true,opacity:0,depthWrite:false}));glow.position.set(x,-1.13,0.81);bomb.add(glow);
     const hit=new THREE.Mesh(new THREE.BoxGeometry(0.6,0.7,0.36),hitMat);hit.position.set(x,-1.0,0.86);hit.userData={type:'port',port:name};bomb.add(hit);pickables.push(hit);
-    ports[name]={name,x,socket:new THREE.Vector3(x,-1.13,0.8),glow,wire:null,quat:IDQ,frost:fr};
+    ports[name]={name,x,socket:new THREE.Vector3(x,-1.13,0.8),glow,wire:null,quat:IDQ,frost:fr,plate:pl};
   });
   if(lv.power)buildPower(lv,W);
 
@@ -1117,6 +1210,7 @@ function buildBomb(lv){
     wires.push(w);updateCable(w);
   });
   if(lv.power)buildJumpCables(lv,W);
+  buildWxProps(lv,W,n,sp);
   bomb.updateMatrixWorld(true);bombBox=new THREE.Box3().setFromObject(bomb);
 }
 
@@ -1244,20 +1338,36 @@ function makeSheep(o={}){
   const g=new THREE.Group(),ol=o.ghost?0:1;
   const wool=o.ghost?toon(0xffffff,{transparent:true,opacity:0.5,depthWrite:false}):toon(o.shorn?0xffc2cf:(o.wool||0xffffff),o.spark?{emissive:0x3a3000}:{}),dark=toon(o.skin||0x3b3340),bs=o.shorn?0.72:1;
   [[0,0.95,0,0.62],[0.45,1.05,0.1,0.48],[-0.45,1.0,0.05,0.5],[0.1,1.35,0,0.5],[-0.25,1.3,-0.2,0.45],[0.3,0.9,-0.3,0.45],[-0.3,0.85,0.3,0.45],[0.25,1.0,0.4,0.42],[-0.1,1.1,-0.4,0.42],[0.45,1.3,-0.1,0.38]]
-    .forEach(([x,y,z,r],i)=>g.add(mk(sphereG,o.spots&&i%3===1?accMat(0x8a5a3a):wool,{scale:r*bs,pos:[x*bs,0.35+(y-0.35)*(o.shorn?0.85:1),z*bs],outline:0.035*ol,cast:!o.ghost})));
+    .forEach(([x,y,z,r],i)=>g.add(mk(sphereG,o.seasonWool?accMat([0xffc6e0,0xfff0a0,0xffb27a,0xe6f0ff][i%4]):o.spots&&i%3===1?accMat(0x8a5a3a):wool,{scale:r*bs,pos:[x*bs,0.35+(y-0.35)*(o.shorn?0.85:1),z*bs],outline:0.035*ol,cast:!o.ghost})));
   if(o.frizz)for(let i=0;i<14;i++){const a=i*2.4,y=0.75+((i*0.53)%1)*0.75,r=0.62+0.2*Math.sin(i);g.add(mk(sphereG,wool,{scale:0.17,pos:[Math.cos(a)*r,y,Math.sin(a)*r],outline:0.02}));}
   [[0.32,0.28],[-0.32,0.28],[0.32,-0.28],[-0.32,-0.28]].forEach(([x,z])=>g.add(mk(new THREE.CylinderGeometry(0.08,0.07,0.6,10),dark,{pos:[x,0.3,z],outline:0.02})));
   const head=new THREE.Group();head.position.set(0,1.2,0.62);g.add(head);
   head.add(mk(sphereG,dark,{scale:[0.3,0.38,0.32],pos:[0,0,0.08],outline:0.03}));
+  // Gesicht: Augenform, Brauen, Bäckchen, Mund – macht jedes Schaf unverwechselbar
+  const F=o.face||{},inkM=new THREE.MeshBasicMaterial({color:INK}),whiteM=toon(0xffffff),eyes=F.eyes||'round';
   [-1,1].forEach(s=>{
-    head.add(mk(sphereG,toon(0xffffff),{scale:0.085,pos:[s*0.12,0.08,0.36],outline:0.012}));
-    head.add(mk(sphereG,new THREE.MeshBasicMaterial({color:INK}),{scale:0.045,pos:[s*0.12,0.08,0.44],outline:0}));
+    const ex=s*0.12,ey=0.08;
+    if(eyes==='closed'){head.add(mk(new THREE.TorusGeometry(0.055,0.016,6,14,Math.PI),inkM,{pos:[ex,ey-0.02,0.4],outline:0}));}
+    else{
+      const big=eyes==='big'||eyes==='sparkle',er=big?0.11:0.085,pr=big?0.06:0.045;
+      head.add(mk(sphereG,whiteM,{scale:er,pos:[ex,ey,0.36],outline:0.012}));
+      head.add(mk(sphereG,inkM,{scale:pr,pos:[ex+(F.look||0)*0.02,ey-(big?0.01:0),0.36+er*0.92],outline:0}));
+      if(big){head.add(mk(sphereG,whiteM,{scale:0.02,pos:[ex+0.025,ey+0.025,0.36+er+0.03],outline:0}));if(eyes==='sparkle')head.add(mk(sphereG,whiteM,{scale:0.012,pos:[ex-0.02,ey-0.03,0.36+er+0.03],outline:0}));}
+      if(eyes==='sleepy'){const lid=mk(new THREE.SphereGeometry(1,12,8,0,Math.PI*2,0,Math.PI/2),dark,{scale:er*1.08,pos:[ex,ey+0.005,0.36],rot:[0.55,0,0],outline:0.01});head.add(lid);}
+      if(eyes==='lashes')[0,1,2].forEach(k=>head.add(mk(new THREE.BoxGeometry(0.012,0.05,0.012),inkM,{pos:[ex+s*(0.045+k*0.022),ey+0.07-k*0.012,0.43],rot:[0,0,-s*(0.35+k*0.35)],outline:0})));
+    }
+    if(F.brows){const tilt={angry:s*0.4,raised:-s*0.25,worried:-s*0.45}[F.brows]||0;head.add(mk(new THREE.BoxGeometry(0.11,0.024,0.02),inkM,{pos:[ex,ey+(F.brows==='raised'?0.15:0.12),0.42],rot:[0,0,tilt],outline:0}));}
+    if(F.blush)head.add(mk(sphereG,new THREE.MeshBasicMaterial({color:0xff8fb0}),{scale:[0.055,0.032,0.02],pos:[s*0.19,-0.06,0.36],outline:0}));
     head.add(mk(sphereG,dark,{scale:[0.2,0.07,0.11],pos:[s*0.32,0.12,0.05],rot:[0,0,s*0.5],outline:0.02}));
     if(o.wolfEars)head.add(mk(new THREE.ConeGeometry(0.08,0.24,4),toon(0x8a8fa0),{pos:[s*0.17,0.42,0],rot:[0,0,-s*0.25],outline:0.015}));
   });
   (o.shorn?[[0,0.36,0.05,0.12]]:[[0,0.34,0.05,0.14],[0.12,0.3,0.02,0.12],[-0.12,0.3,0.02,0.12]]).forEach(([x,y,z,r])=>head.add(mk(sphereG,o.shorn?toon(0xffffff):wool,{scale:r,pos:[x,y,z],outline:0.02*ol})));
-  const mouth=mk(sphereG,new THREE.MeshBasicMaterial({color:0xff8fa3}),{scale:[0.09,0.02,0.05],pos:[0,-0.24,0.33],outline:0});head.add(mouth);
-  (o.acc||[]).forEach(a=>addAcc(head,...(Array.isArray(a)?a:[a])));
+  const mouth=mk(sphereG,new THREE.MeshBasicMaterial({color:0xff8fa3}),{scale:F.mouth==='o'?[0.05,0.05,0.04]:[0.09,0.02,0.05],pos:[0,-0.24,0.33],outline:0});head.add(mouth);
+  if(F.mouth==='smile')head.add(mk(new THREE.TorusGeometry(0.075,0.014,6,16,Math.PI),inkM,{pos:[0,-0.2,0.355],rot:[0,0,Math.PI],outline:0}));
+  if(F.mouth==='fang')head.add(mk(new THREE.ConeGeometry(0.02,0.06,6),whiteM,{pos:[0.05,-0.27,0.35],rot:[Math.PI,0,0],outline:0.006}));
+  if(F.mouth==='mustache')[-1,1].forEach(s=>head.add(mk(sphereG,toon(0x4a2e1c),{scale:[0.085,0.03,0.035],pos:[s*0.07,-0.17,0.37],rot:[0,0,s*0.25],outline:0.01})));
+  if(F.mouth==='straw'){head.add(mk(new THREE.CylinderGeometry(0.008,0.008,0.4,5),toon(0x9bc94a),{pos:[0.16,-0.27,0.36],rot:[0,0,1.2],outline:0}));head.add(mk(sphereG,toon(0xf2d16b),{scale:[0.03,0.02,0.02],pos:[0.34,-0.2,0.36],outline:0}));}
+  (o.acc||[]).forEach(a=>{const [k,c]=Array.isArray(a)?a:[a];addAcc(head,k,c,g);});
   let sparks=null;
   if(o.spark){
     const gl=c=>new THREE.MeshBasicMaterial({color:c});
@@ -1276,11 +1386,11 @@ function makeSheep(o={}){
   return {g,head,mouth,sparks};
 }
 const ACC_M={};const accMat=c=>ACC_M[c]||(ACC_M[c]=toon(c));
-function addAcc(head,kind,col){
+function addAcc(head,kind,col,body){
   const T3=THREE,grp=(x,y,z,rx=0,ry=0,rz=0)=>{const q=new T3.Group();q.position.set(x,y,z);q.rotation.set(rx,ry,rz);head.add(q);return q;};
   if(kind==='bow'){const q=grp(0.17,0.4,0.04,0,0,-0.3);[-1,1].forEach(s=>q.add(mk(new T3.ConeGeometry(0.08,0.16,10),accMat(0xff6fa0),{pos:[s*0.08,0,0],rot:[0,0,-s*Math.PI/2],outline:0.012})));q.add(mk(sphereG,accMat(0xff6fa0),{scale:0.05,outline:0.01}));}
   else if(kind==='glasses'){[-1,1].forEach(s=>head.add(mk(new T3.TorusGeometry(0.1,0.022,8,20),accMat(INK),{pos:[s*0.12,0.08,0.44],outline:0})));head.add(mk(new T3.BoxGeometry(0.06,0.022,0.02),accMat(INK),{pos:[0,0.1,0.45],outline:0}));}
-  else if(kind==='shades'){[-1,1].forEach(s=>head.add(mk(new T3.CylinderGeometry(0.115,0.115,0.03,16).rotateX(Math.PI/2),accMat(0x141218),{pos:[s*0.12,0.08,0.45],outline:0.012})));head.add(mk(new T3.BoxGeometry(0.1,0.025,0.02),accMat(0x141218),{pos:[0,0.12,0.46],outline:0}));}
+  else if(kind==='shades'){[-1,1].forEach(s=>head.add(mk(new T3.CylinderGeometry(0.115,0.115,0.03,16).rotateX(Math.PI/2),accMat(col||0x141218),{pos:[s*0.12,0.08,0.45],outline:0.012})));head.add(mk(new T3.BoxGeometry(0.1,0.025,0.02),accMat(0x141218),{pos:[0,0.12,0.46],outline:0}));}
   else if(kind==='bell'){head.add(mk(new T3.TorusGeometry(0.25,0.04,8,24),accMat(0xd23b3b),{pos:[0,-0.3,-0.02],rot:[Math.PI/2+0.35,0,0],outline:0.01}));head.add(mk(sphereG,accMat(0xffcf1f),{scale:0.09,pos:[0,-0.42,0.24],outline:0.012}));}
   else if(kind==='scarf'){const c=accMat(col||0xe8322f);head.add(mk(new T3.TorusGeometry(0.26,0.075,8,24),c,{pos:[0,-0.3,-0.02],rot:[Math.PI/2+0.35,0,0],outline:0.015}));head.add(mk(new T3.BoxGeometry(0.12,0.32,0.05),c,{pos:[0.15,-0.48,0.2],rot:[0.35,0,0.25],outline:0.012}));}
   else if(kind==='muffs'){head.add(mk(new T3.TorusGeometry(0.34,0.03,8,20,Math.PI),accMat(0x7b5cff),{pos:[0,0.06,0.02],outline:0.01}));[-1,1].forEach(s=>head.add(mk(sphereG,accMat(0xb9a8ff),{scale:[0.07,0.13,0.13],pos:[s*0.34,0.06,0.02],outline:0.012})));}
@@ -1293,9 +1403,39 @@ function addAcc(head,kind,col){
   else if(kind==='antenna'){head.add(mk(new T3.CylinderGeometry(0.016,0.016,0.3,6),accMat(0x555555),{pos:[0.1,0.52,0],rot:[0,0,-0.25],outline:0}));head.add(mk(sphereG,new T3.MeshBasicMaterial({color:0x6bff7a}),{scale:0.05,pos:[0.14,0.67,0],outline:0.01}));}
   else if(kind==='moon'){head.add(mk(new T3.TorusGeometry(0.08,0.032,8,16,Math.PI*1.2),accMat(0xffd84a),{pos:[-0.17,0.42,0.06],rot:[0,0,0.6],outline:0.01}));}
   else if(kind==='band'){head.add(mk(new T3.TorusGeometry(0.31,0.045,8,24),accMat(col||0xe8322f),{pos:[0,0.2,0.04],rot:[Math.PI/2-0.25,0,0],outline:0.01}));}
+  else if(kind==='flowers'){const q=grp(0,0.33,0.02,-0.15);q.add(mk(new T3.TorusGeometry(0.24,0.03,6,20),accMat(0x4f9f39),{rot:[Math.PI/2,0,0],outline:0}));
+    const cs=col?[col,0xffffff,col,0xffd23a,col,0xffffff,col]:[0xff8fc8,0xffffff,0xffd23a,0xb79cff,0xff8fc8,0xffffff,0xffd23a];
+    cs.forEach((c,i)=>{const a=i/cs.length*Math.PI*2;q.add(mk(sphereG,accMat(c),{scale:[0.065,0.04,0.065],pos:[Math.cos(a)*0.24,0.02,Math.sin(a)*0.24],outline:0.008}));});}
+  else if(kind==='eyepatch'){head.add(mk(new T3.CylinderGeometry(0.085,0.085,0.03,16).rotateX(Math.PI/2),accMat(INK),{pos:[0.12,0.08,0.45],outline:0}));head.add(mk(new T3.TorusGeometry(0.33,0.018,6,28),accMat(INK),{pos:[0,0.1,0.06],rot:[Math.PI/2-0.1,0.45,0],outline:0}));}
+  else if(kind==='bowtie'){const c=accMat(col||0xe8322f),q=grp(0,-0.38,0.3);[-1,1].forEach(s=>q.add(mk(new T3.ConeGeometry(0.07,0.13,4),c,{pos:[s*0.07,0,0],rot:[0,0,s*Math.PI/2],outline:0.01})));q.add(mk(sphereG,c,{scale:0.035,outline:0.008}));}
+  else if(kind==='necklace'){const q=grp(0,-0.3,-0.02,Math.PI/2+0.35);for(let i=0;i<14;i++){const a=i/14*Math.PI*2;q.add(mk(sphereG,accMat(0xfffaf0),{scale:0.04,pos:[Math.cos(a)*0.27,Math.sin(a)*0.27,0],outline:0.006}));}}
+  else if(kind==='sleepmask'){const q=grp(0,0.27,0.27,-0.55);q.add(mk(new T3.BoxGeometry(0.46,0.12,0.05),accMat(col||0x3f5bd8),{outline:0.01}));[-1,1].forEach(s=>q.add(mk(sphereG,accMat(0xffffff),{scale:[0.06,0.025,0.01],pos:[s*0.11,0.005,0.03],outline:0})));}
+  else if(kind==='beanie'){const q=grp(0,0.26,0.02,-0.1),c=accMat(col||0xe8322f);q.add(mk(new T3.SphereGeometry(0.29,16,10,0,Math.PI*2,0,Math.PI/2),c,{outline:0.012}));q.add(mk(new T3.TorusGeometry(0.28,0.05,8,22),accMat(0xffffff),{rot:[Math.PI/2,0,0],outline:0.008}));q.add(mk(sphereG,accMat(0xffffff),{scale:0.08,pos:[0,0.31,0],outline:0.01}));}
+  else if(kind==='sombrero'){const q=grp(0,0.42,0,-0.08),straw=accMat(0xf2d16b);q.add(mk(new T3.CylinderGeometry(0.62,0.62,0.03,28),straw,{outline:0.012}));
+    q.add(mk(new T3.TorusGeometry(0.62,0.035,6,32),accMat(0x2b9b5a),{pos:[0,0.03,0],rot:[Math.PI/2,0,0],outline:0}));q.add(mk(new T3.ConeGeometry(0.24,0.42,16),straw,{pos:[0,0.22,0],outline:0.012}));
+    q.add(mk(new T3.CylinderGeometry(0.205,0.215,0.07,16),accMat(0xe8322f),{pos:[0,0.06,0],outline:0}));}
+  else if(kind==='skates'&&body){[[0.32,0.28],[-0.32,0.28],[0.32,-0.28],[-0.32,-0.28]].forEach(([x,z])=>{body.add(mk(new T3.BoxGeometry(0.2,0.16,0.3),accMat(col||0xe8322f),{pos:[x,0.16,z+0.03],outline:0.012}));
+    [-0.09,0.09].forEach(dz=>body.add(mk(new T3.CylinderGeometry(0.05,0.05,0.05,10).rotateZ(Math.PI/2),accMat(0xffd23a),{pos:[x,0.05,z+0.03+dz],outline:0.008})));});}
+  else if(kind==='poncho'&&body){const c=cv(64,64),x=c.getContext('2d');['#e8322f','#ffd23a','#2b9b5a','#3fa7d6','#ff8a3d','#e8322f','#ffd23a','#2b9b5a'].forEach((cc,i)=>{x.fillStyle=cc;x.fillRect(0,i*8,64,8);});
+    const m=new THREE.MeshToonMaterial({map:new THREE.CanvasTexture(c),gradientMap:GRAD,side:THREE.DoubleSide});
+    body.add(mk(new T3.SphereGeometry(1,24,12,0,Math.PI*2,0,1.25),m,{scale:[1.04,0.9,0.74],pos:[0,1.0,-0.3],outline:0.015}));}
+  else if(kind==='cape'&&body){const c=accMat(col||0xe8322f);head.add(mk(new T3.TorusGeometry(0.25,0.05,8,22),c,{pos:[0,-0.3,-0.04],rot:[Math.PI/2+0.35,0,0],outline:0.01}));
+    const q=new T3.Group();q.position.set(0,1.78,-0.35);q.rotation.x=-0.62;body.add(q);
+    q.add(mk(new T3.BoxGeometry(1.05,0.035,1.35).translate(0,0,-0.6),new THREE.MeshToonMaterial({color:col||0xe8322f,gradientMap:GRAD,side:THREE.DoubleSide}),{outline:0.015}));}
+  else if(kind==='backpack'&&body){const c=accMat(col||0xff8a3d);body.add(mk(new T3.BoxGeometry(0.5,0.42,0.32),c,{pos:[0,1.82,-0.35],rot:[0.35,0,0],outline:0.015}));body.add(mk(new T3.BoxGeometry(0.52,0.12,0.34),accMat(0x9b4a1f),{pos:[0,2.03,-0.28],rot:[0.35,0,0],outline:0.01}));}
+  else if(kind==='raincoat'){const q=grp(0,0.36,-0.02,-0.18),c=accMat(0xffd23a);q.add(mk(new T3.SphereGeometry(0.27,16,10,0,Math.PI*2,0,Math.PI/2),c,{outline:0.012}));
+    q.add(mk(new T3.CylinderGeometry(0.36,0.42,0.05,20,1,false),c,{pos:[0,0.0,-0.06],rot:[-0.25,0,0],outline:0.012}));}
+  else if(kind==='boots'&&body){[[0.32,0.28],[-0.32,0.28],[0.32,-0.28],[-0.32,-0.28]].forEach(([x,z])=>body.add(mk(new T3.CylinderGeometry(0.11,0.12,0.26,12),accMat(col||0xffd23a),{pos:[x,0.13,z],outline:0.012})));}
+  else if(kind==='lei'){const q=grp(0,-0.3,-0.02,Math.PI/2+0.35),cs=[0xff5fa2,0xffd23a,0xff8a3d,0xffffff,0xb79cff];for(let i=0;i<12;i++){const a=i/12*Math.PI*2;q.add(mk(sphereG,accMat(cs[i%cs.length]),{scale:[0.06,0.06,0.04],pos:[Math.cos(a)*0.28,Math.sin(a)*0.28,0],outline:0.008}));}}
+  else if(kind==='leaf'){const q=grp(0.12,0.44,0.04,0.2,0.3,-0.5),c=accMat(0xe8622f);q.add(mk(sphereG,c,{scale:[0.12,0.02,0.2],outline:0.01}));q.add(mk(new T3.CylinderGeometry(0.01,0.01,0.12,5),accMat(0x7a4a20),{pos:[0,0,-0.24],rot:[Math.PI/2,0,0],outline:0}));}
+  else if(kind==='goggles'){const q=grp(0,0.25,0.18,-0.45);q.add(mk(new T3.TorusGeometry(0.31,0.03,6,24),accMat(0x2b2d36),{rot:[Math.PI/2,0,0],pos:[0,0,-0.16],outline:0}));
+    [-1,1].forEach(s=>q.add(mk(new T3.CylinderGeometry(0.1,0.1,0.06,16).rotateX(Math.PI/2),accMat(0x3fa7d6),{pos:[s*0.1,0,0.14],outline:0.01})));}
+  else if(kind==='skis'&&body){[-0.32,0.32].forEach(x=>{body.add(mk(new T3.BoxGeometry(0.16,0.04,1.5),accMat(col||0xe8322f),{pos:[x,0.02,0.05],outline:0.01}));body.add(mk(new T3.BoxGeometry(0.16,0.04,0.2),accMat(col||0xe8322f),{pos:[x,0.07,0.83],rot:[-0.5,0,0],outline:0.01}));});}
+  else if(kind==='batpack'&&body){const dk=toon(0x2f3340);body.add(mk(new T3.BoxGeometry(0.6,0.34,0.36),[dk,dk,dk,dk,new THREE.MeshToonMaterial({map:batteryTex(false),gradientMap:GRAD}),dk],{pos:[0,1.95,-0.3],outline:0.015}));
+    [[-0.17,0xe63b2e],[0.17,0x1d1a2b]].forEach(([dx,c])=>body.add(mk(new T3.CylinderGeometry(0.04,0.04,0.08,8),toon(c),{pos:[dx,2.16,-0.3],outline:0.008})));}
 }
 function sparkTick(sp,i,hot){sp.forEach((s,k)=>{const v=Math.sin(T*(hot?17:7)+k*2.3+i)*Math.sin(T*3.1+k);s.visible=v>(hot?0.1:0.55);s.scale.setScalar(0.8+Math.abs(Math.sin(T*40+k))*0.6);s.rotation.y=T*5+k;});}
-function sheepOpts(id){const d=SHEEP_DEF[id]||{};return {wool:d.wool,skin:d.skin,ghost:!!d.ghost,shorn:!!d.shorn,wolfEars:!!d.wolfEars,spots:!!d.spots,frizz:!!d.frizz,spark:!!d.spark,acc:d.acc};}
+function sheepOpts(id){const d=SHEEP_DEF[id]||{};return {seasonWool:!!d.seasonWool,face:d.face,wool:d.wool,skin:d.skin,ghost:!!d.ghost,shorn:!!d.shorn,wolfEars:!!d.wolfEars,spots:!!d.spots,frizz:!!d.frizz,spark:!!d.spark,acc:d.acc};}
 const SHORN=makeSheep({shorn:true});SHORN.g.visible=false;scene.add(SHORN.g);let shornT0=0;
 const SH=makeSheep(),sheep=SH.g,sheepHead=SH.head,sheepMouth=SH.mouth;let sheepT0=0,sheepMode='win';
 sheep.position.set(0,GROUND,0.55);sheep.visible=false;scene.add(sheep);
@@ -1331,13 +1471,13 @@ const COSTUME=makeWolf({costume:true});COSTUME.g.visible=false;scene.add(COSTUME
 const wolf={mode:'off',next:0,t:0,dur:1,from:new THREE.Vector3(),to:new THREE.Vector3(),side:1,warned:false};
 
 const herd=new THREE.Group();scene.add(herd);let herdList=[];
-const HERD_POS=Array.from({length:25},(_,i)=>{const row=i%2,col=Math.floor(i/2);return [-9.4+col*1.6+(row?0.8:0),(row?-10.9:-8.2)+((i*0.37)%0.7)-0.35];});
+const HERD_POS=Array.from({length:30},(_,i)=>{const row=i%3,col=Math.floor(i/3);return [-9.2+col*2.04+row*0.68,-8.0-row*1.45+((i*0.37)%0.5)-0.25];});
 function buildHerd(){
   herdList.forEach(h=>{disposeTree(h.g);herd.remove(h.g);});herdList=[];
   LEVELS.forEach((lv,i)=>{
     if(!progress.herd[lv.id])return;
     const s=makeSheep(sheepOpts(lv.id));
-    const [x,z]=HERD_POS[i%HERD_POS.length];s.g.position.set(x,GROUND,z);s.g.scale.setScalar(0.62*(SHEEP_DEF[lv.id]&&SHEEP_DEF[lv.id].lamb?0.8:1));
+    const [x,z]=HERD_POS[i%HERD_POS.length];s.g.position.set(x,GROUND,z);s.g.scale.setScalar(0.62*((SHEEP_DEF[lv.id]&&SHEEP_DEF[lv.id].size)||1));
     const ry=((i*1.37)%1.2)-0.6;s.g.rotation.y=ry;herd.add(s.g);herdList.push({...s,i,ry});
   });
 }
@@ -1506,6 +1646,7 @@ function sendHome(w,silent){
 function connect(w,name){
   const p=ports[name];
   if(!!w.clamp!==(p.type==='power')){toast(w.clamp?'Die Klemme gehört an einen Pol: an die Batterie oder an Plus/Minus der Bombe.':'Dieser Stecker passt nicht an einen Pol. Er gehört in ein Loch.','warn',2600);if(!w.port)sendHome(w,true);return;}
+  if(p.snow){toast('Zugeschneit! Erst den Schnee wegklopfen (antippen).','warn',2400);SFX.deselect();if(!w.port)sendHome(w,true);selected=null;return;}
   if(p.wire===w){selected=null;renderWires();return;}
   if(p.wire){sendHome(p.wire,true);}
   if(w.port)ports[w.port].wire=null;
@@ -1517,10 +1658,11 @@ function connect(w,name){
 function evaluate(){
   const lv=LEVELS[cur];let sol=lv.solution.day?lv.solution[phase]:lv.solution;
   if(lv.nightSwap&&phase==='night'){sol={...sol};for(const k in sol){if(sol[k]==='sonne')sol[k]='mond';else if(sol[k]==='mond')sol[k]='sonne';}}
+  const sw=lv.seasonSwap&&lv.seasonSwap[wx.season];if(sw){sol={...sol};const t=sol[sw[0]];sol[sw[0]]=sol[sw[1]];sol[sw[1]]=t;}
   let correct=0,connected=0;const total=Object.keys(sol).length;
   wires.forEach(w=>{if(w.port)connected++;if(!w.clamp&&sol[w.name]&&sol[w.name]===w.port)correct++;});
   const extra=wires.some(w=>!w.clamp&&!sol[w.name]&&w.port);
-  const power=lv.power?evalPower(lv):'ok';
+  let power=lv.power?evalPower(lv):'ok';if(power==='ok'&&wxWet())power='wet';
   const tt=lv.timeFn?lv.timeFn(countN):lv.time;
   const timeOk=time.h===tt[0]&&time.m===tt[1];
   return {ok:correct===total&&!extra&&timeOk&&power==='ok',correct,total,connected,timeOk,power};
@@ -1531,7 +1673,7 @@ function renderClues(){
   const lv=LEVELS[cur];
   $('#lvlNum').textContent=`Level ${cur+1}/${LEVELS.length}`;
   $('#lvlName').textContent=lv.name;
-  $('#clues').innerHTML=lv.clues.map(c=>typeof c==='string'?`<li>${clueHTML(c)}</li>`:c.phase?`<li class="ph-${c.phase}" data-phase="${c.phase}">${clueHTML(c)}</li>`:`<li class="wolf">${clueHTML(c)}</li>`).join('');
+  $('#clues').innerHTML=lv.clues.map(c=>typeof c==='string'?`<li>${clueHTML(c)}</li>`:c.season?`<li class="ph-season" data-season="${c.season}">${clueHTML(c)}</li>`:c.phase?`<li class="ph-${c.phase}" data-phase="${c.phase}">${clueHTML(c)}</li>`:`<li class="wolf">${clueHTML(c)}</li>`).join('');
   renderCards();
 }
 function renderWires(){}
@@ -1541,22 +1683,30 @@ function fmtClue(t){
     if((m=l.match(/^(Stunde|Minuten):\s*(.*)$/)))return `<b>${m[1]}:</b> ${m[2]}`;
     return l;}).join('<br>');
 }
-const clueHTML=c=>typeof c==='string'?fmtClue(c):c.phase?`${c.phase==='day'?SUN_I:MOON_I}${fmtClue(c.t)}`:`${PAW}${fmtClue(c.t)}`;
-function markPhase(){document.querySelectorAll('[data-phase]').forEach(el=>el.classList.toggle('off',el.dataset.phase!==phase));}
+const clueHTML=c=>typeof c==='string'?fmtClue(c):c.season?`${WX_I[c.season]}${fmtClue(c.t)}`:c.phase?`${c.phase==='day'?SUN_I:MOON_I}${fmtClue(c.t)}`:`${PAW}${fmtClue(c.t)}`;
+function markPhase(){document.querySelectorAll('[data-phase]').forEach(el=>el.classList.toggle('off',el.dataset.phase!==phase));document.querySelectorAll('[data-season]').forEach(el=>el.classList.toggle('off',el.dataset.season!==wx.season));}
 const MOBILE_Q=matchMedia('(max-width:760px) and (orientation:portrait), (max-width:520px)');
 const slideWrap=document.querySelector('.slide-wrap'),cardsEl=$('#cards'),dotsEl=$('#dots');
 
 function renderCards(){
   const lv=LEVELS[cur],n=lv.clues.length;
   $('#panel').appendChild(slideWrap);
-  const intro=cur===0?'<p class="cc-how">Kabel aus dem Gras ins passende Loch ziehen. Den Minutenzeiger am Wecker im Kreis drehen. Antippen zeigt den ganzen Zettel.</p>':'';
-  let h=`<article class="cc cc-title" data-sheet><span class="cc-k">Hinweiszettel · Level ${cur+1}/${LEVELS.length}</span><h2 class="cc-name">${lv.name}</h2>${intro}<span class="cc-hint">Nach links wischen für die Hinweise</span></article>`;
-  lv.clues.forEach((c,i)=>{const last=i===n-1,cls=(typeof c==='string'?'':c.phase?` ph-${c.phase}`:' wolf')+(last?' cc-arm':''),ph=c&&c.phase?` data-phase="${c.phase}"`:'';
+  // Der erste Hinweis steht direkt mit auf dem Titel-Zettel (sonst wäre der fast leer)
+  const merge=n>=2&&typeof lv.clues[0]==='string';
+  let h=`<article class="cc cc-title${merge?' cc-merged':''}" data-sheet><span class="cc-k">Level ${cur+1}/${LEVELS.length} · Hinweis 1/${n}</span><h2 class="cc-name">${lv.name}</h2>${merge?`<p class="cc-t">${clueHTML(lv.clues[0])}</p>`:'<span class="cc-hint">Nach links wischen für die Hinweise</span>'}</article>`;
+  lv.clues.forEach((c,i)=>{if(merge&&i===0)return;const last=i===n-1,cls=(typeof c==='string'?'':c.season?' ph-season':c.phase?` ph-${c.phase}`:' wolf')+(last?' cc-arm':''),ph=c&&c.season?` data-season="${c.season}"`:c&&c.phase?` data-phase="${c.phase}"`:'';
     h+=`<article class="cc${cls}"${ph} data-sheet><span class="cc-k">Hinweis ${i+1}/${n}</span><p class="cc-t">${clueHTML(c)}</p>${last?'<div id="slideSlot"></div>':''}</article>`;});
   cardsEl.innerHTML=h;cardsEl.scrollLeft=0;
-  dotsEl.innerHTML=Array.from({length:n+1},(_,i)=>`<button aria-label="Karte ${i+1}" data-i="${i}"${i===0?' class="on"':''}></button>`).join('');
-  placeSlider();markPhase();
+  dotsEl.innerHTML=Array.from({length:merge?n:n+1},(_,i)=>`<button aria-label="Karte ${i+1}" data-i="${i}"${i===0?' class="on"':''}></button>`).join('');
+  placeSlider();markPhase();schedulePeek();
 }
+/* Hinweis: Der erste Zettel wippt kurz zur Seite, damit klar ist, dass es weitergeht */
+let peekTimers=[],cardsTouched=false;
+function schedulePeek(){peekTimers.forEach(clearTimeout);peekTimers=[];cardsTouched=false;cardsEl.classList.remove('peek');
+  [2600,9000].forEach(ms=>peekTimers.push(setTimeout(()=>{if(cardsTouched||!MOBILE_Q.matches||cardIndex()!==0||overlayOpen||!$('#noteSheet').hidden)return;
+    cardsEl.classList.remove('peek');void cardsEl.offsetWidth;cardsEl.classList.add('peek');},ms)));}
+['pointerdown','touchstart','wheel'].forEach(ev=>cardsEl.addEventListener(ev,()=>{cardsTouched=true;cardsEl.classList.remove('peek');},{passive:true}));
+cardsEl.addEventListener('animationend',()=>cardsEl.classList.remove('peek'));
 function placeSlider(){
   const tgt=MOBILE_Q.matches?$('#slideSlot'):$('#panel');
   if(tgt&&slideWrap.parentNode!==tgt)tgt.appendChild(slideWrap);
@@ -1660,7 +1810,7 @@ async function kurzschurSequence(r){
   const m=$('#maeh'),tx=m.querySelector('.txt');m.classList.add('zap');tx.textContent='KURZSCHUR!';m.classList.remove('out');m.hidden=false;
   await wait(1900);m.classList.add('out');await wait(450);m.hidden=true;m.classList.remove('zap');tx.textContent='MÄÄÄÄH!';
   await wait(200);SHORN.g.visible=false;loadLevel(cur,true,true);
-  toast(`<b>Kurzschur!</b> Falsch gepolt, das Schaf ist jetzt nackt. ${feedback(r).replace(' Der Strom fließt.','')} Nochmal von vorn.`,'warn',5200);
+  toast(r.power==='wet'?`<b>Kurzschur!</b> Regen auf der Batterie, das Schaf ist jetzt nackt. Beim nächsten Mal den Schirm über die Batterie spannen. Nochmal von vorn.`:`<b>Kurzschur!</b> Falsch gepolt, das Schaf ist jetzt nackt. ${feedback(r).replace(' Der Strom fließt.','')} Nochmal von vorn.`,'warn',5200);
 }
 async function wolfFailSequence(r){
   busy=true;hideWolf();setStatus('scharf');slide.classList.add('armed');SFX.armClick();
@@ -1675,7 +1825,7 @@ async function wolfFailSequence(r){
   toast(`<b>Wolf im Schafspelz!</b> ${feedback(r)} Alles nochmal von vorn.`,'warn',5200);
 }
 async function failSequence(r){
-  if(r.power==='short')return kurzschurSequence(r);
+  if(r.power==='short'||r.power==='wet')return kurzschurSequence(r);
   if(LEVELS[cur].wolf)return wolfFailSequence(r);
   busy=true;setStatus('scharf');slide.classList.add('armed');SFX.armClick();
   await wait(250);SFX.fizzle();smokePuff();shake=reduceMotion?0.05:0.3;ringing=0.5;
@@ -1693,8 +1843,9 @@ async function sheepToHerd(){
   await tween(reduceMotion?0.3:1.5,k=>{sheep.position.lerpVectors(from,to,k);sheep.position.y=GROUND+Math.sin(Math.PI*k)*3.2;sheep.scale.setScalar(s0+(0.62-s0)*k);},k=>k);
   sheep.visible=false;sheepMode='win';progress.herd[LEVELS[cur].id]=true;buildHerd();
 }
+let winNewSheep=false;
 async function winSequence(){
-  busy=true;selected=null;hideWolf();hideBanner();$('#gateBtn').hidden=true;setStatus('scharf');slide.classList.add('armed');SFX.armClick();
+  winNewSheep=!progress.herd[LEVELS[cur].id];busy=true;selected=null;hideWolf();hideBanner();$('#gateBtn').hidden=true;setStatus('scharf');slide.classList.add('armed');SFX.armClick();
   await wait(350);
   ringing=1.5;SFX.alarm(1.5);
   await wait(1500);
@@ -1738,11 +1889,11 @@ function renderLevelGrid(){
   document.querySelectorAll('.lvl-tile').forEach(b=>b.addEventListener('click',()=>{SFX.init();closeOverlay('#startScreen');if(map.open)closeMap();loadLevel(+b.dataset.i);}));
 }
 function openOverlay(id){overlayOpen=true;$(id).hidden=false;}
-function closeOverlay(id){$(id).hidden=true;overlayOpen=map.open||!$('#startScreen').hidden||!$('#winScreen').hidden||!$('#ruleScreen').hidden;}
+function closeOverlay(id){$(id).hidden=true;overlayOpen=map.open||!$('#startScreen').hidden||!$('#winScreen').hidden||!$('#ruleScreen').hidden||!$('#infoScreen').hidden;}
 $('#ruleOk').addEventListener('click',()=>{SFX.init();closeOverlay('#ruleScreen');});
 function showWin(){
   const lv=LEVELS[cur],par=parTime(lv),fast=levelClock<=par,st=fast?3:2,before=worldOpen(lv.world+1);
-  const newSheep=!progress.herd[lv.id];award(lv.id,st);progress.herd[lv.id]=true;store.set(progress);buildHerd();
+  const newSheep=winNewSheep;winNewSheep=false;award(lv.id,st);progress.herd[lv.id]=true;store.set(progress);buildHerd();
   const ws=$('#winSheep');ws.hidden=!newSheep;if(newSheep)ws.innerHTML=`${sheepSVG()}<span>Neu in deiner Herde: <b>${esc(sheepName(lv.id))}</b>! Auf der Koppel kannst du dem Schaf einen eigenen Namen geben.</span>`;
   const opened=!before&&worldOpen(lv.world+1)&&LEVELS.some(l=>l.world===lv.world+1);
   const last=cur===LEVELS.length-1;
@@ -1776,8 +1927,8 @@ function loadLevel(i,keep,quiet){
   WOLF.g.visible=false;wolf.mode=LEVELS[i].wolf?'wait':'off';wolf.next=10;wolf.warned=false;wolf.side=Math.random()<0.5?-1:1;
   {const lv=LEVELS[i];phase=lv.night?'night':'day';dayK=lv.night?0:1;darkK=lv.dark?1:0;setupCount(lv);torchAim.set(0,-0.9,1.0);hideBanner();
    if(lv.cycle)cyc.t=lv.cycle.day[0]+Math.random()*(lv.cycle.day[1]-lv.cycle.day[0]);
-   if(lv.intro==='nightRule'&&!keep)setTimeout(()=>openOverlay('#ruleScreen'),1200);}
-  buildBomb(LEVELS[i]);showLevelDeco(LEVELS[i].world);renderClues();renderPhaseChip();
+   $('#infoBtn').hidden=!lv.info||!keep;if(!$('#infoBtn').hidden)setTimeout(placeInfoBtn,0);if(lv.info&&!keep)setTimeout(()=>{if(cur===i&&!map.open&&$('#winScreen').hidden)openInfo();},1200);}
+  buildBomb(LEVELS[i]);showLevelDeco(LEVELS[i].world);wxSetup(LEVELS[i]);renderClues();renderPhaseChip();
   slide.classList.remove('armed');
   sl.p=0;sl.locked=false;renderSlide();
   bomb.position.y=7;let landed=false;
@@ -1794,6 +1945,7 @@ function pick(e){
   if(frostList.length){const fh=ray.intersectObjects(frostList,false);if(fh.length)return {type:'frost',mesh:fh[0].object};}
   let list=WOLF.g.visible?pickables.concat([WOLF.hit]):pickables;
   if(gate.state==='open')list=list.concat([gateHit]);
+  if(rainbow.visible&&wx.rainbow.state==='in')list=list.concat([rainbow.userData.hit]);
   if(gate.strays.length)list=list.concat(gate.strays.filter(s=>s.mode==='stand'||s.mode==='out').map(s=>s.h.hit));
   const hits=ray.intersectObjects(list,false);if(!hits.length)return null;
   const ud=hits[0].object.userData;
@@ -1904,6 +2056,7 @@ sceneHit.addEventListener('pointermove',e=>{
       const h=down.hit;
       if(h&&h.type==='clock'&&!busy){down.mode='clock';down.ang=clockAngle(e);down.step=Math.round(clockMin/5);}
       else if(h&&h.type==='plug'&&!busy&&!h.wire.moving&&!h.wire.blocked){down.mode='plug';startPlugDrag(h.wire);}
+      else if(h&&h.type==='umb'&&!busy){down.mode='umb';}
       else down.mode='orbit';
       canvas.classList.add('dragging');
     }
@@ -1917,6 +2070,7 @@ sceneHit.addEventListener('pointermove',e=>{
       }
     }
     else if(down.mode==='plug')movePlugDrag(e);
+    else if(down.mode==='umb')moveUmb(e);
   }else if(e.pointerType==='mouse'){
     const ud=(busy||overlayOpen)?null:pick(e);if(!dragW)hovered=ud;canvas.classList.toggle('can-pick',!!ud);
   }
@@ -1926,6 +2080,7 @@ sceneHit.addEventListener('pointerup',e=>{
   if(liftFinger(e))return;
   if(!down)return;const d=down;down=null;canvas.classList.remove('dragging');if(d.big)clockBig=false;
   if(d.mode==='plug')endPlugDrag(e);
+  else if(d.mode==='umb')dropUmb(e);
   else if(d.mode==='clock'){clockMin=((Math.round(clockMin/5)*5)%720+720)%720;syncTime();}
   else if(!d.mode)onPick(pick(e));
 });
@@ -1944,12 +2099,14 @@ const iceMat=new THREE.MeshBasicMaterial({color:0xe6f6ff});
 function scrapeFrost(m){
   m.userData.hp--;SFX.scrape();m.updateMatrixWorld();const wp=new THREE.Vector3().setFromMatrixPosition(m.matrixWorld);
   for(let i=0;i<8;i++)spawn(iceMat,wp,new THREE.Vector3((Math.random()-.5)*2.4,Math.random()*1.8,Math.random()*1.4),0.03+Math.random()*0.03,0.5+Math.random()*0.3,{gravity:6});
-  if(m.userData.hp<=0){m.visible=false;frostList.splice(frostList.indexOf(m),1);}else m.material.opacity=0.35+m.userData.hp*0.2;
+  if(m.userData.hp<=0){m.visible=false;frostList.splice(frostList.indexOf(m),1);if(m.userData.snow&&ports[m.userData.snow])ports[m.userData.snow].snow=null;if(m.userData.leaf&&ports[m.userData.leaf])ports[m.userData.leaf].leaf=null;}else m.material.opacity=0.35+m.userData.hp*0.2;
 }
 function onPick(ud){
   if(busy||overlayOpen)return;
   if(ud&&ud.type==='wolf'){scareWolf();return;}
   if(ud&&ud.type==='gate'){closeGate();return;}
+  if(ud&&ud.type==='umb'){cycleUmb();return;}
+  if(ud&&ud.type==='rainbow'){tapRainbow();return;}
   if(ud&&ud.type==='stray'){sendStrayHome(ud.st);return;}
   if(ud&&ud.type==='plug'&&ud.wire.blocked){toast('Da steht ein Schaf drauf! Tipp erst das Schaf an.','warn',2200);return;}
   if(ud&&ud.type==='frost'){scrapeFrost(ud.mesh);return;}
@@ -1996,7 +2153,7 @@ function layout(){
   camera.setViewOffset(W,H,W/2-(left+right)/2,H/2-(top+bottom)/2,W,H);
   fitBomb(aw,ah,H,mobile);jumpX=mobile?1.2:3.6;jumpH=mobile?2.4:1.8;
   camera.updateProjectionMatrix();
-  renderSlide();
+  renderSlide();if(!$('#infoBtn').hidden)placeInfoBtn();
 }
 addEventListener('resize',layout);
 if(window.ResizeObserver){const ro=new ResizeObserver(layout);ro.observe($('#panel'));ro.observe($('#deck'));}
@@ -2101,7 +2258,7 @@ function frame(now){
     // Lunte & Wolf
     const lv=LEVELS[cur],counting=countState!=='off',live=!busy&&!overlayOpen&&bomb.visible;
     if(lv.timeLimit&&live&&!counting){
-      timer.left=Math.max(0,timer.left-dt);renderTimer();setFuse(timer.left/lv.timeLimit);
+      timer.left=Math.max(0,timer.left-dt*fuseRate());renderTimer();setFuse(timer.left/lv.timeLimit);
       timer.spark-=dt;if(timer.spark<=0){timer.spark=0.06;const tip=bomb.localToWorld(fuse.tip.clone());for(let k=0;k<2;k++)spawn(k?sparkMat:sparkMat2,tip,new THREE.Vector3((Math.random()-.5)*1.4,Math.random()*1.6+0.4,(Math.random()-.5)*1.4),0.022+Math.random()*0.018,0.25+Math.random()*0.2,{gravity:5});}
       timer.sz-=dt;if(timer.sz<=0){timer.sz=0.3;SFX.sizzle();}
       const s=Math.ceil(timer.left);if(timer.left>0&&timer.left<=10&&s!==timer.warn){timer.warn=s;SFX.warn();}
@@ -2112,6 +2269,7 @@ function frame(now){
     if(live&&!counting)levelClock+=dt;
     if(lv.wolf&&live&&!counting)updateWolf(dt);
     if(lv.gate&&live&&!counting)updateGate(dt);
+    wxUpdate(dt,live&&!counting);
     // Lampe
     const lm=lampMesh.material;
     if(lampState==='armed')lm.color.setHex(Math.sin(T*22)>0?0xff2b20:0x7a1410);
@@ -2207,7 +2365,7 @@ D.birdhouse=(p,x,z,A)=>{const g=at(p,x,z);
   const bird=new THREE.Group();bird.position.set(0,1.5,0.33);g.add(bird);
   bird.add(mk(sphereG,accMat(0xffd23a),{scale:[0.1,0.09,0.12],outline:0.012}));bird.add(mk(new THREE.ConeGeometry(0.03,0.07,6),accMat(0xff8a3d),{pos:[0,0.01,0.13],rot:[Math.PI/2,0,0],outline:0}));
   const ph=drand()*6;A.push(t=>{bird.rotation.y=Math.sin(t*0.9+ph)>0.6?0.6:-0.2;bird.position.y=1.5+Math.max(0,Math.sin(t*4+ph))*0.03;});return g;};
-const SIGN_TXT={gras:['Frisches Gras','#22a85a'],wolf:['WOLF!','#e8322f'],zzz:['Psst! Zzz…','#3f5bd8'],volt:['12 MÄHGAWATT','#1d1a2b'],tor:['Tor zu!','#e8322f'],herde:['Zur Herde →','#1d1a2b']};
+const SIGN_TXT={jahr:['Vier Jahreszeiten','#e8622f'],gras:['Frisches Gras','#22a85a'],wolf:['WOLF!','#e8322f'],zzz:['Psst! Zzz…','#3f5bd8'],volt:['12 MÄHGAWATT','#1d1a2b'],tor:['Tor zu!','#e8322f'],herde:['Zur Herde →','#1d1a2b']};
 function signTexK(kind){const key='sgn_'+kind;if(TEX[key])return TEX[key];const c=cv(256,112),x=c.getContext('2d');
   x.fillStyle='#f3d29a';x.fillRect(0,0,256,112);x.fillStyle='rgba(0,0,0,.06)';[28,62,90].forEach(y=>x.fillRect(0,y,256,3));x.strokeStyle='#1d1a2b';x.lineWidth=8;x.strokeRect(4,4,248,104);
   const [t,col]=SIGN_TXT[kind];x.fillStyle=col;x.textAlign='center';x.textBaseline='middle';
@@ -2279,6 +2437,22 @@ D.wheelbarrow=(p,x,z,ry=0)=>{const g=at(p,x,z,ry);
   [-0.25,0.25].forEach(dx=>g.add(mk(new THREE.BoxGeometry(0.06,0.06,1.1),accMat(0x9b6a3a),{pos:[dx,0.45,-0.45],rot:[-0.35,0,0],outline:0.01})));return g;};
 D.gate=(p,x,z,ry=0)=>{const g=at(p,x,z,ry);[0.3,0.62,0.92].forEach(y=>g.add(mk(new THREE.BoxGeometry(1.5,0.12,0.07),accMat(0xe0a868),{pos:[-0.75,y,0],outline:0.018})));
   g.add(mk(new THREE.BoxGeometry(1.6,0.09,0.06),accMat(0xe0a868),{pos:[-0.75,0.62,0.02],rot:[0,0,0.37],outline:0.015}));return g;};
+D.blossom=(p,x,z,s=1)=>{const g=at(p,x,z,0,s);g.add(mk(new THREE.CylinderGeometry(0.16,0.22,1.2,8),accMat(0x7a4a30),{pos:[0,0.6,0],outline:0.03}));
+  g.add(mk(sphereG,accMat(0xffb6d5),{scale:[1.1,0.95,1.1],pos:[0,1.95,0],outline:0.05}));g.add(mk(sphereG,accMat(0xffd0e4),{scale:0.6,pos:[0.55,2.35,0.3],outline:0.04}));
+  [[-0.6,1.6,0.7],[0.5,2.3,0.8],[0.9,1.7,0.3],[-0.3,2.5,0.6]].forEach(q=>g.add(mk(sphereG,accMat(0xffffff),{scale:0.08,pos:q,outline:0.01})));g.add(mk(blobG,shadowMat,{scale:1.1,pos:[0,0.02,0],outline:0,cast:false}));return g;};
+D.sunflower=(p,x,z,s=1,ry=0)=>{const g=at(p,x,z,ry,s);g.add(mk(new THREE.CylinderGeometry(0.035,0.045,1.5,6),accMat(0x4f9f39),{pos:[0,0.75,0],outline:0.012}));
+  g.add(mk(sphereG,accMat(0x4f9f39),{scale:[0.18,0.04,0.09],pos:[0.14,0.7,0],rot:[0,0,0.4],outline:0.01}));const h=new THREE.Group();h.position.set(0,1.55,0.05);h.rotation.x=-0.25;g.add(h);
+  for(let i=0;i<12;i++){const a=i/12*Math.PI*2;h.add(mk(sphereG,accMat(0xffd23a),{scale:[0.06,0.14,0.03],pos:[Math.sin(a)*0.2,Math.cos(a)*0.2,0],rot:[0,0,-a],outline:0.008}));}
+  h.add(mk(new THREE.CylinderGeometry(0.15,0.15,0.06,16).rotateX(Math.PI/2),accMat(0x6b3f1f),{pos:[0,0,0.02],outline:0.01}));return g;};
+D.pumpkin=(p,x,z,s=1)=>{const g=at(p,x,z,drand()*6,s);for(let i=0;i<6;i++){const a=i/6*Math.PI*2;g.add(mk(sphereG,accMat(0xf28c28),{scale:[0.22,0.3,0.3],pos:[Math.cos(a)*0.16,0.3,Math.sin(a)*0.16],rot:[0,-a,0],outline:0.02}));}
+  g.add(mk(new THREE.CylinderGeometry(0.04,0.06,0.18,6),accMat(0x4f7f2f),{pos:[0,0.62,0],rot:[0,0,0.2],outline:0.01}));return g;};
+D.leafPile=(p,x,z,s=1)=>{const g=at(p,x,z,0,s);[[0,0.15,0,0.5,0xe8622f],[0.35,0.12,0.1,0.35,0xffb020],[-0.3,0.12,0.12,0.38,0xc0392b],[0.05,0.3,-0.05,0.3,0xf28c28]].forEach(([a,b,c,r,col])=>g.add(mk(sphereG,accMat(col),{scale:[r,r*0.5,r],pos:[a,b,c],outline:0.02})));return g;};
+D.snowman=(p,x,z,s=1,A)=>{const g=at(p,x,z,0.2,s),w=accMat(0xffffff);g.add(mk(sphereG,w,{scale:0.5,pos:[0,0.45,0],outline:0.03}));g.add(mk(sphereG,w,{scale:0.36,pos:[0,1.12,0],outline:0.03}));g.add(mk(sphereG,w,{scale:0.26,pos:[0,1.62,0],outline:0.025}));
+  g.add(mk(new THREE.ConeGeometry(0.05,0.28,8),accMat(0xff8a3d),{pos:[0,1.62,0.34],rot:[Math.PI/2,0,0],outline:0.01}));[-1,1].forEach(q=>g.add(mk(sphereG,accMat(INK),{scale:0.035,pos:[q*0.09,1.7,0.23],outline:0})));
+  [0.95,1.15,1.35].forEach(y=>g.add(mk(sphereG,accMat(INK),{scale:0.035,pos:[0,y,0.35],outline:0})));g.add(mk(new THREE.TorusGeometry(0.24,0.06,8,18),accMat(0xe8322f),{pos:[0,1.42,0],rot:[Math.PI/2,0,0],outline:0.01}));
+  g.add(mk(new THREE.CylinderGeometry(0.2,0.2,0.28,14),accMat(0x2b2d36),{pos:[0,1.92,0],outline:0.015}));g.add(mk(new THREE.CylinderGeometry(0.3,0.3,0.03,14),accMat(0x2b2d36),{pos:[0,1.79,0],outline:0.012}));
+  [-1,1].forEach(q=>g.add(mk(new THREE.CylinderGeometry(0.02,0.02,0.6,5),accMat(0x7a5030),{pos:[q*0.5,1.2,0],rot:[0,0,q*1.0],outline:0.008})));return g;};
+D.snowPine=(p,x,z,s=1)=>{const g=D.tree(p,x,z,s,true);[0,1,2].forEach(i=>g.add(mk(new THREE.ConeGeometry((1.05-i*0.27)*0.62,0.5,9),accMat(0xffffff),{pos:[0,1.82+i*0.72,0],outline:0.02})));return g;};
 Object.keys(D).forEach(k=>{const f=D[k];D[k]=(...a)=>{const g=f(...a);g.name=k;return g;};});
 /* Zäune in freier Form (instanziert): Holz, Palisade, Elektro, Feldsteinmauer */
 const WOOD=accMat(0xd39b5a),POSTG=new THREE.BoxGeometry(0.2,1.15,0.2),POSTO=new THREE.BoxGeometry(0.27,1.22,0.27),RAILG=new THREE.BoxGeometry(1,0.12,0.08),RAILO=new THREE.BoxGeometry(1,0.19,0.15);
@@ -2334,8 +2508,12 @@ function markerDraw(mk_){const {cv:c,i}=mk_,x=c.getContext('2d'),lv=LEVELS[i],st
   x.lineWidth=16;x.strokeStyle=!ok?'#9a96aa':st>=2?'#22a85a':next?'#e8322f':'#1d1a2b';x.beginPath();x.arc(128,128,110,0,7);x.stroke();
   x.fillStyle=ok?'#1d1a2b':'#8c889c';x.textAlign='center';x.textBaseline='middle';x.font='112px Bangers, Impact, sans-serif';x.fillText(String(i+1),128,ok?104:112);
   if(!ok){x.fillStyle='#8c889c';x.fillRect(102,168,52,40);x.lineWidth=9;x.strokeStyle='#8c889c';x.beginPath();x.arc(128,168,17,Math.PI,0);x.stroke();}
-  else for(let k=0;k<3;k++){const cx=86+k*42,on=k<st;x.fillStyle=on?'#e8322f':'#e9e4d2';x.strokeStyle=on?'#1d1a2b':'#b9b3a0';x.lineWidth=5;x.beginPath();x.roundRect?x.roundRect(cx-13,160,26,46,6):x.rect(cx-13,160,26,46);x.fill();x.stroke();
-    x.fillStyle=on?'#fff3d6':'#f6f2e4';x.fillRect(cx-6,170,12,26);x.beginPath();x.moveTo(cx,160);x.quadraticCurveTo(cx+2,148,cx+12,146);x.lineWidth=4;x.stroke();}
+  else for(let k=0;k<3;k++){const cx=86+k*42,on=k<st;x.save();x.translate(cx,186);x.rotate(-0.42);
+    x.fillStyle=on?'#e8322f':'#e9e4d2';x.strokeStyle=on?'#1d1a2b':'#b9b3a0';x.lineWidth=5;x.beginPath();x.roundRect?x.roundRect(-12,-22,24,44,6):x.rect(-12,-22,24,44);x.fill();x.stroke();
+    x.lineWidth=5;x.beginPath();x.moveTo(-12,-14);x.lineTo(12,-14);x.moveTo(-12,14);x.lineTo(12,14);x.stroke();
+    x.lineWidth=4;x.beginPath();x.moveTo(0,-22);x.quadraticCurveTo(1,-32,9,-34);x.stroke();
+    if(on){x.fillStyle='#ffd23a';x.beginPath();for(let q=0;q<10;q++){const a=-Math.PI/2+q*Math.PI/5,r=q%2?3.5:8;x.lineTo(10+Math.cos(a)*r,-36+Math.sin(a)*r);}x.closePath();x.fill();x.lineWidth=2;x.stroke();}
+    x.restore();}
   mk_.tex.needsUpdate=true;}
 function buildMarker(parent,i,x,z){
   const g=new THREE.Group();g.position.set(x,0,z);parent.add(g);
@@ -2352,7 +2530,8 @@ const KOPPEL=[
   {shape:[[-4.6,-1.6],[-3,-3.2],[2.6,-3.3],[4.7,-1.2],[4.4,2.2],[1.2,3.0],[-2.8,2.9],[-4.8,1.4]],fence:'palisade',col:0x76b957},
   {shape:ell(4.3,3.0,24),fence:'wood',col:0x5a8a64,lanterns:true},
   {shape:[[-4.8,0],[-2.6,-3.1],[2.6,-3.1],[4.8,0],[2.6,3.0],[-2.6,3.0]],fence:'electric',col:0xcfe06a},
-  {shape:[[-4.8,-2.4],[0.8,-3.3],[4.8,-1.6],[4.5,2.9],[-4.3,2.7]],fence:'stone',col:0x8fd36a,gap:{e:3,w:2.4}}
+  {shape:[[-4.8,-2.4],[0.8,-3.3],[4.8,-1.6],[4.5,2.9],[-4.3,2.7]],fence:'stone',col:0x8fd36a,gap:{e:3,w:2.4}},
+  {shape:ell(4.7,3.0,28),fence:'wood',col:0xffffff,seasons:true}
 ];
 const KOPPEL_COL=KOPPEL.map(k=>k.col);
 function inPoly(x,z,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [xi,zi]=P[i],[xj,zj]=P[j];if(((zi>z)!==(zj>z))&&(x<(xj-xi)*(z-zi)/(zj-zi)+xi))c=!c;}return c;}
@@ -2371,6 +2550,8 @@ function worldDeco(w,g,cx,A){const z0=KZ;
     D.stars(g,cx,3.3,z0-3.6,9,8,A);D.sign(g,cx-5.6,z0+1.5,'zzz',0.35);D.tree(g,cx+3.6,z0-5,0.95,true);D.tree(g,cx-6.3,z0-3.2,0.8,true);D.mushroom(g,cx+5.4,z0+1.6,0.8);}
   else if(w===4){D.battery(g,cx+1.7,z0-1.5,-0.2);D.powerPole(g,cx-3.4,z0-4.4);D.turbine(g,cx+3.8,z0-5.4,A,0.9);D.turbine(g,cx+6.6,z0-4.6,A,0.65);
     D.sign(g,cx-5.8,z0+1.1,'volt',0.35);D.spool(g,cx+5.7,z0+1.5,0.5);D.zap(g,cx+0.2,3.1,z0-3.9,A);}
+  else if(w===6){D.blossom(g,cx-3.2,z0-4.4,1);D.flowers(g,cx-2.4,z0-1.2,0.8,12);D.sunflower(g,cx+1.6,z0-1.6,0.9);D.sunflower(g,cx+2.3,z0-1.9,0.8,0.4);D.sunflower(g,cx+2.0,z0-1.2,0.7,-0.3);
+    D.tree(g,cx+3.6,z0-4.8,1);D.pumpkin(g,cx+2.6,z0+1.1);D.pumpkin(g,cx+3.6,z0+0.1,0.7);D.leafPile(g,cx+5.8,z0+1.5,0.9);D.snowman(g,cx-2.4,z0+1.0,0.8,A);D.snowPine(g,cx-6.2,z0-3.4,0.85);D.sign(g,cx-5.8,z0+1.4,'jahr',0.35);}
   else if(w===5){D.tower(g,cx-3.4,z0-4.6,A);D.hay(g,cx-2.5,z0-1.1,0.3);D.hay(g,cx-0.8,z0-1.7,-0.4);D.trough(g,cx+2.4,z0+1.1,0.15);D.wheelbarrow(g,cx+5.8,z0+1.6,-0.6);
     D.gate(g,cx+1.25,z0+2.8,-1.2);D.tree(g,cx+3.6,z0-5,1);D.tree(g,cx+6.4,z0-3.6,0.8);D.sign(g,cx-5.7,z0+1.7,'tor',0.35);D.flowers(g,cx+3.2,z0-1.8,0.8,10,[0xffffff,0xffd23a]);}
 }
@@ -2378,17 +2559,25 @@ for(let w=1;w<=NW;w++){
   const K=KOPPEL[w-1],g=new THREE.Group(),cx=worldX(w);mapScene.add(g);
   const sh=new THREE.Shape();K.shape.forEach(([x,z],i)=>i?sh.lineTo(x,-z):sh.moveTo(x,-z));
   const pg=new THREE.ShapeGeometry(sh,16).rotateX(-Math.PI/2),puv=pg.attributes.uv;for(let k=0;k<puv.count;k++)puv.setXY(k,puv.getX(k)/6,puv.getY(k)/6);
-  const patch=mk(pg,toon(K.col,{map:GRASS_TEX}),{pos:[cx,0.015,KZ],outline:0,cast:false});patch.receiveShadow=true;g.add(patch);
+  if(K.seasons){const pp=pg.attributes.position,col=new Float32Array(pp.count*3),C4=[0x8fdc5e,0xe9d550,0xec8f3e,0xf6f9ff].map(c=>new THREE.Color(c)),tc=new THREE.Color();
+    for(let k=0;k<pp.count;k++){const a=(Math.atan2(pp.getZ(k),pp.getX(k))+Math.PI)/(Math.PI*2)*4,i0=Math.floor(a)%4,f=a-Math.floor(a),w=Math.max(0,Math.min(1,(f-0.8)/0.2));tc.copy(C4[i0]).lerp(C4[(i0+1)%4],w);col.set([tc.r,tc.g,tc.b],k*3);}
+    pg.setAttribute('color',new THREE.BufferAttribute(col,3));}
+  const patch=mk(pg,toon(K.col,{map:GRASS_TEX,vertexColors:!!K.seasons}),{pos:[cx,0.015,KZ],outline:0,cast:false});patch.receiveShadow=true;g.add(patch);
   const abs=K.shape.map(([x,z])=>[cx+x,KZ+z]),posts=fencePoly(g,abs,K.fence,K.gap,mapAnims);
   if(K.lanterns)posts.forEach(([x,z],i)=>{if(i%4===1)D.lantern(g,x,z,mapAnims,0.45,1.1);});
   worldDeco(w,g,cx,mapAnims);
-  const obst=[];g.children.forEach(c=>{if(!['hay','birdhouse','battery','hurdle','trough','rock','wheelbarrow'].includes(c.name))return;const b=new THREE.Box3().setFromObject(c),x=(b.min.x+b.max.x)/2,z=(b.min.z+b.max.z)/2;
+  const obst=[];g.children.forEach(c=>{if(!['hay','birdhouse','battery','hurdle','trough','rock','wheelbarrow','sunflower','pumpkin','snowman'].includes(c.name))return;const b=new THREE.Box3().setFromObject(c),x=(b.min.x+b.max.x)/2,z=(b.min.z+b.max.z)/2;
     if(inPoly(x-cx,z-KZ,K.shape))obst.push([x,z,Math.max(b.max.x-b.min.x,b.max.z-b.min.z)/2]);});
   const front=Math.max(...K.shape.map(p=>p[1]));
   const lock=new THREE.Group();lock.position.set(cx,0,KZ+front+0.05);g.add(lock);
   lock.add(mk(new THREE.BoxGeometry(0.75,0.62,0.22),accMat(0xffcf1f),{pos:[0,0.55,0.12],outline:0.03}));lock.add(mk(new THREE.TorusGeometry(0.24,0.07,8,18,Math.PI),accMat(0x9a96aa),{pos:[0,0.86,0.12],outline:0.02}));
   lock.add(mk(sphereG,accMat(INK),{scale:0.07,pos:[0,0.58,0.24],outline:0}));
   LEVELS.forEach((lv,i)=>{if(lv.world!==w)return;const k=LEVELS.slice(0,i).filter(l=>l.world===w).length,x=cx+(k-2)*1.95;buildMarker(g,i,x,PATHZ(x)-0.95);});
+  // Große Weltnummer, zart ins Gras gemäht (zwischen Weg und Betrachter)
+  {const c=cv(256,256),x=c.getContext('2d');x.font='230px Bangers, Impact, sans-serif';x.textAlign='center';x.textBaseline='middle';
+   x.lineJoin='round';x.lineWidth=14;x.strokeStyle='rgba(255,255,255,.55)';x.strokeText(String(w),128,140);x.fillStyle='rgba(255,255,255,.9)';x.fillText(String(w),128,140);
+   const t=tex(c),num=new THREE.Mesh(new THREE.PlaneGeometry(5.2,5.2).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:t,transparent:true,opacity:0.42,depthWrite:false,color:0xf4ffd8}));
+   num.position.set(cx,0.03,PATHZ(cx)+3.4);num.renderOrder=1;g.add(num);}
   map.worlds.push({g,patch,lock,cx,w,tag:null,shape:K.shape,obst});
 }
 /* Dieselbe Welt-Deko taucht in den Leveln der Welt auf (hinter dem Zaun und am Rand, abseits von Bombe, Wolf- und Sprungwegen) */
@@ -2404,8 +2593,16 @@ function buildLevelDeco(w,g,A){
   else if(w===3){[-9,-5.2,7,9.5].forEach(x=>D.lantern(g,x,-5.4,A,1.5));D.owl(g,-7.4,-4.4,A);D.fireflies(g,-6.2,-3,2.4,8,A);D.fireflies(g,6.6,-3.2,2.4,8,A);
     D.moonPole(g,12,-8.4);D.sign(g,8.3,-4.9,'zzz',-0.4);D.fireflies(g,-3.6,-3.2,1.3,6,A);D.fireflies(g,3.7,-3.4,1.3,6,A);D.mushroom(g,-3.4,-3.4,0.7);D.tree(g,-11,-13,1.2,true);D.tree(g,11.5,-13.5,1.1,true);D.stars(g,0,4.5,-14,11,16,A);}
   else if(w===4){D.powerPole(g,-11.6,-8.2);D.turbine(g,9,-13,A,1.2);D.turbine(g,12.5,-15,A,1);D.turbine(g,-12,-15,A,0.9);D.sign(g,-6.7,-4.3,'volt',0.4);D.spool(g,6.9,-3.8,0.4);D.zap(g,-11.6,4.6,-8.2,A,0.8);D.sign(g,-3.7,-3.9,'volt',0.3);D.spool(g,3.9,-3.5,0.5);}
+  else if(w===6){buildSeasonDeco(g,A);}
   else if(w===5){D.tower(g,-12.2,-8.4,A);D.hay(g,7,-3.8,0.2);D.hay(g,8.3,-3.1,-0.5);D.trough(g,-6.6,-3.8,0.2);D.wheelbarrow(g,6.6,-1.2,-0.7);D.sign(g,-4.9,-4.9,'tor',0.4);D.tree(g,11,-13.5,1.2);D.tree(g,-12.5,-12.5,1);D.hay(g,-3.8,-3.6,0.3);D.flowers(g,5.2,-3.4,0.7,8,[0xffffff,0xffd23a]);}
 }
+function buildSeasonDeco(g,A){const S={};SEASONS.forEach(k=>{S[k]=new THREE.Group();S[k].name='season-'+k;g.add(S[k]);});
+  D.blossom(S.spring,-11.5,-13,1.3);D.blossom(S.spring,10.5,-14,1.1);D.flowers(S.spring,-6.6,-2.4,1.1,16);D.flowers(S.spring,-3.7,-3.6,0.7,10);D.flowers(S.spring,3.9,-3.4,0.7,10);D.birdhouse(S.spring,-6.4,-4.4,A);D.butterfly(S.spring,5.5,-2.2,0xff8fc8,A);
+  D.sunflower(S.summer,-6.9,-4.4,1.1);D.sunflower(S.summer,-6.1,-4.9,0.95,0.3);D.sunflower(S.summer,-7.6,-5.0,0.85,-0.3);D.sunflower(S.summer,-3.8,-3.8,0.7);D.sunflower(S.summer,4.0,-3.6,0.75,0.2);D.tree(S.summer,-11.5,-13,1.3);D.tree(S.summer,10.5,-14,1.1);D.hay(S.summer,7.2,-3.8,0.3);
+  D.tree(S.autumn,-11.5,-13,1.3);D.tree(S.autumn,10.5,-14,1.1);D.pumpkin(S.autumn,-6.6,-3.9);D.pumpkin(S.autumn,-5.3,-4.9,0.7);D.pumpkin(S.autumn,-3.7,-3.6,0.75);D.leafPile(S.autumn,6.9,-3.7);D.leafPile(S.autumn,3.9,-3.6,0.6);
+  D.snowman(S.winter,-6.6,-4.2,1,A);D.snowman(S.winter,-3.8,-3.8,0.55,A);D.snowPine(S.winter,-11.5,-13,1.3);D.snowPine(S.winter,10.5,-14,1.1);D.snowPine(S.winter,-8,-14.5,1);D.snowman(S.winter,4.0,-3.7,0.5,A);
+  S.autumn.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshToonMaterial&&[0x4fae49,0x5cc054].includes(o.material.color.getHex())){o.material=o.material.clone();o.material.color.set(o.material.color.getHex()===0x4fae49?0xf28c28:0xe8622f);}});
+  g.userData.seasons=S;}
 function showLevelDeco(w){
   Object.values(levelDeco).forEach(g=>g.visible=false);
   if(!levelDeco[w]){const g=new THREE.Group();g.position.y=GROUND;g.userData.anims=[];scene.add(g);buildLevelDeco(w,g,g.userData.anims);levelDeco[w]=g;}
@@ -2416,7 +2613,7 @@ function rebuildMapSheep(){
   map.sheep.forEach(s=>{s.g.parent.remove(s.g);disposeTree(s.g);});map.sheep=[];
   LEVELS.forEach((lv,i)=>{if(!progress.herd[lv.id]||!worldOpen(lv.world))return;
     const W=map.worlds[lv.world-1],def=SHEEP_DEF[lv.id]||{},sh=makeSheep(sheepOpts(lv.id));
-    sh.g.scale.setScalar(def.lamb?0.48:0.6);
+    sh.g.scale.setScalar(0.6*(def.size||1));
     const [x,z]=koppelSpot(W);sh.g.position.set(x,0,z);sh.g.rotation.y=(i*1.37)%6;
     sh.g.add(mk(blobG,shadowMat,{scale:[0.85,1,1.05],pos:[0,0.03,0],outline:0,cast:false}));
     const hit=new THREE.Mesh(new THREE.SphereGeometry(1.25,8,6),hitMat);hit.position.y=1;hit.userData={type:'sheep',id:lv.id,i};sh.g.add(hit);
@@ -2517,18 +2714,18 @@ $('#scName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault
 $('#scName').addEventListener('change',saveSheepName);
 $('#scClose').addEventListener('click',()=>{SFX.deselect();closeSheepCard();});
 function openMap(from){
-  map.open=true;map.from=from||null;document.body.classList.add('map-on');$('#mapUI').hidden=false;
-  ['#winScreen','#ruleScreen'].forEach(id=>$(id).hidden=true);overlayOpen=true;hideBanner();clearTimeout(toastTimer);$('#toast').className='';hidePeek();canvas.classList.remove('dragging');
+  map.open=true;map.from=from||null;document.body.classList.add('map-on');Object.keys(beds).forEach(k=>bed(k,0));$('#mapUI').hidden=false;
+  ['#winScreen','#ruleScreen','#infoScreen'].forEach(id=>$(id).hidden=true);overlayOpen=true;hideBanner();clearTimeout(toastTimer);$('#toast').className='';hidePeek();canvas.classList.remove('dragging');
   refreshMap();mapLayout();map.pan=map.panT=clampPan(worldX(LEVELS[nextIdx()].world));map.focus=null;map.fz=1;
   $('#mapBack').hidden=from!=='game';
   setTimeout(()=>$('#mapPlay').focus({preventScroll:true}),60);
 }
 function closeMap(){closeSheepCard();map.open=false;map.down=null;document.body.classList.remove('map-on');$('#mapUI').hidden=true;$('#startScreen').hidden=true;
-  overlayOpen=!$('#winScreen').hidden||!$('#ruleScreen').hidden;layout();}
+  overlayOpen=!$('#winScreen').hidden||!$('#ruleScreen').hidden||!$('#infoScreen').hidden;layout();}
 $('#mapPlay').addEventListener('click',()=>{const i=nextIdx();closeMap();loadLevel(i);});
 $('#mapBack').addEventListener('click',()=>closeMap());
-$('#mapList').addEventListener('click',()=>{closeSheepCard();renderLevelGrid();openOverlay('#startScreen');setTimeout(()=>$('#listClose').focus(),30);});
-$('#listClose').addEventListener('click',()=>closeOverlay('#startScreen'));
+$('#mapList').addEventListener('click',()=>{closeSheepCard();renderLevelGrid();openOverlay('#startScreen');setTimeout(()=>$('#listHome').focus(),30);});
+$('#listHome').addEventListener('click',()=>{closeOverlay('#startScreen');if(!map.open)openMap();setTimeout(()=>$('#mapList').focus(),30);});
 $('#mapSound').addEventListener('click',()=>{SFX.init();SFX.setOn(!SFX.on);progress.sound=SFX.on;store.set(progress);renderSoundBtn();});
 const jumpWorld=d=>{map.panT=clampPan((Math.round(map.panT/KSP)+d)*KSP);SFX.whoosh();};
 $('#mapPrev').addEventListener('click',()=>jumpWorld(-1));$('#mapNext').addEventListener('click',()=>jumpWorld(1));
@@ -2546,6 +2743,259 @@ function updateAmbience(dt){
     else if(!map.open&&herdList.length&&!busy&&!overlayOpen){ambBleat(0.82+Math.random()*0.45,(Math.random()*2-1)*0.7,0.14);amb.bleat=14+Math.random()*22;}
     else amb.bleat=4;}
 }
+
+/* ------------------------------------------------------------------ Welt 6: Wetter & Jahreszeiten */
+const SEASONS=['spring','summer','autumn','winter'],SEASON_DE={spring:'Frühling',summer:'Sommer',autumn:'Herbst',winter:'Winter'};
+const SEASON_WX={spring:{rain:{on:[7,10],off:[7,10]},fog:{period:16},rainbow:true},summer:{heat:{on:[30,30],off:[1,1]}},autumn:{gust:{every:[8,12]}},winter:{snow:{every:[5,7]},cold:true}};
+const SEASON_TINT={spring:{g:0xffffff,t:0xffffff},summer:{g:0xfff0b4,t:0xfff3c8},autumn:{g:0xf5c896,t:0xffa65a},winter:{g:0xe8eff8,t:0xcfdcea}};
+const wx={on:false,cfg:{},lv:null,season:'spring',rain:0,rainOn:false,rainT:0,wet:0,heat:0,heatOn:false,heatT:0,fog:0,stormOn:false,strikeT:0,warned:{},gustT:0,gustWarn:0,snowT:0,snowK:0,wheelT:0,
+  rainbow:{state:'off',t:0},umb:null,vane:null,vaneSpin:0,gloom:0};
+let gloom=0;
+const _tg=new THREE.Color(),_tt=new THREE.Color();
+// Regen
+const RAIN_N=700,rainGeo=new THREE.BufferGeometry(),rainPos=new Float32Array(RAIN_N*6);
+for(let i=0;i<RAIN_N;i++){const x=(Math.random()-0.5)*28,y=GROUND+Math.random()*14,z=-12+Math.random()*21;rainPos.set([x,y,z,x,y+0.45,z],i*6);}
+rainGeo.setAttribute('position',new THREE.BufferAttribute(rainPos,3));
+const rainLines=new THREE.LineSegments(rainGeo,new THREE.LineBasicMaterial({color:0xc4dcff,transparent:true,opacity:0,depthWrite:false}));rainLines.frustumCulled=false;rainLines.visible=false;scene.add(rainLines);
+// Schnee
+const SNOW_N=600,snowGeo=new THREE.BufferGeometry(),snowPos=new Float32Array(SNOW_N*3),snowPh=new Float32Array(SNOW_N);
+for(let i=0;i<SNOW_N;i++){snowPos.set([(Math.random()-0.5)*28,GROUND+Math.random()*13,-12+Math.random()*21],i*3);snowPh[i]=Math.random()*6.28;}
+snowGeo.setAttribute('position',new THREE.BufferAttribute(snowPos,3));
+const snowPts=new THREE.Points(snowGeo,new THREE.PointsMaterial({color:0xffffff,size:0.11,transparent:true,opacity:0,depthWrite:false}));snowPts.frustumCulled=false;snowPts.visible=false;scene.add(snowPts);
+const snowCover=(()=>{const c=cv(256,256),x=c.getContext('2d'),g=x.createRadialGradient(128,128,40,128,128,128);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(0.75,'rgba(255,255,255,.9)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,256,256);
+  const m=new THREE.Mesh(new THREE.CircleGeometry(24,48).rotateX(-Math.PI/2),new THREE.MeshToonMaterial({color:0xf4f8ff,gradientMap:GRAD,map:new THREE.CanvasTexture(c),transparent:true,opacity:0,depthWrite:false}));
+  m.position.set(0,GROUND+0.02,-3);m.receiveShadow=true;m.visible=false;scene.add(m);return m;})();
+// Laub
+const LEAF_N=60,leafIM=new THREE.InstancedMesh(new THREE.PlaneGeometry(0.16,0.1),new THREE.MeshBasicMaterial({side:THREE.DoubleSide}),LEAF_N),leaves=[];
+for(let i=0;i<LEAF_N;i++){leaves.push({p:new THREE.Vector3((Math.random()-0.5)*24,GROUND+Math.random()*8,-10+Math.random()*18),v:new THREE.Vector3(),r:Math.random()*6,s:Math.random()*6});leafIM.setColorAt(i,new THREE.Color([0xe8622f,0xffb020,0xc0392b,0xf28c28][i%4]));}
+leafIM.instanceColor.needsUpdate=true;leafIM.frustumCulled=false;leafIM.visible=false;scene.add(leafIM);
+// Pfützen
+const puddles=[[-3,1.5,0.8],[2.9,0.7,0.65],[-1.6,3.3,0.6],[3.6,2.9,0.75],[-4.6,-1.1,0.9],[4.7,-1.9,0.7],[0.9,3.7,0.55],[-2.7,-3.1,0.7]].map(([x,z,r])=>{
+  const m=new THREE.Mesh(new THREE.CircleGeometry(1,24).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x8fb3d6,transparent:true,opacity:0.75,depthWrite:false}));
+  m.position.set(x,GROUND+0.025,z);m.scale.set(0.001,1,0.001);m.userData.r=r;m.visible=false;scene.add(m);
+  const ring=new THREE.Mesh(new THREE.RingGeometry(0.8,1,24).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false}));ring.position.set(x,GROUND+0.03,z);ring.visible=false;scene.add(ring);m.userData.ring=ring;m.userData.ph=Math.random();return m;});
+// Regenbogen
+const rainbow=(()=>{const g=new THREE.Group();g.position.set(3,GROUND-1.2,-13);g.rotation.y=-0.25;
+  [0xe8322f,0xff8a3d,0xffd23a,0x4fbf4a,0x3fa7d6,0x3f5bd8,0x8a4fd8].forEach((c,i)=>g.add(new THREE.Mesh(new THREE.TorusGeometry(7.2-i*0.2,0.1,6,64,Math.PI),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:0,depthWrite:false,fog:false}))));
+  const hit=new THREE.Mesh(new THREE.TorusGeometry(6.6,1.1,6,32,Math.PI),hitMat);hit.userData={type:'rainbow'};g.add(hit);g.userData.hit=hit;g.visible=false;scene.add(g);return g;})();
+// Blitz
+const bolt=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshBasicMaterial({color:0xfffbe0,fog:false}));bolt.visible=false;scene.add(bolt);
+function boltTo(target){const pts=[];let p=new THREE.Vector3(target.x+(Math.random()-0.5)*5,GROUND+18,target.z-4);const n=9;
+  for(let i=0;i<=n;i++){const k=i/n;pts.push(new THREE.Vector3(p.x+(target.x-p.x)*k+(i&&i<n?(Math.random()-0.5)*1.4:0),p.y+(target.y-p.y)*k,p.z+(target.z-p.z)*k));}
+  bolt.geometry.dispose();bolt.geometry=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,false,'catmullrom',0.05),40,0.07,6,false);bolt.visible=true;}
+// Leuchten am Himmel bei Hitze
+const heatSun=sunGlow();heatSun.scale.setScalar(70);heatSun.material.opacity=0;heatSun.position.set(14,26,-60);scene.add(heatSun);
+// Geräusche: Dauer-Klangflächen (Regen, Wind) und Ereignisse
+const beds={};
+function bed(name,target){if(!SFX.ctx||!SFX.master)return;let b=beds[name];
+  if(!b){if(target<0.002)return;const c=SFX.ctx,src=c.createBufferSource();src.buffer=SFX.noise;src.loop=true;const f=c.createBiquadFilter(),g=c.createGain();g.gain.value=0;
+    if(name==='rain'){f.type='bandpass';f.frequency.value=2600;f.Q.value=0.6;}else{f.type='lowpass';f.frequency.value=520;f.Q.value=0.9;}
+    src.connect(f);f.connect(g);g.connect(SFX.master);src.start();b=beds[name]={src,g,f};}
+  b.g.gain.setTargetAtTime(SFX.on?target:0,SFX.ctx.currentTime,0.4);if(name==='wind')b.f.frequency.setTargetAtTime(380+target*1800,SFX.ctx.currentTime,0.3);}
+SFX.thunder=function(near){if(!this.ok())return;const t=this.now();if(near){this.hiss(t,0.12,0.9,{type:'highpass',f:1800,q:0.6});this.osc('sawtooth',70,t,0.5,0.4,{f2:35});}
+  this.hiss(t+(near?0.05:0.3),2.4,near?0.8:0.45,{type:'lowpass',f:420,f2:90,q:0.8,attack:0.08});};
+SFX.gust=function(){if(!this.ok())return;const t=this.now();this.hiss(t,1.3,0.45,{f:300,f2:1400,q:0.9,attack:0.35});this.hiss(t+0.5,0.9,0.25,{f:1400,f2:350,q:0.9,attack:0.1});};
+SFX.rustle=function(){if(!this.ok())return;const t=this.now();for(let i=0;i<5;i++)this.hiss(t+i*0.07,0.06,0.12,{type:'highpass',f:4200,q:0.7});};
+SFX.cicada=function(){if(!this.ok())return;const t=this.now();for(let i=0;i<10;i++)this.osc('square',4600,t+i*0.035,0.018,0.01);};
+SFX.drip=function(){if(!this.ok())return;const t=this.now();this.osc('sine',900+Math.random()*500,t,0.08,0.05,{f2:1800});};
+{const HW={thunder:[220,80,300],gust:[60,40,90],rustle:12};for(const k in HW){const f=SFX[k];SFX[k]=function(...a){buzz(HW[k]);return f.apply(SFX,a);};}}
+// Symbole für Chips und Hinweise
+const WX_I={
+  spring:'<svg class="ph-i" viewBox="0 0 20 20" aria-label="Frühling"><g fill="#ff8fc8" stroke="#1d1a2b" stroke-width="1.2"><circle cx="10" cy="5" r="3"/><circle cx="15" cy="9" r="3"/><circle cx="13" cy="15" r="3"/><circle cx="7" cy="15" r="3"/><circle cx="5" cy="9" r="3"/></g><circle cx="10" cy="10.5" r="2.3" fill="#ffd23a" stroke="#1d1a2b" stroke-width="1.2"/></svg>',
+  summer:'<svg class="ph-i" viewBox="0 0 20 20" aria-label="Sommer"><circle cx="10" cy="10" r="4.4" fill="#ffb800" stroke="#1d1a2b" stroke-width="1.4"/><path d="M10 1.5v2.4M10 16.1v2.4M1.5 10h2.4M16.1 10h2.4M4 4l1.7 1.7M14.3 14.3 16 16M4 16l1.7-1.7M14.3 5.7 16 4" stroke="#1d1a2b" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  autumn:'<svg class="ph-i" viewBox="0 0 20 20" aria-label="Herbst"><path d="M10 2c3 3 6 4 7 8-2 0-3 1-3 3-2-1-3 0-4 2-1-2-2-3-4-2 0-2-1-3-3-3 1-4 4-5 7-8z" fill="#f28c28" stroke="#1d1a2b" stroke-width="1.3" stroke-linejoin="round"/><path d="M10 6v12" stroke="#1d1a2b" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  winter:'<svg class="ph-i" viewBox="0 0 20 20" aria-label="Winter"><g stroke="#3f7fd8" stroke-width="1.8" stroke-linecap="round"><path d="M10 2v16M3 6l14 8M3 14l14-8"/><path d="M8 3.5l2 1.5 2-1.5M8 16.5l2-1.5 2 1.5" fill="none"/></g></svg>',
+  rain:'<svg class="ph-i" viewBox="0 0 20 20" aria-label="Regen"><path d="M5 11a3.5 3.5 0 0 1 .6-7 4.5 4.5 0 0 1 8.6 1.4A3 3 0 0 1 15 11z" fill="#dfe8f2" stroke="#1d1a2b" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 13.5l-1 3M10 13.5l-1 3M14 13.5l-1 3" stroke="#3f7fd8" stroke-width="1.7" stroke-linecap="round"/></svg>',
+  storm:'<svg class="ph-i" viewBox="0 0 20 20" aria-label="Gewitter"><path d="M5 10a3.5 3.5 0 0 1 .6-7 4.5 4.5 0 0 1 8.6 1.4A3 3 0 0 1 15 10z" fill="#9aa6b8" stroke="#1d1a2b" stroke-width="1.3" stroke-linejoin="round"/><path d="M10.5 10l-2.5 4h3l-2 4.5 5-6h-3l1.5-2.5z" fill="#ffd23a" stroke="#1d1a2b" stroke-width="1.1" stroke-linejoin="round"/></svg>',
+  wind:'<svg class="ph-i" viewBox="0 0 20 20" aria-label="Sturm"><path d="M2 8h10a2.5 2.5 0 1 0-2.5-2.5M2 12h13a2.5 2.5 0 1 1-2.5 2.5M2 16h6" fill="none" stroke="#1d1a2b" stroke-width="1.7" stroke-linecap="round"/></svg>',
+  fog:'<svg class="ph-i" viewBox="0 0 20 20" aria-label="Nebel"><path d="M3 6h14M2 10h16M4 14h12M6 18h8" stroke="#8a93a3" stroke-width="2" stroke-linecap="round"/></svg>'
+};
+// Schirm und Wetterhahn gehören zur Bombe (bewegen sich mit, zählen zum Bildausschnitt)
+const UMB_TEX=(()=>{const c=cv(128,16),x=c.getContext('2d');for(let i=0;i<8;i++){x.fillStyle=i%2?'#ffffff':'#e8322f';x.fillRect(i*16,0,16,16);}return new THREE.CanvasTexture(c);})();
+function buildWxProps(lv,W,n,sp){
+  wx.umb=null;wx.vane=null;const c=lv.wx;if(!c)return;
+  const needU=c.umbrella;
+  if(needU){
+    const g=new THREE.Group();bomb.add(g);const can=new THREE.Group();can.position.y=1.15;g.add(can);
+    can.add(mk(new THREE.ConeGeometry(0.88,0.34,8,1,true),new THREE.MeshToonMaterial({map:UMB_TEX,gradientMap:GRAD,side:THREE.DoubleSide}),{outline:0.02}));
+    can.add(mk(sphereG,accMat(INK),{scale:0.05,pos:[0,0.2,0],outline:0}));
+    g.add(mk(new THREE.CylinderGeometry(0.025,0.025,1.15,6),accMat(0x3a3330),{pos:[0,0.575,0],outline:0.01}));
+    g.add(mk(new THREE.TorusGeometry(0.09,0.025,6,12,Math.PI),accMat(0x9b6a3a),{pos:[0.09,0,0],rot:[0,0,Math.PI],outline:0.01}));
+    const hit=new THREE.Mesh(new THREE.BoxGeometry(0.8,1.6,0.8),hitMat);hit.position.y=0.7;hit.userData={type:'umb'};g.add(hit);pickables.push(hit);
+    const x0=-(n-1)/2*sp,bat=lv.power?new THREE.Vector3(-W/2-0.75+0.3,GROUND+0.9,0.75):null;
+    wx.umb={g,can,hit,spot:'ground',open:0,spots:{ground:{p:new THREE.Vector3(1.0,GROUND+0.12,2.75),rz:Math.PI/2+0.1,ry:0.3},fuse:{p:new THREE.Vector3(x0-0.25,GROUND+3.02,0.05),rz:0.18,ry:0},bat:bat?{p:bat,rz:-0.12,ry:0}:null}};
+    placeUmb('ground',true);
+  }
+  if(c.storm){
+    const g=new THREE.Group(),xR=(n-1)/2*sp;g.position.set(xR+0.05,GROUND+3,0);bomb.add(g);
+    g.add(mk(new THREE.CylinderGeometry(0.025,0.025,0.9,6),accMat(0x3a3330),{pos:[0,0.45,0],outline:0.01}));
+    const vane=new THREE.Group();vane.position.y=0.9;g.add(vane);
+    const cvs=cv(128,128),x=cvs.getContext('2d');x.fillStyle='#1d1a2b';x.beginPath();
+    x.moveTo(30,96);x.lineTo(40,70);x.quadraticCurveTo(28,52,40,40);x.quadraticCurveTo(52,30,66,40);x.lineTo(76,26);x.lineTo(80,36);x.lineTo(92,30);x.lineTo(86,44);x.quadraticCurveTo(98,46,96,56);x.lineTo(84,56);
+    x.quadraticCurveTo(92,80,72,92);x.quadraticCurveTo(100,90,110,64);x.quadraticCurveTo(118,96,80,104);x.lineTo(40,104);x.closePath();x.fill();
+    vane.add(mk(new THREE.PlaneGeometry(0.7,0.7),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cvs),transparent:true,side:THREE.DoubleSide,alphaTest:0.3}),{pos:[0,0.28,0],outline:0}));
+    vane.add(mk(new THREE.BoxGeometry(0.9,0.03,0.03),accMat(0xd8a93a),{outline:0}));vane.add(mk(new THREE.ConeGeometry(0.06,0.14,6),accMat(0xd8a93a),{pos:[0.48,0,0],rot:[0,0,-Math.PI/2],outline:0}));
+    wx.vane={g,vane};
+  }
+}
+function placeUmb(spot,instant){const u=wx.umb;if(!u)return;const s=u.spots[spot];if(!s)return;u.spot=spot;const g=u.g;
+  const from=g.position.clone(),r0=g.rotation.z,y0=g.rotation.y,open0=u.open,open1=spot==='ground'?0:1;
+  const apply=k=>{g.position.lerpVectors(from,s.p,k);g.rotation.z=r0+(s.rz-r0)*k;g.rotation.y=y0+(s.ry-y0)*k;u.open=open0+(open1-open0)*k;u.can.scale.set(0.16+0.84*u.open,1+1.6*(1-u.open),0.16+0.84*u.open);u.can.position.y=1.15-0.32*(1-u.open);};
+  if(instant){apply(1);return;}tween(0.35,apply,E.outBack);renderWxChip();
+  if(spot==='fuse')toast('Schirm über der Lunte: Sie liegt jetzt im Schatten.','info',2000);
+  else if(spot==='bat')toast('Schirm über der Batterie: Kein Regen, kein Kurzschluss.','info',2000);}
+function cycleUmb(){const u=wx.umb;if(!u||busy)return;const order=['ground','fuse'].concat(u.spots.bat?['bat']:[]);placeUmb(order[(order.indexOf(u.spot)+1)%order.length]);SFX.whoosh();}
+function dropUmb(e){const u=wx.umb;if(!u)return;rayFrom(e);camera.getWorldDirection(tmpN).negate();tmpPlane.setFromNormalAndCoplanarPoint(tmpN,bomb.localToWorld(tmpV.set(0,0.5,0.5)));
+  const p=new THREE.Vector3();let best='ground',bd=1.9;
+  if(ray.ray.intersectPlane(tmpPlane,p)){bomb.worldToLocal(p);for(const k of ['fuse','bat']){const s=u.spots[k];if(!s)continue;const d=Math.hypot(p.x-s.p.x,(p.y-s.p.y)*0.6);if(d<bd){bd=d;best=k;}}}
+  placeUmb(best);SFX.whoosh();}
+function moveUmb(e){const u=wx.umb;if(!u)return;rayFrom(e);camera.getWorldDirection(tmpN).negate();tmpPlane.setFromNormalAndCoplanarPoint(tmpN,bomb.localToWorld(tmpV.set(0,0.5,0.6)));
+  const p=new THREE.Vector3();if(!ray.ray.intersectPlane(tmpPlane,p))return;bomb.worldToLocal(p);u.g.position.set(p.x,Math.max(GROUND+0.2,p.y-0.6),p.z);u.g.rotation.z*=0.8;u.g.rotation.y*=0.8;
+  u.open=Math.max(u.open,0.5);u.can.scale.set(0.16+0.84*u.open,1+1.6*(1-u.open),0.16+0.84*u.open);u.can.position.y=1.15-0.32*(1-u.open);}
+const umbAt=s=>!!(wx.umb&&wx.umb.spot===s);
+function wxActive(){const c=wx.cfg||{};return c.wheel?Object.assign({},c,SEASON_WX[wx.season]):c;}
+function fuseRate(){if(!wx.on)return 1;let r=1;if(wx.heat>0.5&&!umbAt('fuse'))r*=2;if(wxActive().cold)r*=0.7;return r;}
+function wxWet(){return wx.on&&!!LEVELS[cur].power&&wx.rain>0.35&&!umbAt('bat');}
+// Laub und Schnee als antippbare Abdeckungen (nutzen das Frost-System)
+function leafTex(){if(TEX.leafCover)return TEX.leafCover;const c=cv(256,128),x=c.getContext('2d');
+  for(let i=0;i<14;i++){x.save();x.translate(20+Math.random()*216,14+Math.random()*100);x.rotate(Math.random()*6);x.fillStyle=['#e8622f','#ffb020','#c0392b','#f28c28'][i%4];
+    x.beginPath();x.ellipse(0,0,26,14,0,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=2;x.beginPath();x.moveTo(-24,0);x.lineTo(24,0);x.stroke();x.restore();}
+  return TEX.leafCover=tex(c);}
+function coverPlate(name){const p=ports[name];if(!p||!p.plate||p.leaf)return;const m=new THREE.Mesh(new THREE.PlaneGeometry(0.58,0.32),new THREE.MeshBasicMaterial({map:leafTex(),transparent:true,depthWrite:false}));
+  m.position.copy(p.plate.position);m.position.z+=0.02;m.userData={type:'frost',hp:1,leaf:name};bomb.add(m);frostList.push(m);p.leaf=m;}
+function snowPort(name){const p=ports[name];if(!p||p.type==='power'||p.wire||p.snow)return false;
+  const m=mk(new THREE.SphereGeometry(1,14,8,0,Math.PI*2,0,Math.PI/2),toon(0xffffff),{scale:[0.2,0.14,0.13],pos:[p.socket.x,p.socket.y-0.06,p.socket.z+0.02],rot:[Math.PI/2.4,0,0],outline:0.012,cast:false});
+  m.userData={type:'frost',hp:2,snow:name};bomb.add(m);frostList.push(m);p.snow=m;return true;}
+function clearCovers(){Object.values(ports).forEach(p=>{if(p.snow){p.snow.visible=false;p.snow=null;}if(p.leaf){p.leaf.visible=false;p.leaf=null;}});frostList=frostList.filter(m=>!m.userData.snow&&!m.userData.leaf);}
+function wxSetup(lv){
+  const c=lv.wx||null;wx.on=!!c;wx.cfg=c||{};wx.lv=lv;wx.rain=0;wx.rainOn=false;wx.wet=0;wx.heat=0;wx.heatOn=false;wx.fog=0;wx.stormOn=false;wx.snowK=0;wx.warned={};wx.vaneSpin=0;wx.rainbow.state='off';rainbow.visible=false;bolt.visible=false;
+  wx.season=c?(c.season||'spring'):'spring';wx.wheelT=c&&c.wheel?rr(c.wheel.dur):0;
+  const a=wxActive();wx.rainT=a.rain?rr(a.rain.off)*0.5:0;wx.heatT=a.heat?3:0;wx.gustT=a.gust?rr(a.gust.every):0;wx.gustWarn=0;wx.snowT=a.snow?2:0;wx.strikeT=c&&c.storm?c.storm.start:0;
+  puddles.forEach(m=>{m.scale.set(0.001,1,0.001);m.visible=false;m.userData.ring.visible=false;});
+  if(!c){Object.keys(beds).forEach(k=>bed(k,0));}
+  renderWxChip();markPhase();if(levelDeco[6])seasonDeco();
+}
+const rr=([a,b])=>a+Math.random()*(b-a);
+function seasonDeco(){const g=levelDeco[6];if(!g||!g.userData.seasons)return;for(const k in g.userData.seasons)g.userData.seasons[k].visible=(k===wx.season);}
+function renderWxChip(){const el=$('#wxChip');if(!wx.on){el.hidden=true;return;}const a=wxActive(),parts=[],wh=!!wx.cfg.wheel;
+  if(wh){const sw=(LEVELS[cur].seasonSwap||{})[wx.season];parts.push(`${WX_I[wx.season]}<span class="lbl">${SEASON_DE[wx.season]}${sw?': '+WIRE[sw[0]].label+' ⇄ '+WIRE[sw[1]].label:''}</span>`);}
+  if(wx.stormOn)parts.push(WX_I.storm);else if(wx.rainOn)parts.push(WX_I.rain);
+  if(wx.heatOn)parts.push(`${wh?'':WX_I.summer}<span class="lbl">${umbAt('fuse')?'Im Schatten':'Lunte ×2'}</span>`);
+  if(a.gust&&!wh)parts.push(WX_I.wind);if(a.fog&&!wh)parts.push(WX_I.fog);if(a.snow&&!wh)parts.push(WX_I.winter);
+  if(!parts.length)parts.push(WX_I[wx.season]);
+  const html=parts.join('');if(el.dataset.h!==html){el.innerHTML=html;el.dataset.h=html;}el.hidden=false;}
+function setSeason(s){wx.season=s;const a=wxActive();
+  if(!a.snow)clearCovers();if(!a.heat){wx.heatOn=false;}if(!a.rain){wx.rainOn=false;}
+  wx.rainT=a.rain?2:0;wx.heatT=a.heat?1:0;wx.gustT=a.gust?rr(a.gust.every):0;wx.snowT=a.snow?1.5:0;
+  banner(`${WX_I[s]} ${SEASON_DE[s]}!${(LEVELS[cur].seasonSwap||{})[s]?' '+WIRE[LEVELS[cur].seasonSwap[s][0]].label+' ⇄ '+WIRE[LEVELS[cur].seasonSwap[s][1]].label:' Alles wie im Frühling.'}`,2800,'');SFX.jingle();
+  seasonDeco();markPhase();renderWxChip();}
+function doGust(){
+  SFX.gust();shake=Math.max(shake,reduceMotion?0.05:0.25);leaves.forEach(l=>{l.v.x+=8+Math.random()*6;l.v.y+=Math.random()*3;});
+  if(!(down&&down.mode==='clock')){const d=(Math.random()<0.5?-1:1)*(3+Math.floor(Math.random()*6))*5;const m0=clockMin;tween(0.6,k=>{clockMin=((m0+d*k)%720+720)%720;},E.outCubic).then(()=>{clockMin=((Math.round(clockMin/5)*5)%720+720)%720;syncTime();});
+    toast(`<b>Böe!</b> Der Wecker hat sich um ${Math.abs(d)} Minuten verdreht.`,'warn',2600);}
+  const names=Object.keys(ports).filter(k=>ports[k].type!=='power'&&!ports[k].leaf);for(let i=0;i<2&&names.length;i++)coverPlate(names.splice(Math.floor(Math.random()*names.length),1)[0]);}
+function doStrike(){
+  const conn=wires.filter(w=>w.port&&!w.moving&&!w.clamp);let target;
+  if(conn.length>=2){const a=conn.splice(Math.floor(Math.random()*conn.length),1)[0],b=conn[Math.floor(Math.random()*conn.length)],pa=a.port,pb=b.port;
+    ports[pa].wire=b;ports[pb].wire=a;a.port=pb;b.port=pa;movePlug(a,ports[pb].socket,ports[pb].quat||IDQ,0.35);movePlug(b,ports[pa].socket,ports[pa].quat||IDQ,0.35);
+    target=bomb.localToWorld(new THREE.Vector3(0,GROUND+3.1,0));toast(`<b>Blitzeinschlag!</b> ${WIRE[a.name].label} und ${WIRE[b.name].label} haben die Plätze getauscht.`,'warn',3400);}
+  else{target=new THREE.Vector3(5+Math.random()*3,GROUND,-3);toast('Der Blitz schlägt knapp daneben ein.','info',2000);}
+  boltTo(target);const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');SFX.thunder(true);shake=reduceMotion?0.1:0.7;for(let i=0;i<3;i++)sparks(target);
+  setTimeout(()=>{bolt.visible=false;},220);setTimeout(()=>{if(wx.on)bolt.visible=Math.random()<0.6;},300);setTimeout(()=>{bolt.visible=false;},380);}
+function wxUpdate(dt,live){
+  const lvl=LEVELS[cur];if(!wx.on){gloom+=(0-gloom)*Math.min(1,dt*2);tintWorld(dt,null);rainLines.visible=snowPts.visible=leafIM.visible=snowCover.visible=false;heatSun.material.opacity=0;scene.fog.near=30;scene.fog.far=140;$('#vignette').classList.remove('heat');return;}
+  const c=wx.cfg;
+  if(live){
+    if(c.wheel){wx.wheelT-=dt;if(wx.wheelT<=0){wx.wheelT=rr(c.wheel.dur);setSeason(SEASONS[(SEASONS.indexOf(wx.season)+1)%4]);}}
+    const a=wxActive();
+    if(a.rain){wx.rainT-=dt;if(wx.rainT<=0){wx.rainOn=!wx.rainOn;wx.rainT=rr(wx.rainOn?a.rain.on:a.rain.off);
+      if(wx.rainOn){toast(lvl.power&&!umbAt('bat')?'<b>Regen!</b> Schnell den Schirm über die Batterie, sonst Kurzschluss.':'<b>Regenschauer!</b>','info',2400);}
+      else if(a.rainbow&&wx.rainbow.state==='off'){wx.rainbow.state='in';wx.rainbow.t=7;rainbow.visible=true;toast('<b>Ein Regenbogen!</b> Schnell antippen: +10 Sekunden Lunte.','info',2800);SFX.jingle();}
+      renderWxChip();}}
+    else if(!wx.stormOn)wx.rainOn=false;
+    if(a.heat){wx.heatT-=dt;if(wx.heatT<=0){wx.heatOn=!wx.heatOn;wx.heatT=rr(wx.heatOn?a.heat.on:a.heat.off);if(wx.heatOn&&!umbAt('fuse'))toast('<b>Die Sonne brennt!</b> Die Lunte brennt doppelt so schnell. Zieh den Schirm über die Lunte.','warn',3200);renderWxChip();}}
+    else if(wx.heatOn){wx.heatOn=false;renderWxChip();}
+    if(c.storm&&levelClock>=c.storm.start){if(!wx.stormOn){wx.stormOn=true;wx.heatOn=false;wx.cfg=Object.assign({},c,{heat:null});toast('<b>Sommergewitter!</b> Achte auf den Wetterhahn.','warn',2800);SFX.thunder(false);renderWxChip();}
+      wx.rainOn=true;wx.strikeT-=dt;
+      if(wx.strikeT<=2.2&&!wx.warned.strike){wx.warned.strike=true;wx.vaneSpin=1;SFX.thunder(false);buzz([40,60,40]);}
+      if(wx.strikeT<=0){wx.warned.strike=false;wx.vaneSpin=0;wx.strikeT=rr(c.storm.every);doStrike();}}
+    if(a.gust){wx.gustT-=dt;if(wx.gustT<=1.6&&!wx.gustWarn){wx.gustWarn=1;SFX.rustle();leaves.forEach(l=>{l.v.y+=1.5;});}
+      if(wx.gustT<=0){wx.gustWarn=0;wx.gustT=rr(a.gust.every);doGust();}}
+    if(a.snow){wx.snowT-=dt;if(wx.snowT<=0){wx.snowT=rr(a.snow.every);const free=Object.keys(ports).filter(k=>ports[k].type!=='power'&&!ports[k].wire&&!ports[k].snow);
+      if(free.length){snowPort(free[Math.floor(Math.random()*free.length)]);if(!wx.warned.snow){wx.warned.snow=true;toast('Ein Loch ist <b>zugeschneit</b>. Antippen zum Freiklopfen.','info',2600);}}}}
+    if(wxWet()&&!wx.warned.wet){wx.warned.wet=true;}
+    if(wx.rainbow.state==='in'){wx.rainbow.t-=dt;if(wx.rainbow.t<=0)wx.rainbow.state='out';}
+  }
+  const a=wxActive();
+  // Intensitäten
+  const rainT=wx.rainOn?(wx.stormOn?1:0.8):0;wx.rain+=(rainT-wx.rain)*Math.min(1,dt*1.2);
+  wx.heat+=((wx.heatOn?1:0)-wx.heat)*Math.min(1,dt*1.5);
+  wx.fog=a.fog?0.5+0.5*Math.sin(levelClock*Math.PI*2/a.fog.period):0;
+  wx.snowK+=((a.snow?1:0)-wx.snowK)*Math.min(1,dt*0.4);
+  const gl=Math.max(wx.rain*0.75,wx.stormOn?0.9:0,wx.fog*0.35,a.snow?0.3:0);gloom+=(gl-gloom)*Math.min(1,dt*1.5);
+  wx.wet=Math.max(0,Math.min(1,wx.wet+(wx.rain>0.3?dt*0.08:-dt*(wx.heat>0.5?0.12:0.03))));
+  // Regen
+  rainLines.visible=wx.rain>0.02;if(rainLines.visible){rainLines.material.opacity=0.6*wx.rain;const sx=wx.stormOn?-0.18:-0.06;
+    for(let i=0;i<RAIN_N;i++){const o=i*6;let y=rainPos[o+1]-dt*15;let x=rainPos[o]+sx*dt*15;if(y<GROUND){y+=14;x=(Math.random()-0.5)*28;}rainPos[o]=x;rainPos[o+1]=y;rainPos[o+3]=x-sx*0.45;rainPos[o+4]=y+0.45;}
+    rainGeo.attributes.position.needsUpdate=true;}
+  bed('rain',wx.rain*0.11);bed('wind',(a.gust?0.05+(wx.gustWarn?0.05:0):0)+(wx.stormOn?0.05:0));
+  puddles.forEach((m,i)=>{const s=m.userData.r*wx.wet;m.visible=s>0.02;m.scale.set(Math.max(0.001,s),1,Math.max(0.001,s*0.75));const r=m.userData.ring;
+    r.visible=m.visible&&wx.rain>0.2;if(r.visible){m.userData.ph=(m.userData.ph+dt*1.3)%1;const k=m.userData.ph;r.scale.set(s*0.6*k,1,s*0.45*k);r.material.opacity=(1-k)*0.6*wx.rain;}});
+  // Schnee
+  snowPts.visible=wx.snowK>0.02;if(snowPts.visible){snowPts.material.opacity=wx.snowK;for(let i=0;i<SNOW_N;i++){const o=i*3;let y=snowPos[o+1]-dt*1.1;snowPos[o]+=Math.sin(T*1.3+snowPh[i])*dt*0.4;if(y<GROUND){y+=13;}snowPos[o+1]=y;}snowGeo.attributes.position.needsUpdate=true;}
+  snowCover.visible=wx.snowK>0.02;snowCover.material.opacity=wx.snowK*0.85;
+  // Laub
+  const autumn=wx.season==='autumn'||!!a.gust;leafIM.visible=autumn;
+  if(autumn){const M=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),S=new THREE.Vector3(1,1,1);
+    leaves.forEach((l,i)=>{l.v.x+=(0.4-l.v.x)*Math.min(1,dt*0.8);l.v.y+=(-0.6-l.v.y)*Math.min(1,dt*0.8);l.p.addScaledVector(l.v,dt);l.p.z+=Math.sin(T+l.s)*dt*0.3;
+      if(l.p.y<GROUND+0.03){l.p.y=GROUND+0.03;l.v.set(0,0,0);if(Math.random()<dt*0.15){l.p.set(-12-Math.random()*4,GROUND+4+Math.random()*5,-10+Math.random()*18);}}
+      if(l.p.x>14){l.p.set(-14,GROUND+3+Math.random()*6,-10+Math.random()*18);}
+      e.set(T*2+l.r,T*1.3+l.s,0);q.setFromEuler(e);M.compose(l.p,q,S);leafIM.setMatrixAt(i,M);});leafIM.instanceMatrix.needsUpdate=true;}
+  // Nebel und Hitze
+  const fz=wx.fog;scene.fog.near=30+(3-30)*fz;scene.fog.far=140+(17-140)*fz;
+  heatSun.material.opacity=wx.heat*0.9;$('#vignette').classList.toggle('heat',wx.heat>0.4);
+  // Regenbogen
+  if(rainbow.visible){const tgt=wx.rainbow.state==='in'?0.85:0;rainbow.children.forEach(m=>{if(m.material!==hitMat)m.material.opacity+=(tgt-m.material.opacity)*Math.min(1,dt*2);});
+    if(wx.rainbow.state==='out'&&rainbow.children[0].material.opacity<0.02){rainbow.visible=false;wx.rainbow.state='off';}}
+  // Wetterhahn
+  if(wx.vane){wx.vane.vane.rotation.y+=dt*(wx.vaneSpin?14:0.6*Math.sin(T*0.7));}
+  tintWorld(dt,wx.season);
+}
+function tintWorld(dt,season){const t=season?SEASON_TINT[season]:{g:0xffffff,t:0xffffff};_tg.set(t.g);_tt.set(t.t);const k=Math.min(1,dt*1.5);
+  ground.material.color.lerp(_tg,k);GAME_TREE_MATS.forEach(m=>m.color.lerp(_tt,k));}
+function tapRainbow(){if(wx.rainbow.state!=='in')return;wx.rainbow.state='out';const lv=LEVELS[cur];if(lv.timeLimit){timer.left=Math.min(lv.timeLimit,timer.left+10);setFuse(timer.left/lv.timeLimit);}
+  SFX.jingle();toast('<b>Regenbogen!</b> +10 Sekunden Lunte.','info',2200);buzz([20,30,20]);}
+
+
+/* ------------------------------------------------------------------ Level-Einführung: Popup zum Start, danach Info-Knopf am Rand */
+function infoIcon(k){const S=(d,extra='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="#1d1a2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"${extra}>${d}</svg>`;
+  return ({cable:S('<path d="M4 20c4 0 4-6 8-6s4 4 8 4" stroke="#e63b2e" stroke-width="2.6"/><rect x="13" y="3" width="6" height="7" rx="1.5" fill="#ffd23a"/><path d="M15 3V1M17 3V1"/>'),
+    clock:S('<circle cx="12" cy="13" r="7.5" fill="#fffdf4"/><path d="M12 9v4l2.5 2"/><path d="M5 5l2.5-2M19 5l-2.5-2"/>'),
+    sheep:sheepSVG(),fuse:dynSVG(),wolf:PAW,paw:PAW,moon:MOON_I,
+    torch:S('<path d="M4 15l6-6 5 5-6 6z" fill="#3b3b49"/><path d="M15 14l5-3-6-6-3 5" fill="#ffd23a"/><path d="M18 3l1-1M21 6l1-1M20 9h2"/>'),
+    bat:S('<rect x="3" y="7" width="18" height="12" rx="2" fill="#2f3340"/><rect x="3" y="11" width="18" height="4" fill="#ffcf1f"/><path d="M7 7V5M17 7V5"/><path d="M6 4h2M7 3v2M16 4h2" stroke="#e63b2e"/>'),
+    gate:S('<path d="M3 20V6M21 20V6" stroke-width="2.6"/><path d="M3 9h18M3 15h18M3 15l18-6" stroke="#b07a42" stroke-width="2.2"/>'),
+    umb:S('<path d="M3 12a9 9 0 0 1 18 0z" fill="#e8322f"/><path d="M9 12a3 9 0 0 1 6 0" fill="#fff"/><path d="M12 12v7a2 2 0 0 1-4 0"/>'),
+    rainbow:S('<path d="M3 18a9 9 0 0 1 18 0" stroke="#e8322f" stroke-width="2.4"/><path d="M6 18a6 6 0 0 1 12 0" stroke="#ffd23a" stroke-width="2.4"/><path d="M9 18a3 3 0 0 1 6 0" stroke="#3fa7d6" stroke-width="2.4"/>'),
+    ice:WX_I.winter})[k]||WX_I[k]||'';}
+function openInfo(){const lv=LEVELS[cur],info=lv.info;if(!info)return;
+  $('#infoKicker').textContent=`Neu in Level ${cur+1}`;$('#infoTitle').textContent=info.h||lv.name;
+  $('#infoList').innerHTML=info.items.map(it=>`<div class="info-item"><span class="ii">${it.demo?MOON_I:infoIcon(it.i)}</span><div><h3>${it.h}</h3>${it.demo==='night'?`<div class="rule-demo"><span class="rule-plate">${SUN_I}Sonne</span><span class="rule-arrow" aria-hidden="true">⇄</span><span class="rule-plate night">${MOON_I}Mond</span></div>`:''}<p>${it.t}</p></div></div>`).join('');
+  const ov=$('#infoScreen');ov.style.background='';ov.style.backdropFilter='';ov.style.webkitBackdropFilter='';$('#infoBtn').hidden=true;
+  openOverlay('#infoScreen');setTimeout(()=>$('#infoOk').focus(),50);}
+function placeInfoBtn(){const b=$('#infoBtn');
+  if(MOBILE_Q.matches){const hud=$('.hud').getBoundingClientRect().bottom,deck=$('#deck').getBoundingClientRect().top;b.style.left='';b.style.right='max(12px, env(safe-area-inset-right, 0px))';b.style.top=Math.round(Math.max(hud+60,deck-60))+'px';}
+  else{const pr=$('#panel').getBoundingClientRect();b.style.right='';b.style.left=Math.round(pr.left-58)+'px';b.style.top=Math.round(pr.top+4)+'px';}}
+function closeInfo(){const ov=$('#infoScreen'),m=ov.querySelector('.modal'),b=$('#infoBtn');if(ov.hidden)return;
+  b.hidden=false;placeInfoBtn();b.style.visibility='hidden';
+  const done=()=>{closeOverlay('#infoScreen');b.style.visibility='';b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');SFX.select();};
+  if(reduceMotion||!m.animate){done();return;}
+  const mr=m.getBoundingClientRect(),br=b.getBoundingClientRect(),dx=br.left+br.width/2-(mr.left+mr.width/2),dy=br.top+br.height/2-(mr.top+mr.height/2),sc=Math.max(0.05,br.width/mr.width);
+  ov.style.backdropFilter='none';ov.style.webkitBackdropFilter='none';ov.style.background='transparent';SFX.whoosh();
+  m.animate([{transform:'none',opacity:1,borderRadius:'22px'},{transform:`translate(${dx}px,${dy}px) scale(${sc})`,opacity:0.35,borderRadius:'50%'}],{duration:560,easing:'cubic-bezier(.55,0,.7,.2)'}).onfinish=done;}
+$('#infoOk').addEventListener('click',closeInfo);
+$('#infoBtn').addEventListener('click',()=>{SFX.init();if(busy&&!LEVELS[cur].info)return;openInfo();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#infoScreen').hidden)closeInfo();});
 
 /* ------------------------------------------------------------------ Start */
 // Szene mit Level 1 hinter dem Startbildschirm zeigen
