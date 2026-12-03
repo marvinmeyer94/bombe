@@ -1080,14 +1080,16 @@ const ground=makeTerrain(320,300,80,75,0,-40,hGame);ground.position.y=GROUND;sce
  const tl=new THREE.Group();tl.position.y=GROUND;scene.add(tl);GAME_TREE_MATS.push(...treeLine(tl,pts,hGame));}
 mountains(scene,[[-95,-92,26,30],[-55,-102,30,36],[-15,-108,24,28],[25,-102,32,40],[68,-96,28,32],[105,-88,24,26]],GROUND);
 const sunSprite=sunGlow();sunSprite.position.set(38,44,-104);sunSprite.scale.setScalar(46);scene.add(sunSprite);
-GAME_HILLS.forEach(([x,z,r,c])=>{
-  const h=mk(sphereG,toon(c),{scale:[r,r*0.45,r],pos:[x,GROUND+hGame(x,z)*0.6,z],outline:0.35,cast:false});scene.add(h);});
+// Hügel: feinere Kugeln, schlankere Kontur. Von hinten nach vorn gezeichnet, Kontur ohne Tiefenschreiben:
+// so überdeckt jeder Hügel die Kontur des dahinterliegenden, auch dort, wo sie sich im Raum durchdringen.
+{const HG=new THREE.SphereGeometry(1,64,28),HO=new THREE.MeshBasicMaterial({color:INK,side:THREE.BackSide,depthWrite:false});
+ GAME_HILLS.slice().sort((a,b)=>a[1]-b[1]).forEach(([x,z,r,c],i)=>{
+  const h=mk(HG,toon(c),{scale:[r,r*0.45,r],pos:[x,GROUND+hGame(x,z)*0.6,z],outline:0.16,cast:false});
+  const o=h.children[0];o.material=HO;o.renderOrder=10+2*i;h.renderOrder=11+2*i;scene.add(h);});}
 // Zaun
 const GATE_X=2;let gateGroup,gateHit;
 (()=>{const wood=toon(0xd39b5a);const post=new THREE.BoxGeometry(0.18,1.1,0.18),rail=new THREE.BoxGeometry(2,0.12,0.08);
-  for(let x=-10;x<=10;x+=2){scene.add(mk(post,wood,{pos:[x,GROUND+0.55,-6],outline:0.025}));}
   scene.add(mk(new THREE.BoxGeometry(0.24,1.35,0.24),toon(0xb07a42),{pos:[GATE_X,GROUND+0.68,-6],outline:0.025}),mk(new THREE.BoxGeometry(0.24,1.35,0.24),toon(0xb07a42),{pos:[GATE_X+2,GROUND+0.68,-6],outline:0.025}));
-  for(let x=-10;x<10;x+=2){if(x===GATE_X)continue;[0.55,0.9].forEach(y=>scene.add(mk(rail,wood,{pos:[x+1,GROUND+y,-5.9],outline:0.02})));}
   gateGroup=new THREE.Group();gateGroup.position.set(GATE_X+0.12,GROUND,-5.9);scene.add(gateGroup);
   const gw=toon(0xe0a868),board=new THREE.BoxGeometry(1.76,0.13,0.07),slat=new THREE.BoxGeometry(0.1,0.8,0.07);
   [0.3,0.62,0.95].forEach(y=>gateGroup.add(mk(board,gw,{pos:[0.88,y,0],outline:0.018})));
@@ -1474,12 +1476,14 @@ const WOLF=makeWolf();WOLF.g.visible=false;WOLF.g.scale.setScalar(0.95);scene.ad
 const COSTUME=makeWolf({costume:true});COSTUME.g.visible=false;scene.add(COSTUME.g);let costumeT0=0;
 const wolf={mode:'off',next:0,t:0,dur:1,from:new THREE.Vector3(),to:new THREE.Vector3(),side:1,warned:false};
 
-const herd=new THREE.Group();scene.add(herd);let herdList=[];
-const HERD_POS=Array.from({length:30},(_,i)=>{const row=i%3,col=Math.floor(i/3);return [-9.2+col*2.04+row*0.68,-8.0-row*1.45+((i*0.37)%0.5)-0.25];});
+const herd=new THREE.Group();scene.add(herd);let herdList=[],herdW=0;
+// Hinter dem Zaun steht nur die Herde der aktuellen Welt (5 Plätze, einer pro Level)
+const HERD_POS=[[-8.4,-8.5],[-5.5,-10.1],[-2.4,-8.7],[0.9,-10.3],[6.6,-9.1]];
 function buildHerd(){
   herdList.forEach(h=>{disposeTree(h.g);herd.remove(h.g);});herdList=[];
+  const w=herdW=(LEVELS[cur]||LEVELS[0]).world;
   LEVELS.forEach((lv,i)=>{
-    if(!progress.herd[lv.id])return;
+    if(!progress.herd[lv.id]||lv.world!==w)return;
     const s=makeSheep(sheepOpts(lv.id));
     const [x,z]=HERD_POS[i%HERD_POS.length];s.g.position.set(x,GROUND,z);s.g.scale.setScalar(0.62*((SHEEP_DEF[lv.id]&&SHEEP_DEF[lv.id].size)||1));
     const ry=((i*1.37)%1.2)-0.6;s.g.rotation.y=ry;herd.add(s.g);herdList.push({...s,i,ry});
@@ -1922,7 +1926,7 @@ $('#soundBtn').addEventListener('click',()=>{SFX.init();SFX.setOn(!SFX.on);progr
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#startScreen').hidden&&!busy&&bomb){closeOverlay('#startScreen');}});
 
 function loadLevel(i,keep,quiet){
-  cur=i;if(!keep)attempts=0;dragW=null;hidePeek();clockBig=false;levelClock=0;resetGate();selected=null;hovered=null;busy=true;tension=0;ringing=0;
+  cur=i;if(!keep)attempts=0;dragW=null;hidePeek();clockBig=false;levelClock=0;resetGate();if(herdW!==LEVELS[i].world)buildHerd();selected=null;hovered=null;busy=true;tension=0;ringing=0;
   updateTries();setStatus('gesichert');
   const R=$('#logoR');R.classList.remove('gone','collapsed');
   sheep.visible=false;sheepMode='win';COSTUME.g.visible=false;SHORN.g.visible=false;setWinSheep(LEVELS[i].id);
@@ -2462,14 +2466,15 @@ Object.keys(D).forEach(k=>{const f=D[k];D[k]=(...a)=>{const g=f(...a);g.name=k;r
 const WOOD=accMat(0xd39b5a),POSTG=new THREE.BoxGeometry(0.2,1.15,0.2),POSTO=new THREE.BoxGeometry(0.27,1.22,0.27),RAILG=new THREE.BoxGeometry(1,0.12,0.08),RAILO=new THREE.BoxGeometry(1,0.19,0.15);
 const STAKEG=new THREE.CylinderGeometry(0.1,0.11,1.2,7),STAKEO=new THREE.CylinderGeometry(0.15,0.16,1.26,7),TIPG=new THREE.ConeGeometry(0.11,0.28,7),TIPO=new THREE.ConeGeometry(0.16,0.36,7);
 const EPOSTG=new THREE.CylinderGeometry(0.05,0.06,1.15,6),EPOSTO=new THREE.CylinderGeometry(0.09,0.1,1.2,6),WIREG=new THREE.BoxGeometry(1,0.03,0.03),INSG=new THREE.SphereGeometry(0.075,8,6);
-function fencePoly(parent,pts,style,gap,A){
+function fencePoly(parent,pts,style,gap,A,open){
   const M=new THREE.Matrix4(),q=new THREE.Quaternion(),Y=new THREE.Vector3(0,1,0),P=new THREE.Vector3(),S=new THREE.Vector3();
   const mkI=(geo,mat,list,f)=>{if(!list.length)return;const m=new THREE.InstancedMesh(geo,mat,list.length);list.forEach((it,i)=>{f(it);M.compose(P,q,S);m.setMatrixAt(i,M);});m.castShadow=mat!==outlineBasic;parent.add(m);};
   const sp={wood:1.45,palisade:0.4,electric:1.6,stone:0.46}[style],posts=[],rails=[];
-  pts.forEach((a,e)=>{const b=pts[(e+1)%pts.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(L/sp)),ang=-Math.atan2(b[1]-a[1],b[0]-a[0]),gw=gap&&gap.e===e?gap.w/L/2:0;
+  pts.forEach((a,e)=>{if(open&&e===pts.length-1)return;const b=pts[(e+1)%pts.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(L/sp)),ang=-Math.atan2(b[1]-a[1],b[0]-a[0]),gw=gap&&gap.e===e?gap.w/L/2:0;
     for(let k=0;k<n;k++){const t0=k/n,t1=(k+1)/n,inGap=t=>gw&&Math.abs(t-0.5)<gw;
       if(!inGap(t0))posts.push([a[0]+(b[0]-a[0])*t0,a[1]+(b[1]-a[1])*t0,ang]);
       if(!inGap((t0+t1)/2))rails.push([a[0]+(b[0]-a[0])*(t0+t1)/2,a[1]+(b[1]-a[1])*(t0+t1)/2,L/n,ang]);}});
+  if(open&&pts.length>1){const a=pts[pts.length-2],b=pts[pts.length-1];posts.push([b[0],b[1],-Math.atan2(b[1]-a[1],b[0]-a[0])]);}
   if(style==='wood'){
     [[POSTG,WOOD],[POSTO,outlineBasic]].forEach(([g,m])=>mkI(g,m,posts,([x,z])=>{P.set(x,0.57,z);q.identity();S.set(1,1,1);}));
     const rr=[];rails.forEach(r=>[0.45,0.82].forEach(y=>rr.push([...r,y])));
@@ -2615,9 +2620,13 @@ function buildSeasonDeco(g,A){const S={};SEASONS.forEach(k=>{S[k]=new THREE.Grou
   D.snowman(S.winter,-6.6,-4.2,1,A);D.snowman(S.winter,-3.8,-3.8,0.55,A);D.snowPine(S.winter,-11.5,-13,1.3);D.snowPine(S.winter,10.5,-14,1.1);D.snowPine(S.winter,-8,-14.5,1);D.snowman(S.winter,4.0,-3.7,0.5,A);
   S.autumn.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshToonMaterial&&[0x4fae49,0x5cc054].includes(o.material.color.getHex())){o.material=o.material.clone();o.material.color.set(o.material.color.getHex()===0x4fae49?0xf28c28:0xe8622f);}});
   g.userData.seasons=S;}
+/* Der Zaun im Level ist derselbe wie an der Koppel dieser Welt (links und rechts vom Gatter) */
+function buildLevelFence(w,g,A){const K=KOPPEL[w-1];
+  [[[-10.4,-6],[GATE_X-0.12,-6]],[[GATE_X+2.12,-6],[10.4,-6]]].forEach(seg=>{const posts=fencePoly(g,seg,K.fence,null,A,true);
+    if(K.lanterns)posts.forEach(([x,z],i)=>{if(i%3===1)D.lantern(g,x,z,A,0.45,1.1);});});}
 function showLevelDeco(w){
   Object.values(levelDeco).forEach(g=>g.visible=false);
-  if(!levelDeco[w]){const g=new THREE.Group();g.position.y=GROUND;g.userData.anims=[];scene.add(g);buildLevelDeco(w,g,g.userData.anims);levelDeco[w]=g;}
+  if(!levelDeco[w]){const g=new THREE.Group();g.position.y=GROUND;g.userData.anims=[];scene.add(g);buildLevelDeco(w,g,g.userData.anims);buildLevelFence(w,g,g.userData.anims);levelDeco[w]=g;}
   levelDeco[w].visible=true;decoAnims=levelDeco[w].userData.anims;
 }
 // Schafe auf den Koppeln
